@@ -4254,6 +4254,26 @@
   "run": "46805507162"
  },
  {
+  "id": "claim-2026-12-02-0900",
+  "title": "",
+  "slot_key": "2026-12-02-0900",
+  "state": "USED",
+  "claimed_at": "2026-12-02T03:50:34+00:00",
+  "run": "46805507162"
+ },
+ {
+  "id": "c08a3346bed8",
+  "title": "दशौँ राष्ट्रिय खेलकुद प्रतियोगिताको आज प्रधानमन्त्रीले उद्घाटन गर्ने, सुरक्षा व्यवस्था कडा",
+  "fb_video_id": "1164606513095533",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "politics",
+  "slot_key": "2026-12-02-0900",
+  "state": "PUBLISHED",
+  "scheduled_for": null,
+  "published_at": "2026-12-02T04:01:31.338106+00:00"
+ },
+ {
   "id": "28daf16c4bf3",
   "title": "Warren Buffett, the billionaire sage of investing, dies at age 96 - CNBC",
   "fb_video_id": "1630460372212506",
