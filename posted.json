@@ -4249,7 +4249,7 @@
   "id": "claim-2026-12-02-0900",
   "title": "",
   "slot_key": "2026-12-02-0900",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2026-12-02T03:20:35+00:00",
   "run": "46801836146"
  },
