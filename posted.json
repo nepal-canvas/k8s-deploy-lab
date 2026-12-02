@@ -4236,5 +4236,25 @@
   "state": "CLAIMED",
   "claimed_at": "2026-12-02T00:20:47+00:00",
   "run": "46778038009"
+ },
+ {
+  "id": "claim-2026-12-02-0700",
+  "title": "",
+  "slot_key": "2026-12-02-0700",
+  "state": "USED",
+  "claimed_at": "2026-12-02T00:20:47+00:00",
+  "run": "46778038009"
+ },
+ {
+  "id": "28daf16c4bf3",
+  "title": "Warren Buffett, the billionaire sage of investing, dies at age 96 - CNBC",
+  "fb_video_id": "1630460372212506",
+  "source": "Google News Nepal",
+  "follow_up": false,
+  "slot": "national",
+  "slot_key": "2026-12-02-0700",
+  "state": "SCHEDULED",
+  "scheduled_for": "2026-12-02T07:00:00+05:45",
+  "published_at": "2026-12-02T07:00:00+05:45"
  }
 ]
