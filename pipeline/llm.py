@@ -16,7 +16,10 @@ FAIL_BUDGET_S = 360   # at most 6 min per run waiting on Gemini errors, then giv
 
 def ask_json(system: str, user: str, temperature=0.4) -> dict:
     last = None
-    for model in config.GEMINI_MODELS:
+    for model in config.GEMINI_MODELS + ["__wait__"] + config.GEMINI_MODELS:  # Dec 3: one more round after a pause when every model is busy (503) or out of quota
+        if model == "__wait__":
+            time.sleep(30); _FAIL_BUDGET["spent"] += 30
+            continue
         for attempt in range(2):
             if _FAIL_BUDGET["spent"] > FAIL_BUDGET_S:
                 raise RuntimeError(f"Gemini keeps failing (quota/key?), giving up: {last}")
