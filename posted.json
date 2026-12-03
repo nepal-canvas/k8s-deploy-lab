@@ -97,7 +97,7 @@
   "fb_video_id": "1754577470003066",
   "slot": "breaking",
   "slot_key": "2026-11-02-1300",
-  "state": "PUBLISHED",
+  "state": "DELETED",
   "scheduled_for": null,
   "published_at": "2026-11-02T07:03:12.866522+00:00"
  },
@@ -301,7 +301,7 @@
   "source": "Image Khabar",
   "slot": "politics",
   "slot_key": "2026-11-03-2000",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-03T20:00:00+05:45",
   "published_at": "2026-11-03T20:00:00+05:45"
  },
@@ -339,7 +339,7 @@
   "source": "Setopati",
   "slot": "breaking",
   "slot_key": "link-31c291db9aa9",
-  "state": "PUBLISHED",
+  "state": "DELETED",
   "scheduled_for": null,
   "published_at": "2026-11-04T03:04:58.593770+00:00"
  },
@@ -1912,7 +1912,7 @@
   "source": "Setopati",
   "slot": "evening",
   "slot_key": "2026-11-20-2000",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-20T20:00:00+05:45",
   "published_at": "2026-11-20T20:00:00+05:45"
  },
@@ -2222,7 +2222,7 @@
   "source": "Lokaantar",
   "slot": "evening",
   "slot_key": "2026-11-22-1400",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-22T14:00:00+05:45",
   "published_at": "2026-11-22T14:00:00+05:45"
  },
@@ -2556,7 +2556,7 @@
   "follow_up": false,
   "slot": "international",
   "slot_key": "2026-11-24-1300",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-24T13:00:00+05:45",
   "published_at": "2026-11-24T13:00:00+05:45"
  },
@@ -3584,7 +3584,7 @@
   "follow_up": false,
   "slot": "international",
   "slot_key": "2026-11-29-1300",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-29T13:00:00+05:45",
   "published_at": "2026-11-29T13:00:00+05:45"
  },
@@ -3812,7 +3812,7 @@
   "follow_up": false,
   "slot": "national",
   "slot_key": "2026-11-30-1300",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-11-30T13:00:00+05:45",
   "published_at": "2026-11-30T13:00:00+05:45"
  },
@@ -3992,7 +3992,7 @@
   "follow_up": false,
   "slot": "national",
   "slot_key": "2026-12-01-0700",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-12-01T07:00:00+05:45",
   "published_at": "2026-12-01T07:00:00+05:45"
  },
@@ -4048,7 +4048,7 @@
   "follow_up": false,
   "slot": "sports",
   "slot_key": "2026-12-01-1100",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-12-01T11:00:00+05:45",
   "published_at": "2026-12-01T11:00:00+05:45"
  },
@@ -4092,7 +4092,7 @@
   "follow_up": false,
   "slot": "national",
   "slot_key": "2026-12-01-1300",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-12-01T13:00:00+05:45",
   "published_at": "2026-12-01T13:00:00+05:45"
  },
@@ -4444,7 +4444,7 @@
   "follow_up": false,
   "slot": "breaking",
   "slot_key": "brk-2026-12-02-2035",
-  "state": "PUBLISHED",
+  "state": "DELETED",
   "scheduled_for": null,
   "published_at": "2026-12-02T15:06:21.843574+00:00"
  },
@@ -4532,7 +4532,7 @@
   "follow_up": false,
   "slot": "national",
   "slot_key": "2026-12-03-0700",
-  "state": "SCHEDULED",
+  "state": "DELETED",
   "scheduled_for": "2026-12-03T07:00:00+05:45",
   "published_at": "2026-12-03T07:00:00+05:45"
  },
