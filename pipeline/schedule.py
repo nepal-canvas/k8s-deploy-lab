@@ -17,7 +17,7 @@ from pathlib import Path
 NPT = timezone(timedelta(hours=5, minutes=45))
 # 10 a day, weighted to the evening: on this Page Reels posted 15:00-21:00 get ~200-320 plays,
 # morning/midday ones ~10. One morning and one lunch slot keep the Page alive during the day.
-KINDS = {7: "national", 14: "sports", 15: "politics", 16: "national", 17: "evening", 18: "national", 19: "politics", 20: "evening"}  # Nov 30 (owner): 7-day test of 3 evening Reels 18-20h (peak hours; 15-20h gave the breakouts, after 21h died); compare with Nov 23-30 on Dec 7. Dec 2 (owner): 09/11/13h Reels got 3-8 plays while 15-20h got 215-414, so those 3 slots moved to 14h and 16h
+KINDS = {7: "national", 9: "politics", 15: "politics", 16: "national", 17: "evening", 18: "national", 19: "politics", 20: "evening"}  # Dec 3 (owner): 7, 9 and 15-20h. Over Nov 2-Dec 2, 12-14h Reels were the weakest (13h: 4 of 8 under 50 plays); 9h was fine until the Gemini quota ran out on Dec 1-2.
 # Nov 23 (owner): Reels through the whole Nepal day, first one at 07:00 so the Page has the morning news,
 # while keeping 15:00 and 17:00, which gave the biggest Reels so far.
 # Genres (Nov 22): politics twice (best reach), sports (named players did well), national (society, economy,
