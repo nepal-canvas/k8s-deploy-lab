@@ -174,7 +174,7 @@ def _frame(path: Path) -> bytes | None:
 
 _CHECK = {"start": None, "calls": 0, "fails": 0}
 CHECK_BUDGET_S = 300   # at most 5 min of picture checks per Reel, so the job never runs out of time
-CHECK_MAX_CALLS = 45
+CHECK_MAX_CALLS = 20   # Dec 3: fewer Gemini calls per Reel (free daily quota ran out before the morning slots)
 CHECK_MAX_FAILS = 4    # Gemini busy/quota: stop checking for this Reel, keep the pictures
 
 
