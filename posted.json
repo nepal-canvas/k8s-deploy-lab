@@ -1,26 +1,5 @@
 [
  {
-  "id": "c713d5099754",
-  "title": "Rashid, Karan power Kathmandu Gorkhas to first NPL win over Karnali Yaks",
-  "fb_video_id": "1786586793467351",
-  "slot": "evening",
-  "slot_key": "2026-11-02-1900",
-  "state": "SCHEDULED",
-  "scheduled_for": "2026-11-02T19:00:00+05:45",
-  "published_at": "2026-11-02T19:00:00+05:45"
- },
- {
-  "id": "4f5041ff8d71",
-  "title": "à¤°à¤¾à¤à¥à¤¯ à¤¸à¤à¥à¤à¤¾à¤²à¤¨ à¤à¤¿ à¤¬à¤¿à¤à¥à¤²à¤¿à¤¯à¤¾à¤à¥ à¤¸à¥à¤µà¤¾à¤°à¥à¤¥ à¤¸à¤à¤°à¤à¥à¤·à¤£ ?",
-  "fb_video_id": "1090576710470061",
-  "source": "Onlinekhabar",
-  "slot": "breaking",
-  "slot_key": "link-4f5041ff8d71",
-  "state": "PUBLISHED",
-  "scheduled_for": null,
-  "published_at": "2026-11-03T04:25:18.919460+00:00"
- },
- {
   "id": "9ba36998990a",
   "title": "हेलिकोप्टर दुर्घटना अपडेट : एक विदेशीको मृत्यु, घाइतेको उद्धार",
   "fb_video_id": "1509600274551535",
@@ -4513,6 +4492,14 @@
   "run": "47104655936"
  },
  {
+  "id": "claim-2026-12-03-1900",
+  "title": "",
+  "slot_key": "2026-12-03-1900",
+  "state": "USED",
+  "claimed_at": "2026-12-03T12:20:46+00:00",
+  "run": "47104655936"
+ },
+ {
   "id": "6280df813852",
   "title": "दशौं राष्ट्रिय खेलकुद : पुलिसलाई पेनाल्टीमा हराउँदै कोशी फाइनलमा",
   "fb_video_id": "1084473901315003",
@@ -4571,5 +4558,17 @@
   "state": "SCHEDULED",
   "scheduled_for": "2026-12-03T18:00:00+05:45",
   "published_at": "2026-12-03T18:00:00+05:45"
+ },
+ {
+  "id": "18b68f12f162",
+  "title": "राष्ट्रपतिले गरे पर्यटन तथा नागरिक उड्डयनसम्बन्धी अध्यादेश जारी",
+  "fb_video_id": "1726845245698666",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "politics",
+  "slot_key": "2026-12-03-1900",
+  "state": "SCHEDULED",
+  "scheduled_for": "2026-12-03T19:00:00+05:45",
+  "published_at": "2026-12-03T19:00:00+05:45"
  }
 ]
