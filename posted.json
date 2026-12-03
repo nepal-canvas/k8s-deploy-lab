@@ -1,15 +1,5 @@
 [
  {
-  "id": "21f5056cad20",
-  "title": "समसामयिक विषयमा विपक्षी दलको बैठक सुरु",
-  "fb_video_id": "1787679845798131",
-  "slot": "publicinfo",
-  "slot_key": "2026-11-02-1600",
-  "state": "SCHEDULED",
-  "scheduled_for": "2026-11-02T16:00:00+05:45",
-  "published_at": "2026-11-02T16:00:00+05:45"
- },
- {
   "id": "c713d5099754",
   "title": "Rashid, Karan power Kathmandu Gorkhas to first NPL win over Karnali Yaks",
   "fb_video_id": "1786586793467351",
@@ -4513,6 +4503,14 @@
   "state": "USED",
   "claimed_at": "2026-12-03T11:20:39+00:00",
   "run": "47094986971"
+ },
+ {
+  "id": "claim-2026-12-03-1900",
+  "title": "",
+  "slot_key": "2026-12-03-1900",
+  "state": "CLAIMED",
+  "claimed_at": "2026-12-03T12:20:46+00:00",
+  "run": "47104655936"
  },
  {
   "id": "6280df813852",
