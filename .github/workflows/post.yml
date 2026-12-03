@@ -66,6 +66,7 @@ jobs:
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional morning key (see pipeline/config.py)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
