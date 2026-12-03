@@ -1,27 +1,5 @@
 [
  {
-  "id": "3caf58be831a",
-  "title": "सोलुखुम्बु हेलिकप्टर दुर्घटना : घाइतेलाई मेडिसिटी अस्पताल ल्याइयो",
-  "fb_video_id": "1642562960668235",
-  "source": "Onlinekhabar",
-  "slot": "breaking",
-  "slot_key": "brk-2026-11-03-1035",
-  "state": "DELETED",
-  "scheduled_for": null,
-  "published_at": "2026-11-03T05:00:26.981780+00:00"
- },
- {
-  "id": "265de9330dc7",
-  "title": "आज र भोलि बालबालिकालाई भिटामिन र जुकाको औषधि खुवाइँदै",
-  "fb_video_id": "4075637959399108",
-  "source": "Onlinekhabar",
-  "slot": "publicinfo",
-  "slot_key": "2026-11-03-1200",
-  "state": "DELETED",
-  "scheduled_for": null,
-  "published_at": "2026-11-03T06:10:37.493325+00:00"
- },
- {
   "id": "0fbafb93e059",
   "title": "भारतीय विदेश सचिव विक्रम मिस्री कात्तिक १८ गते नेपाल आउँदै",
   "fb_video_id": "1759267685157839",
@@ -4497,6 +4475,14 @@
   "run": "47114678259"
  },
  {
+  "id": "claim-2026-12-03-2000",
+  "title": "",
+  "slot_key": "2026-12-03-2000",
+  "state": "USED",
+  "claimed_at": "2026-12-03T13:20:43+00:00",
+  "run": "47114678259"
+ },
+ {
   "id": "6280df813852",
   "title": "दशौं राष्ट्रिय खेलकुद : पुलिसलाई पेनाल्टीमा हराउँदै कोशी फाइनलमा",
   "fb_video_id": "1084473901315003",
@@ -4567,5 +4553,17 @@
   "state": "SCHEDULED",
   "scheduled_for": "2026-12-03T19:00:00+05:45",
   "published_at": "2026-12-03T19:00:00+05:45"
+ },
+ {
+  "id": "c390a4fda5d7",
+  "title": "Army win men’s cricket gold at 10th National Games, defeat APF by seven runs",
+  "fb_video_id": "2239162123338856",
+  "source": "Onlinekhabar English",
+  "follow_up": false,
+  "slot": "evening",
+  "slot_key": "2026-12-03-2000",
+  "state": "SCHEDULED",
+  "scheduled_for": "2026-12-03T20:00:00+05:45",
+  "published_at": "2026-12-03T20:00:00+05:45"
  }
 ]
