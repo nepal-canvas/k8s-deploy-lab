@@ -20,7 +20,7 @@ RECENT_DAYS = 7
 
 # Gemini free quota resets at midnight Pacific (13:45 Nepal); a 2nd key, if set, covers 05:45-13:45 Nepal so morning Reels do not run on an empty quota
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY_2", "") if datetime.now(timezone.utc).hour < 8 else "") or os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]  # fallback order; a full Flash before the Lite models, whose JSON often breaks
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]  # fallback order (gemini-2.5-flash is retired: 404)
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "")
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "")
 FB_PAGE_ID = os.getenv("FB_PAGE_ID", "")
