@@ -4539,7 +4539,7 @@
   "id": "claim-2026-12-04-0900",
   "title": "",
   "slot_key": "2026-12-04-0900",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2026-12-04T02:20:44+00:00",
   "run": "47250814557"
  },
