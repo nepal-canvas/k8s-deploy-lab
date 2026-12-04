@@ -1,16 +1,5 @@
 [
  {
-  "id": "a40b572ca934",
-  "title": "How can Nepal’s Parliament impeach Supreme Court judges?",
-  "fb_video_id": "1435467791414591",
-  "source": "The Kathmandu Post",
-  "slot": "politics",
-  "slot_key": "2026-11-03-1700",
-  "state": "SCHEDULED",
-  "scheduled_for": "2026-11-03T17:00:00+05:45",
-  "published_at": "2026-11-03T17:00:00+05:45"
- },
- {
   "id": "6b627a845cd0",
   "title": "ओलीलाई प्रचण्डको प्रस्ताव- देश संकटमा छ, एकताबद्ध होऔं",
   "fb_video_id": "1132514239143105",
@@ -4525,6 +4514,14 @@
   "state": "RELEASED",
   "claimed_at": "2026-12-04T03:20:44+00:00",
   "run": "47258440046"
+ },
+ {
+  "id": "claim-brk-2026-12-04-0935",
+  "title": "",
+  "slot_key": "brk-2026-12-04-0935",
+  "state": "CLAIMED",
+  "claimed_at": "2026-12-04T03:50:41+00:00",
+  "run": "47262166450"
  },
  {
   "id": "559964e3a01c",
