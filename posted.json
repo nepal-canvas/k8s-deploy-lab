@@ -1,24 +1,5 @@
 [
  {
-  "id": "a4eda60e640b",
-  "title": "एआईजी मनोज केसी प्रहरी महानिरीक्षक नियुक्त, प्रधानमन्त्रीको सुरक्षा सल्लाहकारको जिम्मेवारी कार्कीलाई",
-  "fb_video_id": "1121214520725132",
-  "source": "Image Khabar",
-  "slot": "breaking",
-  "slot_key": "2026-11-04-1500",
-  "state": "SCHEDULED",
-  "scheduled_for": "2026-11-04T15:00:00+05:45",
-  "published_at": "2026-11-04T15:00:00+05:45"
- },
- {
-  "id": "claim-brk-2026-11-04-2105",
-  "title": "",
-  "slot_key": "brk-2026-11-04-2105",
-  "state": "RELEASED",
-  "claimed_at": "2026-11-04T15:20:51+00:00",
-  "run": "41856735700"
- },
- {
   "id": "claim-brk-2026-11-04-2135",
   "title": "",
   "slot_key": "brk-2026-11-04-2135",
@@ -4533,6 +4514,26 @@
   "state": "CLAIMED",
   "claimed_at": "2026-12-05T03:20:44+00:00",
   "run": "47472706224"
+ },
+ {
+  "id": "claim-2026-12-05-0900",
+  "title": "",
+  "slot_key": "2026-12-05-0900",
+  "state": "USED",
+  "claimed_at": "2026-12-05T03:20:44+00:00",
+  "run": "47472706224"
+ },
+ {
+  "id": "720fa04290be",
+  "title": "रास्वपा भगौडाहरूको पार्टी हो– प्रचण्ड",
+  "fb_video_id": "1476197700566616",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "slot_key": "2026-12-05-0900",
+  "state": "PUBLISHED",
+  "scheduled_for": null,
+  "published_at": "2026-12-05T03:28:23.592734+00:00"
  },
  {
   "id": "cd9a91174363",
