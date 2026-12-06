@@ -4,3 +4,4 @@ __pycache__/
 .env
 assets/fonts/*.ttf
 token.json
+token.enc
