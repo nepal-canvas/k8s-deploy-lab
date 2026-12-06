@@ -68,7 +68,8 @@ class ChooseTests(unittest.TestCase):
         for debug, reason in [({**GOOD, "is_valid": False}, "not valid"),
                               ({**GOOD, "profile_id": "999"}, "different Page"),
                               ({**GOOD, "app_id": "42"}, "different app"),
-                              ({**GOOD, "scopes": ["read_insights"]}, "missing pages_manage_posts"),
+                              ({**GOOD, "scopes": ["read_insights"]}, "pages_manage_posts"),
+                              ({**GOOD, "scopes": GOOD["scopes"][:3]}, "missing pages_manage_engagement, read_insights"),
                               (None, "not valid")]:
             tok, text, _ = self.pick({**ENV, "FB_PAGE_TOKEN_NEW": NEW}, debug=debug)
             self.assertEqual(tok, OLD, reason)
@@ -88,7 +89,64 @@ class ChooseTests(unittest.TestCase):
             self.assertNotIn(word, src)
 
 
+class SelectionModeTests(unittest.TestCase):
+    """check_token.py selection: the real choice in pipeline/token.py, per case, with Meta's answers faked here."""
+
+    def run_selection(self, new_scopes=None):
+        def fake_get(url, params=None, headers=None, timeout=None):
+            tok = (params or {}).get("input_token")
+            if tok == OLD:
+                return Resp({"data": {**GOOD, "scopes": GOOD["scopes"][:3]}})
+            if tok == NEW:
+                return Resp({"data": {**GOOD, "scopes": new_scopes or GOOD["scopes"]}})
+            return Resp({"error": {"message": "Invalid OAuth access token - Cannot parse access token", "code": 190}}, 400)
+        env = {**ENV, "FB_PAGE_TOKEN_NEW": NEW if new_scopes is not False else ""}
+        with mock.patch.dict(os.environ, env), mock.patch.object(config, "FB_PAGE_ID", "555"), \
+                mock.patch("requests.get", side_effect=fake_get), redirect_stdout(io.StringIO()) as out:
+            code = ct.main(["selection"])
+            after = os.environ.get("FB_PAGE_TOKEN_NEW")
+        text = out.getvalue()
+        for s in (OLD, NEW, SECRET):
+            self.assertNotIn(s, text)
+        return code, text, after
+
+    def test_all_cases_choose_as_expected(self):
+        code, text, after = self.run_selection()
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count("[selection] OK"), 4)
+        self.assertIn("replacement not set: a run would use FB_PAGE_TOKEN", text)
+        self.assertIn("made-up invalid value: a run would use FB_PAGE_TOKEN", text)
+        self.assertIn("lacks the insights permissions): a run would use FB_PAGE_TOKEN", text)
+        self.assertIn("missing pages_manage_engagement, read_insights", text)
+        self.assertIn("the real FB_PAGE_TOKEN_NEW secret: a run would use FB_PAGE_TOKEN_NEW", text)
+        self.assertEqual(after, NEW)   # the environment is restored
+
+    def test_real_replacement_without_insights_is_reported_as_failure(self):
+        code, text, _ = self.run_selection(new_scopes=GOOD["scopes"][:3])
+        self.assertEqual(code, 1)
+        self.assertIn("[selection] FAIL the real FB_PAGE_TOKEN_NEW secret", text)
+
+    def test_without_replacement_three_cases_run(self):
+        code, text, after = self.run_selection(new_scopes=False)
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count("[selection] OK"), 3)
+        self.assertIn("not saved yet", text)
+        self.assertIsNone(after)
+
+
 class RepoRulesTests(unittest.TestCase):
+    def test_fb_admin_runs_check_token_read_only(self):
+        text = (ROOT / ".github" / "workflows" / "fb-admin.yml").read_text()
+        self.assertIn("delete|stats|list|status|check-token)", text)
+        self.assertIn("WHICH=$(printf '%s' \"$ARGS\" | tr -cd 'a-z-')", text)
+        self.assertIn('python scripts/check_token.py "${WHICH:-all}"; exit $?', text)
+
+    def test_token_check_has_no_test_only_trigger(self):
+        text = (ROOT / ".github" / "workflows" / "token-check.yml").read_text()
+        self.assertNotIn("push:", text)
+        self.assertIn("workflow_dispatch:", text)
+        self.assertIn("schedule:", text)
+
     def test_publishing_workflows_keep_old_line_and_add_replacement(self):
         for wf in PUBLISHING:
             lines = [ln.strip() for ln in (ROOT / ".github" / "workflows" / wf).read_text().splitlines()
