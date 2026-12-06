@@ -2424,14 +2424,6 @@
   "published_at": "2026-12-06T07:00:00+05:45"
  },
  {
-  "id": "claim-2026-12-06-1800",
-  "title": "",
-  "slot_key": "2026-12-06-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-06T11:20:39+00:00",
-  "run": "47643286074"
- },
- {
   "id": "2d6bc32fca72",
   "title": "भ्रष्टाचारको गन्ध आए सरकारविरुद्ध पार्टी उभिन्छः रवि लामिछाने",
   "slot_key": "2026-12-06-1500",
@@ -2472,6 +2464,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-06T17:00:00+05:45",
   "published_at": "2026-12-06T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "46a9da193ac8",
+  "title": "पार्टीको नाम, झन्डा र चुनाव चिह्न प्रयोग गरेको भन्दै देउवासँग कांग्रेसको आपत्ति",
+  "slot_key": "2026-12-06-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-06T11:20:39+00:00",
+  "run": "47643286074",
+  "fb_video_id": "1007981049056673",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-06T18:00:00+05:45",
+  "published_at": "2026-12-06T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
