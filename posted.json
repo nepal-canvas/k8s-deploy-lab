@@ -2424,14 +2424,6 @@
   "published_at": "2026-12-06T07:00:00+05:45"
  },
  {
-  "id": "claim-2026-12-06-1700",
-  "title": "",
-  "slot_key": "2026-12-06-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-06T10:20:43+00:00",
-  "run": "47637926816"
- },
- {
   "id": "2d6bc32fca72",
   "title": "भ्रष्टाचारको गन्ध आए सरकारविरुद्ध पार्टी उभिन्छः रवि लामिछाने",
   "slot_key": "2026-12-06-1500",
@@ -2458,5 +2450,24 @@
   "slot": "national",
   "scheduled_for": "2026-12-06T16:00:00+05:45",
   "published_at": "2026-12-06T16:00:00+05:45"
+ },
+ {
+  "id": "feeb51dba819",
+  "title": "नेपालको सानदार जित,  युगान्डा ६६ रनले पराजित",
+  "slot_key": "2026-12-06-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-06T10:20:43+00:00",
+  "run": "47637926816",
+  "fb_video_id": "28805493735796714",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-06T17:00:00+05:45",
+  "published_at": "2026-12-06T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
