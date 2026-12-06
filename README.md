@@ -1,57 +1,84 @@
 # Nepal Canvas pipeline
 
-Posts 5 original Nepali news Reels a day to the **Nepal Canvas** Facebook Page. Runs on GitHub Actions. Zero cost, no cloud account, no card.
+Makes and schedules original Nepali news Reels for the **Nepal Canvas** Facebook Page: 8 fixed slots a day
+(07, 09, 15, 16, 17, 18, 19, 20 h Nepal time) plus at most one breaking Reel. Runs only on GitHub Actions
+(public repo, standard runners). No cloud account, no database: `posted.json` and `stats.json` in this repo are the state.
 
 ```
-RSS + Trends → Gemini Flash (score + Nepali script) → edge-tts voice → Pexels b-roll + Devanagari cards → ffmpeg → Facebook Reels API
+RSS + Google News + trends -> Gemini (score, Nepali script, scene plan, picture check) -> Gemini TTS voice
+-> Pixabay / Wikipedia / Wikimedia Commons visuals + Devanagari cards -> ffmpeg 1080x1920 -> Facebook Reels API (scheduled)
 ```
 
-## One-time setup (≈ 25 min)
+## How a run works
 
-1. **Page** — create the Facebook Page "Nepal Canvas" (News & media website). Note its Page ID (About → Page transparency).
-2. **Meta app** — developers.facebook.com → Create app → type *Business* → name "Nepal Canvas Publisher". Leave it in **Development mode** (you are the only user, so no App Review is needed).
-3. **User token** — Tools → Graph API Explorer → pick the app → Permissions: `pages_show_list pages_read_engagement pages_manage_posts publish_video` → *Generate Access Token* (one login). Copy it.
-4. **Page token** — on your PC:
-   ```
-   APP_ID=... APP_SECRET=... USER_TOKEN=... python scripts/auth.py
-   ```
-   It prints `FB_PAGE_ID` and a non-expiring `FB_PAGE_TOKEN`.
-5. **Keys** — Google AI Studio → Gemini API key. pixabay.com → log in → pixabay.com/api/docs shows your key (Pexels is optional; new Pexels keys are paused).
-6. **GitHub** — push this repo (private). Settings → Secrets and variables → Actions → add:
-   `GEMINI_API_KEY`, `PIXABAY_API_KEY` (optionally `PEXELS_API_KEY`), `FB_PAGE_ID`, `FB_PAGE_TOKEN` (the 60-day token from the Access Token Debugger's *Extend* button), `FB_APP_ID`, `FB_APP_SECRET` (App settings → Basic). The job refreshes the token itself when < 20 days remain; optional `ALERT_EMAIL` + `GMAIL_APP_PASSWORD` for failure emails.
-7. **Music** — drop 10–20 royalty-free MP3s from pixabay.com/music into `assets/music/`. Optional: a 2 s `assets/intro/intro.mp4` (1080×1920).
+1. **Trigger**: cron-job.org dispatches `post-reel` at :05 and :35 Nepal time; GitHub's own cron (:05/:35 too) is the backup.
+2. **Gate** (`pipeline/schedule.py`): is a slot due in the next ~1 h (or up to 40 min late)? Otherwise exit in seconds.
+3. **Claim** (`scripts/claim.py`): the slot is marked `CLAIMED` and pushed before any work, so a retry cannot post it twice.
+4. **Make** (`pipeline/main.py`): pick a story, write, voice, plan scenes, fetch and check pictures, render.
+5. **Publish** (`pipeline/facebook.py`): upload, then schedule for the exact slot minute. AI-voice Reels carry Meta's
+   AI-info self-disclosure (`is_ai_generated`, switch: repo variable `FB_AI_LABEL`, default on).
+6. **Record** (`scripts/save_state.py`): the slot's row in `posted.json` becomes the Reel's row (one row per slot).
 
-## Test before going live
+## When something fails
 
-- `make dry-run` — builds `out/<timestamp>/reel.mp4` locally, publishes nothing.
-- Actions → *post-reel* → *Run workflow* with mode `draft` — posts one Reel as a **draft** to the Page so you can check it in Meta Business Suite.
-- Happy? The cron takes over: 07:00, 10:00, 13:00, 16:00, 18:00 Nepal time.
+- Any real failure (voice, length, render, publish) **exits 1**: the run is red, GitHub notifies, and the job files a
+  comment on the open issue **"Pipeline failure alert"** (run link only, no logs). Optional email: secrets
+  `ALERT_EMAIL` + `GMAIL_APP_PASSWORD`.
+- Failed **before** anything reached Facebook: the slot is released and the next :05/:35 attempt retries it.
+- Failed **after** the upload finished: the row is kept as `FAILED` with the video id and phase, and is never retried
+  automatically (no duplicate Reels). Check it with *fb-admin -> status*.
+- "No story scored high enough" is not a failure: the slot is skipped and the run is green.
 
-## How a run decides
+## Workflows
 
-- Candidates older than 36 h or already in `posted.json` are dropped.
-- Gemini scores freshness / public interest / source reliability / visual potential / uniqueness, marks `verified`, and rejects allegations, rumours, gossip and graphic content.
-- Nothing ≥ `MIN_SCORE` (60) → an item from `evergreen/` is posted instead. Add your own JSON files there (same shape as the existing ones).
-- Script text may only use the fetched article; the outlet is credited on screen and in the caption.
-- Hard caps: 25 API posts per 24 h (Meta allows 30). Any publish error → saved MP4, exit 0, email alert. No retries.
+| Workflow | What | Trigger |
+| --- | --- | --- |
+| `post-reel` (`post.yml`) | the hourly Reel job | cron-job.org + GitHub cron, manual |
+| `post-link` | paste any news link -> Reel | manual |
+| `fb-admin` | `delete`, `stats`, `list`, `status` (what Facebook says about each recorded Reel) | daily 23:25 NPT stats, manual |
+| `sources-check` | feed health; red when a Nepali feed is empty or older than 24 h | daily 05:55 NPT, manual |
+| `tests` | unit tests (`tests/`), no secrets | every push to a branch, PRs |
+| `voice-test` | voice comparison samples (draft upload only if asked) | manual |
+
+## Testing changes safely
+
+- Work on a branch. On any branch other than `main`: `MODE` is forced to `dry` (`pipeline/config.py`), slots are never
+  claimed (`scripts/claim.py`) and state is never pushed (`scripts/save_state.py`). So *Run workflow* on a branch
+  builds a full Reel as an artifact and publishes nothing.
+- `python -m unittest discover -s tests` runs the unit tests locally.
+- `make dry-run` builds `out/<time>/reel.mp4` locally without publishing.
+
+## Secrets and settings
+
+Secrets: `GEMINI_API_KEY`, `PIXABAY_API_KEY`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `FB_APP_ID`, `FB_APP_SECRET`
+(optional: `PEXELS_API_KEY`, `ALERT_EMAIL`, `GMAIL_APP_PASSWORD`). Repo variables (optional): `FB_AI_LABEL` (`1`/`0`),
+`GRAPH_VERSION` (default `v23.0`).
+
+The Page token needs `pages_manage_posts` and `publish_video` to post, and `read_insights` (with
+`pages_read_engagement`) for plays, reach and watch time in `stats.json`. Without `read_insights` only likes,
+comments and length are saved.
+
+Gemini: one key, one project. Google's API terms forbid working around documented limits, so there is no
+second-project key rotation; each run prints how many Gemini requests it used (`[llm] Gemini requests this run`).
+
+## Content rules
+
+- Scripts use only the fetched article; the outlet is credited on screen and in the caption.
+- Pictures: free licences only (Pixabay licence, Wikimedia Commons PD/CC0/CC BY/CC BY-SA, credited); no identifiable
+  real people, no logos of other channels.
+- No downloading other creators' videos, no engagement bots.
 
 ## Files
 
 | Path | What |
 | --- | --- |
-| `pipeline/sources.py` | RSS / Google News / Trends / DHM fetch, dedupe, coverage count |
-| `pipeline/score.py`, `write.py`, `llm.py` | Gemini calls; prompts live in `prompts/*.txt` |
-| `pipeline/tts.py` | edge-tts `ne-NP-Hemkala` / `ne-NP-Sagar`, alternating daily |
-| `pipeline/visuals.py` | Pexels b-roll, Pillow cards with Noto Sans Devanagari (OFL) |
-| `pipeline/render.py` | ffmpeg: intro → headline → b-roll/cards under voice → credit; music ducked |
-| `pipeline/facebook.py` | Reels Publishing API: start → upload → finish |
-| `pipeline/main.py` | the run; `MODE=publish|draft|dry`, `SLOT=...` |
-| `.github/workflows/post.yml` | cron + manual trigger; commits `posted.json` back |
-
-## Free limits vs use (150 videos/month)
-
-Gemini Flash free tier (15 calls/day) · edge-tts (none) · Pexels 20,000 req/month (~900) · GitHub Actions 2,000 min (~750) · Meta Reels API 30 posts/day (5).
-
-## Not done on purpose
-
-No downloading of other creators' TikTok/YouTube videos, no auto-likes or comment bots. Meta cuts monetization and reach for reused content; this Page is built to be monetized.
+| `pipeline/sources.py`, `trending.py` | feeds, Google News fallback, trend signals, feed health check |
+| `pipeline/score.py`, `write.py`, `llm.py` | Gemini story choice and script; prompts in `prompts/*.txt`; request counter |
+| `pipeline/tts.py` | Gemini TTS (voice Sulafat), edge-tts fallback |
+| `pipeline/scenes.py`, `visuals.py`, `infocards.py` | scene plan, picture search, one batched picture check per scene, map/number cards |
+| `pipeline/render.py` | ffmpeg assembly, subtitles, branding |
+| `pipeline/facebook.py` | Reels API with retries, final status, AI label |
+| `pipeline/analytics.py` | per-Reel insights into `stats.json` |
+| `scripts/claim.py`, `save_state.py` | slot claims and safe state merge (one row per slot) |
+| `scripts/fb_admin.py` | delete / stats / list / status |
+| `tests/` | unit tests |

@@ -266,17 +266,65 @@ def candidates(max_age_hours=None):
     return out
 
 
-if __name__ == "__main__":  # feed health check
-    now = datetime.now(timezone.utc)
+STALE_HOURS = 24   # a Nepali feed with nothing newer than this is reported as stale
+# Known, accepted exceptions (checked Dec 6): reported as warnings, never fail the daily check.
+#   "blocked" = the site blocks automated readers and Google News has no recent items for it either
+#   a number  = the site publishes slowly; stale only after this many hours
+HEALTH_EXPECT = {"Ujyaalo Online": "blocked", "Himal Khabar": 96}
+
+
+def health(now=None):
+    """Fetch every site once. Returns rows [(name, category, items, newest_hours_or_None, feed_url)]."""
     from concurrent.futures import ThreadPoolExecutor
+    now = now or datetime.now(timezone.utc)
     with ThreadPoolExecutor(max_workers=10) as ex:
-        res = list(ex.map(lambda site: (site[0], fetch_site(*site)), SITES))
-    for name, items in res:
-        dated = [datetime.fromisoformat(i["published"]) for i in items]
+        res = list(ex.map(lambda site: (site, fetch_site(*site)), SITES))
+    rows = []
+    for (name, _home, cat, _urls), items in res:
+        dated = [datetime.fromisoformat(i["published"]) for i in items if not i["published"].startswith("2000-")]
         newest = min(((now - d).total_seconds() / 3600 for d in dated), default=None)
-        print(f"FEED {name:22s} items={len(items):3d} newest={'-' if newest is None else f'{newest:.1f}h'}"
-              f" url={items[0]['feed'] if items else '-'}")
+        rows.append((name, cat, len(items), newest, items[0]["feed"] if items else "-"))
+    return rows
+
+
+def problems(rows, expect=None):
+    """Nepali news feeds (not India/world/trends) that returned nothing or nothing recent.
+    Returns (bad, known): `bad` fails the daily check, `known` are accepted exceptions (HEALTH_EXPECT)."""
+    expect = HEALTH_EXPECT if expect is None else expect
+    bad, known = [], []
+    for name, cat, n, newest, _ in rows:
+        if cat in ("india", "world", "trending"):
+            continue
+        rule = expect.get(name)
+        limit = rule if isinstance(rule, (int, float)) else STALE_HOURS
+        if n == 0 or newest is None:
+            (known if rule == "blocked" else bad).append((name, "no items"))
+        elif newest > limit:
+            bad.append((name, f"newest item {newest:.0f} h old"))
+        elif newest > STALE_HOURS:
+            known.append((name, f"newest item {newest:.0f} h old (slow site, limit {limit} h)"))
+    return bad, known
+
+
+if __name__ == "__main__":  # feed health check; `--strict` exits 1 when a Nepali feed is dead or stale
+    import os
+    import sys
+    rows = health()
+    for name, cat, n, newest, url in rows:
+        print(f"FEED {name:22s} items={n:3d} newest={'-' if newest is None else f'{newest:.1f}h'} url={url}")
     for name, err in ERRORS.items():
         print(f"ERR  {name}: {err}")
     for raw in dict.fromkeys(RAW_DATES):
         print(f"DATE unparsed: {raw!r}")
+    bad, known = problems(rows)
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("## Source health\n\n| Feed | Category | Items | Newest (h) |\n|---|---|---|---|\n")
+            for name, cat, n, newest, _ in rows:
+                f.write(f"| {name} | {cat} | {n} | {'-' if newest is None else f'{newest:.1f}'} |\n")
+            f.write(f"\n**Problems:** {', '.join(f'{a} ({b})' for a, b in bad) or 'none'}\n")
+            f.write(f"\n**Known exceptions:** {', '.join(f'{a} ({b})' for a, b in known) or 'none'}\n")
+    print(f"[health] {len(rows)} feeds, {len(bad)} problems: {bad}; known exceptions: {known}")
+    if bad and "--strict" in sys.argv:
+        sys.exit(1)

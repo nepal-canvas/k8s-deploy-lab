@@ -17,7 +17,10 @@ on:
         default: "publish"
 permissions:
   contents: write
-concurrency: post-reel
+  issues: write   # failure alerts are filed as one open issue (see "Report failure")
+concurrency:
+  # main shares one queue with fb-admin (state writes); a feature-branch test run gets its own queue, so it can never delay a real slot
+  group: ${{ github.ref_name == 'main' && 'post-reel' || format('post-reel-{0}', github.ref_name) }}
 jobs:
   reel:
     runs-on: ubuntu-24.04   # pinned: the Ubuntu 26 image (rolled out from Oct 19) is untested here
@@ -27,7 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
-          ref: main   # newest posted.json, not the (older) commit this run was queued on
+          # main: newest posted.json, not the (older) commit this run was queued on. A feature-branch run tests that
+          # branch's code; config.py forces MODE=dry and claim.py/save_state.py refuse to touch the real slots.
+          ref: ${{ github.ref_name }}
       - name: Which slot is due?
         id: gate
         if: github.event_name == 'schedule' || github.event.inputs.when == 'slot'
@@ -66,7 +71,6 @@ jobs:
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}   # optional morning key (see pipeline/config.py)
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -81,6 +85,8 @@ jobs:
           SLOT_KIND: ${{ steps.gate.outputs.kind }}
           BREAKING: ${{ steps.gate.outputs.breaking }}
           MODE: ${{ github.event.inputs.mode || 'publish' }}
+          FB_AI_LABEL: ${{ vars.FB_AI_LABEL || '1' }}       # Meta AI-info self-disclosure (AI voice-over)
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v23.0' }}
         run: python -m pipeline.main
       - name: Save state
         if: always() && steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
@@ -95,3 +101,14 @@ jobs:
             out/*/caption.txt
           retention-days: 7
           if-no-files-found: ignore
+      - name: Report failure (one open issue, a comment per failure; no logs or secrets copied)
+        if: failure() && steps.go.outputs.run == 'yes' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SLOT_KEY: ${{ steps.gate.outputs.key }}
+        run: |
+          body="post-reel failed: $RUN_URL (slot: ${SLOT_KEY:-manual run})"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Pipeline failure alert"' --json number --jq '.[0].number // empty' || true)
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body" || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Pipeline failure alert" --body "$body" || true; fi

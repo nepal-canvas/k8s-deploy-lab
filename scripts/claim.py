@@ -22,6 +22,9 @@ def main(key):
     posted = json.loads(POSTED.read_text()) if POSTED.exists() else []
     taken = [p for p in posted if p.get("slot_key") == key and p.get("state") != "RELEASED"]
     ok = not taken
+    if os.getenv("GITHUB_REF_NAME", "main") not in ("", "main"):   # a branch run must never take a real slot
+        print(f"[claim] branch run ({os.getenv('GITHUB_REF_NAME')}): slots are only claimed from main")
+        ok, taken = False, True
     if ok:
         posted = [p for p in posted if not (p.get("slot_key") == key and p.get("state") == "RELEASED")]
         posted.append({"id": f"claim-{key}", "title": "", "slot_key": key, "state": "CLAIMED",

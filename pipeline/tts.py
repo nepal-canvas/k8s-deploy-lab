@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from . import config
+from . import config, llm
 
 # Flash TTS + style metadata won the owner's blind test (1 Nov 2026); lite is the quota fallback.
 GEMINI_TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"]
@@ -71,6 +71,7 @@ def _gemini_call(text: str, voice: str, wav: Path) -> str | None:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={config.GEMINI_API_KEY}",
                     json=body, timeout=180)
+                llm.count("tts", r.status_code)
                 if r.status_code == 400 and "speech_metadata" in r.text:
                     body["contents"][0]["parts"][0].pop("speech_metadata", None); continue
                 if r.status_code == 429:

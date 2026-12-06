@@ -13,6 +13,25 @@ URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 _FAIL_BUDGET = {"spent": 0.0}
 FAIL_BUDGET_S = 360   # at most 6 min per run waiting on Gemini errors, then give up loudly
 
+# Per-run request counter: every HTTP request to Gemini counts against the free daily quota, failed ones too.
+CALLS = {"text": 0, "vision": 0, "tts": 0, "429": 0, "5xx": 0, "other_err": 0}
+
+
+def count(kind: str, status: int | None = None):
+    CALLS[kind] = CALLS.get(kind, 0) + 1
+    if status == 429:
+        CALLS["429"] += 1
+    elif status and status >= 500:
+        CALLS["5xx"] += 1
+    elif status and status >= 400:
+        CALLS["other_err"] += 1
+
+
+def summary() -> str:
+    total = CALLS["text"] + CALLS["vision"] + CALLS["tts"]
+    return (f"[llm] Gemini requests this run: {total} (text {CALLS['text']}, vision {CALLS['vision']}, "
+            f"tts {CALLS['tts']}; 429 {CALLS['429']}, 5xx {CALLS['5xx']}, other errors {CALLS['other_err']})")
+
 
 def ask_json(system: str, user: str, temperature=0.4) -> dict:
     last = None
@@ -34,6 +53,7 @@ def ask_json(system: str, user: str, temperature=0.4) -> dict:
                     },
                     timeout=60,
                 )
+                count("text", r.status_code)
                 if r.status_code >= 500:   # Gemini overloaded: another model is faster than waiting
                     last = f"{r.status_code}"; print(f"[llm] {model}: {last}, trying next model"); break
                 if r.status_code == 429:
@@ -47,6 +67,7 @@ def ask_json(system: str, user: str, temperature=0.4) -> dict:
                 text = re.sub(r"^```(json)?|```$", "", text.strip(), flags=re.M).strip()
                 return json.loads(text)
             except requests.exceptions.Timeout:
+                count("text")
                 last = "timeout"; print(f"[llm] {model}: no answer in 60 s, trying next model")
                 _FAIL_BUDGET["spent"] += 60
                 break
@@ -60,19 +81,28 @@ VISION_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-fl
 
 
 def ask_image(prompt: str, jpeg: bytes, temperature=0.0) -> dict:
-    """One image + a question -> parsed JSON. Raises on failure (callers fail open).
-    Kept cheap on purpose: one try per model, short timeout, no waiting on 429 (the caller has a time budget)."""
+    """One image + a question -> parsed JSON. Raises on failure (callers fail open)."""
+    return ask_images(prompt, [jpeg], temperature)
+
+
+def ask_images(prompt: str, jpegs: list, temperature=0.0) -> dict:
+    """Several images (labelled Picture 0..n-1) + one question -> parsed JSON in ONE request per model tried.
+    Raises on failure (callers fail open). Kept cheap: one try per model, short timeout, no waiting on 429."""
     import base64
     last = None
+    parts = []
+    for i, jpeg in enumerate(jpegs):
+        parts.append({"text": f"Picture {i}:"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}})
+    parts.append({"text": prompt})
     for model in VISION_MODELS:
         try:
             r = requests.post(
                 URL.format(model=model, key=config.GEMINI_API_KEY),
-                json={"contents": [{"role": "user", "parts": [
-                    {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}},
-                    {"text": prompt}]}],
+                json={"contents": [{"role": "user", "parts": parts}],
                       "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"}},
-                timeout=20)
+                timeout=30)
+            count("vision", r.status_code)
             if r.status_code >= 400:
                 last = f"{model} {r.status_code}"; continue
             text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
