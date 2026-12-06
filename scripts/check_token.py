@@ -1,10 +1,13 @@
 """Read-only check of the Facebook Page token. It never prints, saves or commits a token.
 
-  python scripts/check_token.py [all|current|new] [--video VIDEO_ID]
+  python scripts/check_token.py [all|current|new|selection] [--video VIDEO_ID]
 
   all      checks FB_PAGE_TOKEN and, if saved, FB_PAGE_TOKEN_NEW; the worse result decides the exit code (default)
   current  checks FB_PAGE_TOKEN (the token publishing uses unless a valid replacement is saved)
   new      checks FB_PAGE_TOKEN_NEW (the replacement; it must also have the two insights permissions)
+  selection  runs the real choice in pipeline/token.py against Meta for four cases and shows which secret a run
+           would use: replacement not set, a made-up invalid value, the old token in its place (valid but missing
+           the insights permissions), and the real FB_PAGE_TOKEN_NEW if saved. Read-only; prints secret names only.
 
 Two Graph API reads, nothing else:
   1. GET /debug_token  (app token in the Authorization header): valid?, Page, permissions, expiry dates
@@ -18,10 +21,12 @@ Exit code: 0 = token works for publishing (insights may still be missing),
            1 = token invalid, wrong app or Page, a publishing permission is missing, or it expires within 14 days,
            2 = the check itself could not run (no token, network error, unexpected error).
 """
+import io
 import json
 import os
 import re
 import sys
+from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -205,14 +210,50 @@ def _summary(report, red):
         f.write(red(text))
 
 
+def selection(out=print) -> int:
+    """Run pipeline/token.py's real choice for each case, with real answers from Meta. Read-only."""
+    sys.path.insert(0, str(ROOT))
+    from pipeline import token as tk
+    old, real_new = os.getenv("FB_PAGE_TOKEN", ""), os.getenv("FB_PAGE_TOKEN_NEW", "")
+    app_id, app_secret = os.getenv("FB_APP_ID", ""), os.getenv("FB_APP_SECRET", "")
+    red = Redactor(old, real_new, app_secret, f"{app_id}|{app_secret}")
+    cases = [("replacement not set", "", "FB_PAGE_TOKEN"),
+             ("replacement is a made-up invalid value", "not-a-real-token-0000", "FB_PAGE_TOKEN"),
+             ("replacement = the old token (valid, lacks the insights permissions)", old, "FB_PAGE_TOKEN")]
+    if real_new:
+        cases.append(("the real FB_PAGE_TOKEN_NEW secret", real_new, "FB_PAGE_TOKEN_NEW"))
+    else:
+        out("[selection] FB_PAGE_TOKEN_NEW is not saved yet: the real-replacement case is skipped")
+    bad = 0
+    try:
+        for label, value, expect in cases:
+            os.environ["FB_PAGE_TOKEN_NEW"] = value
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                tk.choose(app_id, app_secret)
+            said = buf.getvalue().strip().replace("\n", " ")
+            got = "FB_PAGE_TOKEN_NEW" if "using FB_PAGE_TOKEN_NEW" in said else "FB_PAGE_TOKEN"
+            ok = got == expect
+            bad += not ok
+            out(red(f"[selection] {'OK  ' if ok else 'FAIL'} {label}: a run would use {got} | {said}"))
+    finally:
+        if real_new:
+            os.environ["FB_PAGE_TOKEN_NEW"] = real_new
+        else:
+            os.environ.pop("FB_PAGE_TOKEN_NEW", None)
+    return 1 if bad else 0
+
+
 def main(argv):
-    which = next((w for w in ("all", "current", "new") if w in argv), "all")
+    which = next((w for w in ("all", "current", "new", "selection") if w in argv), "all")
     video = argv[argv.index("--video") + 1] if "--video" in argv and argv.index("--video") + 1 < len(argv) else None
     if video and not video.isdigit():
         video = None
     red = Redactor(os.getenv("FB_PAGE_TOKEN", ""), os.getenv("FB_PAGE_TOKEN_NEW", ""), os.getenv("FB_APP_SECRET", ""))
     try:
-        if which == "all":
+        if which == "selection":
+            code = selection(out=lambda s: print(red(s)))
+        elif which == "all":
             code, _ = check("current", video)
             if os.getenv("FB_PAGE_TOKEN_NEW"):
                 code = max(code, check("new", video)[0])
