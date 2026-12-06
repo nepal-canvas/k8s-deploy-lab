@@ -17,8 +17,8 @@ TOK = "EAAFakePageToken1234567890abcdefXYZ"
 NEW = "EAAOtherNewToken0987654321zyxwvuQ"
 SECRET = "0123456789abcdef0123456789abcdef"
 ENV = {"FB_PAGE_TOKEN": TOK, "FB_APP_ID": "111222333", "FB_APP_SECRET": SECRET, "FB_PAGE_ID": "555"}
-ALL = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "publish_video",
-       "read_insights", "pages_manage_engagement"]
+ALL = ["pages_show_list", "pages_read_engagement", "pages_manage_posts",
+       "read_insights", "pages_manage_engagement"]   # the five the new token needs
 
 
 class Resp:
@@ -74,14 +74,23 @@ class CheckTokenTests(unittest.TestCase):
         self.assertNoSecrets(text)
 
     def test_current_token_without_insights_is_not_a_failure(self):
-        scopes = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "publish_video"]
+        # the real permissions of today's working token (read-only check, 6 Dec 2026)
+        scopes = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "public_profile"]
         code, text, _ = self.run_check(lambda u: debug(scopes=scopes, expires=int(time.time()) + 40 * 86400)
                                        if "debug_token" in u else INSIGHTS_DENIED)
         self.assertEqual(code, 0)
         self.assertIn("MISSING read_insights", text)
         self.assertIn("insights: FAILED", text)
         self.assertIn("days)", text)
+        self.assertIn("absent  publish_video", text)
+        self.assertNotIn("MISSING publish_video", text)
         self.assertNoSecrets(text)
+
+    def test_expiring_within_14_days_exits_1(self):
+        code, text, _ = self.run_check(lambda u: debug(expires=int(time.time()) + 5 * 86400)
+                                       if "debug_token" in u else INSIGHTS_OK)
+        self.assertEqual(code, 1)
+        self.assertIn("WARNING: the token expires in", text)
 
     def test_invalid_token_exits_1(self):
         code, text, _ = self.run_check(lambda u: debug(valid=False) if "debug_token" in u else INSIGHTS_DENIED)
