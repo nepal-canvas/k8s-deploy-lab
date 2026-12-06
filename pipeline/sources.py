@@ -267,6 +267,10 @@ def candidates(max_age_hours=None):
 
 
 STALE_HOURS = 24   # a Nepali feed with nothing newer than this is reported as stale
+# Known, accepted exceptions (checked Dec 6): reported as warnings, never fail the daily check.
+#   "blocked" = the site blocks automated readers and Google News has no recent items for it either
+#   a number  = the site publishes slowly; stale only after this many hours
+HEALTH_EXPECT = {"Ujyaalo Online": "blocked", "Himal Khabar": 96}
 
 
 def health(now=None):
@@ -283,17 +287,23 @@ def health(now=None):
     return rows
 
 
-def problems(rows):
-    """Nepali news feeds (not India/world/trends) that returned nothing or nothing recent."""
-    bad = []
+def problems(rows, expect=None):
+    """Nepali news feeds (not India/world/trends) that returned nothing or nothing recent.
+    Returns (bad, known): `bad` fails the daily check, `known` are accepted exceptions (HEALTH_EXPECT)."""
+    expect = HEALTH_EXPECT if expect is None else expect
+    bad, known = [], []
     for name, cat, n, newest, _ in rows:
         if cat in ("india", "world", "trending"):
             continue
+        rule = expect.get(name)
+        limit = rule if isinstance(rule, (int, float)) else STALE_HOURS
         if n == 0 or newest is None:
-            bad.append((name, "no items"))
-        elif newest > STALE_HOURS:
+            (known if rule == "blocked" else bad).append((name, "no items"))
+        elif newest > limit:
             bad.append((name, f"newest item {newest:.0f} h old"))
-    return bad
+        elif newest > STALE_HOURS:
+            known.append((name, f"newest item {newest:.0f} h old (slow site, limit {limit} h)"))
+    return bad, known
 
 
 if __name__ == "__main__":  # feed health check; `--strict` exits 1 when a Nepali feed is dead or stale
@@ -306,7 +316,7 @@ if __name__ == "__main__":  # feed health check; `--strict` exits 1 when a Nepal
         print(f"ERR  {name}: {err}")
     for raw in dict.fromkeys(RAW_DATES):
         print(f"DATE unparsed: {raw!r}")
-    bad = problems(rows)
+    bad, known = problems(rows)
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
@@ -314,6 +324,7 @@ if __name__ == "__main__":  # feed health check; `--strict` exits 1 when a Nepal
             for name, cat, n, newest, _ in rows:
                 f.write(f"| {name} | {cat} | {n} | {'-' if newest is None else f'{newest:.1f}'} |\n")
             f.write(f"\n**Problems:** {', '.join(f'{a} ({b})' for a, b in bad) or 'none'}\n")
-    print(f"[health] {len(rows)} feeds, {len(bad)} problems: {bad}")
+            f.write(f"\n**Known exceptions:** {', '.join(f'{a} ({b})' for a, b in known) or 'none'}\n")
+    print(f"[health] {len(rows)} feeds, {len(bad)} problems: {bad}; known exceptions: {known}")
     if bad and "--strict" in sys.argv:
         sys.exit(1)
