@@ -14,7 +14,7 @@ Output: a short report in the log and the job summary. Every line passes through
 removes the token, the app secret and anything shaped like an access token. Network errors are
 reported by type only, because a library error message can contain the request URL.
 Exit code: 0 = token works for publishing (insights may still be missing),
-           1 = token invalid, wrong app or Page, or a publishing permission is missing,
+           1 = token invalid, wrong app or Page, a publishing permission is missing, or it expires within 14 days,
            2 = the check itself could not run (no token, network error, unexpected error).
 """
 import json
@@ -39,7 +39,9 @@ INSIGHTS = {
     "read_insights": "GET /{video-id}/video_insights (plays, watch time)",
     "pages_manage_engagement": "GET /{video-id}/video_insights (plays, watch time)",
 }
-KEEP = {"publish_video": "in today's working token; kept so publishing does not change"}
+# Not needed: this repo publishes only through /{page-id}/video_reels, and the working token has no publish_video.
+NOT_NEEDED = {"publish_video": "not used (Reels publish via video_reels); today's working token has no publish_video"}
+WARN_DAYS = 14   # exit 1 when the token expires within this many days, so the daily run alerts in time
 
 _TOKEN_SHAPES = [
     re.compile(r"EAA[A-Za-z0-9]{10,}"),
@@ -144,10 +146,12 @@ def check(which="current", video=None, out=print):
         + f"   data access expires: {dexp}" + (f" ({dexp_days} days)" if dexp_days is not None else ""))
     if d.get("error"):
         say(f"[check-token] Meta says: {d['error'].get('message', '')[:160]}")
-    for group, perms in (("publishing", PUBLISH), ("insights", INSIGHTS), ("kept", KEEP)):
+    for group, perms in (("publishing", PUBLISH), ("insights", INSIGHTS)):
         for p, why in perms.items():
             say(f"[check-token]   {'OK     ' if p in scopes else 'MISSING'} {p:<24} {why}")
-    extra = sorted(scopes - set(PUBLISH) - set(INSIGHTS) - set(KEEP))
+    for p, why in NOT_NEEDED.items():
+        say(f"[check-token]   {'present' if p in scopes else 'absent '} {p:<24} {why}")
+    extra = sorted(scopes - set(PUBLISH) - set(INSIGHTS) - set(NOT_NEEDED))
     if extra:
         say(f"[check-token]   other permissions on the token (not used by this repo): {', '.join(extra)}")
 
@@ -167,11 +171,15 @@ def check(which="current", video=None, out=print):
 
     publish_ok = report["valid"] and report["app_ok"] and report["page_ok"] is not False and set(PUBLISH) <= scopes
     report["publishing_ok"] = publish_ok
+    expiring = exp_days is not None and exp_days < WARN_DAYS
+    report["expiring_soon"] = expiring
+    if expiring:
+        say(f"[check-token] WARNING: the token expires in {exp_days} days; replace it before then")
     say(f"[check-token] VERDICT publishing: {'OK' if publish_ok else 'PROBLEM'}   "
         f"insights: {report['insights'].upper()}   "
         f"expiry: {exp if exp == 'never' else f'{exp} ({exp_days} days)'}")
     _summary(report, red)
-    return (0 if publish_ok else 1), report
+    return (0 if publish_ok and not expiring else 1), report
 
 
 def _summary(report, red):
