@@ -292,9 +292,15 @@ def selection(out=print) -> int:
     old, real_new = os.getenv("FB_PAGE_TOKEN", ""), os.getenv("FB_PAGE_TOKEN_NEW", "")
     app_id, app_secret = os.getenv("FB_APP_ID", ""), os.getenv("FB_APP_SECRET", "")
     red = Redactor(old, real_new, app_secret, f"{app_id}|{app_secret}")
+    # Third case: the old token as the replacement. Meta records permissions per app and user, so once the user
+    # grants read_insights, the old Page token reports it too. Ask Meta first and expect what its answer implies:
+    # missing a permission -> fall back to FB_PAGE_TOKEN; all four -> use the replacement.
+    old_ok, old_why = tk._usable(old, app_id, app_secret, tk.config.FB_PAGE_ID) if old else (False, "not set")
+    third = (("replacement = the old token (Meta now reports all four permissions on it too)", old, "FB_PAGE_TOKEN_NEW")
+             if old_ok else (f"replacement = the old token ({old_why})", old, "FB_PAGE_TOKEN"))
     cases = [("replacement not set", "", "FB_PAGE_TOKEN"),
              ("replacement is a made-up invalid value", "not-a-real-token-0000", "FB_PAGE_TOKEN"),
-             ("replacement = the old token (valid, lacks the insights permissions)", old, "FB_PAGE_TOKEN")]
+             third]
     if real_new:
         cases.append(("the real FB_PAGE_TOKEN_NEW secret", real_new, "FB_PAGE_TOKEN_NEW"))
     else:
