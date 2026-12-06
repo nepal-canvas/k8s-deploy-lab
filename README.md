@@ -55,13 +55,14 @@ Secrets: `GEMINI_API_KEY`, `PIXABAY_API_KEY`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `FB
 `GRAPH_VERSION` (default `v23.0`).
 
 The Page token needs `pages_show_list`, `pages_read_engagement` and `pages_manage_posts` to publish Reels
-(`POST /{page-id}/video_reels`), plus `read_insights` and `pages_manage_engagement` for plays and watch time
-(`GET /{video-id}/video_insights`). `publish_video` is not needed. Without the two insights permissions only likes,
+(`POST /{page-id}/video_reels`), plus `read_insights` for plays and watch time
+(`GET /{video-id}/video_insights`). `publish_video` and `pages_manage_engagement` are not needed: a live test
+(6 Dec 2026) read Reel insights without the latter, which would only allow editing Page comments. Without `read_insights` only likes,
 comments and length are saved.
 
 Token rules: the token lives only in GitHub Secrets; nothing refreshes, stores, prints or commits it.
 To replace it safely, save the new one as `FB_PAGE_TOKEN_NEW`: each run uses it only if Meta confirms it is valid,
-for our app and Page, with all five permissions; otherwise the run uses `FB_PAGE_TOKEN`. Deleting that
+for our app and Page, with all four permissions; otherwise the run uses `FB_PAGE_TOKEN`. Deleting that
 secret rolls back. Once the new token has published and read insights, paste it into
 `FB_PAGE_TOKEN` and delete `FB_PAGE_TOKEN_NEW`. The `token-check` workflow (daily, and by hand) reports validity,
 permissions, expiry and an insights test without printing the token, and fails 14 days before expiry.
