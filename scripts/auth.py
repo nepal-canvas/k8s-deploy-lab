@@ -1,7 +1,7 @@
 """One-time: short-lived user token -> long-lived user token -> non-expiring Page token.
 Usage: APP_ID=... APP_SECRET=... USER_TOKEN=... python scripts/auth.py
 Get USER_TOKEN from Graph API Explorer with scopes:
-  pages_show_list pages_read_engagement pages_manage_posts read_insights pages_manage_engagement
+  pages_show_list pages_read_engagement pages_manage_posts read_insights
 Run it on your own computer only (never in a workflow): it prints the Page token so you can paste it into
 the FB_PAGE_TOKEN_NEW secret.
 """

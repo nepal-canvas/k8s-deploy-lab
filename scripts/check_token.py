@@ -23,6 +23,7 @@ Exit code: 0 = token works for publishing (insights may still be missing),
 """
 import io
 import json
+import time
 import os
 import re
 import sys
@@ -43,10 +44,12 @@ PUBLISH = {
 }
 INSIGHTS = {
     "read_insights": "GET /{video-id}/video_insights (plays, watch time)",
-    "pages_manage_engagement": "GET /{video-id}/video_insights (plays, watch time)",
 }
 # Not needed: this repo publishes only through /{page-id}/video_reels, and the working token has no publish_video.
-NOT_NEEDED = {"publish_video": "not used (Reels publish via video_reels); today's working token has no publish_video"}
+NOT_NEEDED = {
+    "publish_video": "not used (Reels publish via video_reels); today's working token has no publish_video",
+    "pages_manage_engagement": "not needed: Reel insights read without it (live test 6 Dec 2026); it allows editing Page comments",
+}
 WARN_DAYS = 14   # exit 1 when the token expires within this many days, so the daily run alerts in time
 
 _TOKEN_SHAPES = [
@@ -78,22 +81,57 @@ def _when(ts):
     return d.strftime("%Y-%m-%d"), days
 
 
-def graph_get(path, params, token, red):
-    """GET a Graph path. Returns (json, None) or (None, short redacted error). Never raises."""
+# Meta error codes, so a refusal for permissions is never confused with a blip (Graph API error reference).
+RATE_LIMIT_CODES = {4, 17, 32, 613, 80001}     # app, user, Page and per-hour call limits
+TEMPORARY_CODES = {1, 2}                       # unknown error / service temporarily unavailable
+TOKEN_CODES = {102, 190}                       # session or access token invalid
+PERMISSION_CODES = {10, 283}                   # plus 200-299: permission errors
+RETRY_WAIT = 10                                # seconds before the one retry of a temporary failure
+
+
+def classify(status, code, err):
+    """Kind of a failed Graph call: network, rate_limit, temporary, token, permission or other."""
+    if status is None:
+        return "network"
+    if status == 429 or code in RATE_LIMIT_CODES:
+        return "rate_limit"
+    if status >= 500 or code in TEMPORARY_CODES or (err or {}).get("is_transient"):
+        return "temporary"
+    if code in TOKEN_CODES:
+        return "token"
+    if code in PERMISSION_CODES or (isinstance(code, int) and 200 <= code <= 299):
+        return "permission"
+    return "other"
+
+
+def _graph(path, params, token, red):
+    """GET a Graph path. Returns (json, None, None, info) or (None, redacted error, kind, info), where info holds
+    the HTTP status, Meta error code, subcode and is_transient (never a token). Never raises."""
+    info = {"status": None, "code": None, "subcode": None, "is_transient": None}
     try:
         r = requests.get(f"{GRAPH}/{path}", params=params, timeout=30,
                          headers={"Authorization": f"Bearer {token}"})
     except requests.RequestException as e:
-        return None, f"network error ({type(e).__name__})"
+        return None, f"network error ({type(e).__name__})", "network", info
+    info["status"] = r.status_code
     try:
         body = r.json()
     except ValueError:
-        return None, f"HTTP {r.status_code}, not JSON"
+        return None, f"HTTP {r.status_code}, not JSON", ("temporary" if r.status_code >= 500 else "other"), info
     if not r.ok or (isinstance(body, dict) and "error" in body):
         err = body.get("error", {}) if isinstance(body, dict) else {}
+        info.update(code=err.get("code"), subcode=err.get("error_subcode"), is_transient=err.get("is_transient"))
         msg = str(err.get("message", ""))[:160]
-        return None, red(f"HTTP {r.status_code}, code {err.get('code')}, subcode {err.get('error_subcode')}: {msg}")
-    return body, None
+        kind = classify(r.status_code, err.get("code"), err)
+        return None, red(f"HTTP {r.status_code}, code {err.get('code')}, subcode {err.get('error_subcode')}: {msg}"), \
+            kind, info
+    return body, None, None, info
+
+
+def graph_get(path, params, token, red):
+    """GET a Graph path. Returns (json, None) or (None, short redacted error). Never raises."""
+    body, err, _, _ = _graph(path, params, token, red)
+    return body, err
 
 
 def recent_reel():
@@ -163,24 +201,61 @@ def check(which="current", video=None, out=print):
 
     vid = video or recent_reel()
     if vid:
-        ins, err = graph_get(f"{vid}/video_insights", {"metric": "blue_reels_play_count"}, tok, red)
+        params = {"metric": "blue_reels_play_count"}          # the pipeline's own call: no period (lifetime)
+        ins, err, kind, info = _graph(f"{vid}/video_insights", params, tok, red)
+        if kind in ("network", "rate_limit", "temporary"):   # only these are retried, once
+            say(f"[check-token] insights call hit a {kind.replace('_', ' ')} ({err}); retrying once in {RETRY_WAIT}s")
+            time.sleep(RETRY_WAIT)
+            ins, err, kind, info = _graph(f"{vid}/video_insights", params, tok, red)
+        status = info["status"]
+        # a record that lets anyone repeat the test (never a token)
+        say(f"[check-token] insights record: {datetime.now(timezone.utc).isoformat(timespec='seconds')}  "
+            f"GET {GRAPH.rsplit('/', 1)[-1]}/{vid}/video_insights metric={params['metric']} (period not set)  "
+            f"HTTP {status if status is not None else 'none'}  Meta code {info['code']}  subcode {info['subcode']}  "
+            f"is_transient {info['is_transient']}  outcome {kind or 'ok'}  "
+            f"permissions on token: {', '.join(sorted(scopes)) or 'none'}")
         if err:
-            report["insights"] = "failed"
-            say(f"[check-token] insights test on Reel {vid}: FAILED - {err}")
+            report["insights"] = {"permission": "permission", "network": "inconclusive", "rate_limit": "inconclusive",
+                                  "temporary": "inconclusive"}.get(kind, "error")
+            report["insights_kind"] = kind
+            say(f"[check-token] insights test on Reel {vid}: {report['insights'].upper()} ({kind}) - {err}")
         else:
             vals = [(m.get("name"), (m.get("values") or [{}])[0].get("value")) for m in ins.get("data", [])]
-            report["insights"] = "ok"
-            say(f"[check-token] insights test on Reel {vid}: OK {vals}")
+            if any(isinstance(v, (int, float)) for _, v in vals):
+                report["insights"] = "ok"
+                say(f"[check-token] insights test on Reel {vid}: OK {vals}")
+            else:   # an empty answer is not evidence that insights work, nor proof of a permission problem
+                report["insights"] = "empty"
+                say(f"[check-token] insights test on Reel {vid}: NO DATA (HTTP {status}, Meta answered without a number)")
     else:
         report["insights"] = "skipped"
         say("[check-token] insights test skipped: no published Reel found in posted.json")
 
     publish_ok = report["valid"] and report["app_ok"] and report["page_ok"] is not False and set(PUBLISH) <= scopes
     report["publishing_ok"] = publish_ok
-    insights_required = which == "new"   # the replacement exists to add insights, so missing them is a failure
-    insights_missing = not set(INSIGHTS) <= scopes or report["insights"] == "failed"
+    # The replacement exists to add insights, so missing them is a failure. Any token that HAS read_insights must
+    # also really read them: we rely on a live test (6 Dec 2026) showing pages_manage_engagement is not needed,
+    # although Meta's reference lists it, so the daily run must notice if Meta starts enforcing it.
+    insights_required = which == "new" or "read_insights" in scopes
+    outcome = report["insights"]
+    insights_missing = not set(INSIGHTS) <= scopes or outcome in ("permission", "inconclusive", "error", "empty")
     if insights_required and insights_missing:
-        say("[check-token] PROBLEM: the replacement token cannot read insights")
+        if not set(INSIGHTS) <= scopes:
+            why = "the token does not have read_insights"
+        elif outcome == "permission" and "pages_manage_engagement" not in scopes:
+            why = ("Meta refused it for permissions although read_insights is granted; "
+                   "Meta may now require pages_manage_engagement (its reference lists it)")
+        elif outcome == "permission":
+            why = "Meta refused it for permissions"
+        elif outcome == "inconclusive":
+            why = (f"the check could not complete ({report.get('insights_kind', '').replace('_', ' ')}, after one retry); "
+                   "this is not a permission verdict, the next run checks again")
+        elif outcome == "empty":
+            why = ("Meta answered without a number; this is not a permission verdict "
+                   "(a very new Reel or an unavailable metric can do this), check by hand")
+        else:
+            why = "Meta returned an error that is not a permission refusal; see the message above"
+        say(f"[check-token] PROBLEM: this token cannot read Reel insights: {why}")
     expiring = exp_days is not None and exp_days < WARN_DAYS
     report["expiring_soon"] = expiring
     if expiring:
