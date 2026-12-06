@@ -2,6 +2,9 @@ name: token-check
 # Read-only check of the Facebook Page token: valid?, permissions, expiry, does insights work.
 # Never prints the token, never changes posted.json, never pushes, never publishes.
 on:
+  push:   # branch test only: a manual-only workflow cannot be started from a branch; remove before merging
+    branches: [token-check]
+    paths: [scripts/check_token.py, .github/workflows/token-check.yml]
   workflow_dispatch:
     inputs:
       which:
@@ -34,7 +37,7 @@ jobs:
           FB_PAGE_TOKEN_NEW: ${{ secrets.FB_PAGE_TOKEN_NEW }}
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
-          WHICH: ${{ github.event.inputs.which }}
+          WHICH: ${{ github.event.inputs.which || 'current' }}
           VIDEO: ${{ github.event.inputs.video }}
         run: |
           case "$WHICH" in current|new) ;; *) echo "which must be current or new"; exit 2;; esac
