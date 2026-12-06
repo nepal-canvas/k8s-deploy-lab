@@ -3,15 +3,15 @@ name: token-check
 # Never prints the token, never changes posted.json, never pushes, never publishes.
 on:
   push:   # branch test only: a manual-only workflow cannot be started from a branch; remove before merging
-    branches: [token-check]
+    branches: [token-check, token-swap]
     paths: [scripts/check_token.py, .github/workflows/token-check.yml]
   schedule:
     - cron: "25 1 * * *"   # 07:10 Nepal time, daily (runs from main only, once merged); a failed run emails the owner
   workflow_dispatch:
     inputs:
       which:
-        description: "current (FB_PAGE_TOKEN, used for publishing) | new (FB_PAGE_TOKEN_NEW, not used for publishing)"
-        default: current
+        description: "all (both tokens) | current (FB_PAGE_TOKEN) | new (FB_PAGE_TOKEN_NEW)"
+        default: all
       video:
         description: "optional Reel id for the insights test (default: newest live Reel in posted.json)"
         default: ""
@@ -39,10 +39,10 @@ jobs:
           FB_PAGE_TOKEN_NEW: ${{ secrets.FB_PAGE_TOKEN_NEW }}
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
-          WHICH: ${{ github.event.inputs.which || 'current' }}
+          WHICH: ${{ github.event.inputs.which || 'all' }}
           VIDEO: ${{ github.event.inputs.video }}
         run: |
-          case "$WHICH" in current|new) ;; *) echo "which must be current or new"; exit 2;; esac
+          case "$WHICH" in all|current|new) ;; *) echo "which must be all, current or new"; exit 2;; esac
           VIDEO_CLEAN=$(printf '%s' "$VIDEO" | tr -cd '0-9')
           if [ -n "$VIDEO_CLEAN" ]; then python scripts/check_token.py "$WHICH" --video "$VIDEO_CLEAN"
           else python scripts/check_token.py "$WHICH"; fi
