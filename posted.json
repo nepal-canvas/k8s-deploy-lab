@@ -2451,7 +2451,7 @@
   "id": "claim-brk-2026-12-06-2035",
   "title": "",
   "slot_key": "brk-2026-12-06-2035",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2026-12-06T14:50:39+00:00",
   "run": "47663242374"
  },
