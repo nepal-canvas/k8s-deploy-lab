@@ -2424,14 +2424,6 @@
   "published_at": "2026-12-06T07:00:00+05:45"
  },
  {
-  "id": "claim-2026-12-06-2000",
-  "title": "",
-  "slot_key": "2026-12-06-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-06T13:20:35+00:00",
-  "run": "47654401155"
- },
- {
   "id": "2d6bc32fca72",
   "title": "भ्रष्टाचारको गन्ध आए सरकारविरुद्ध पार्टी उभिन्छः रवि लामिछाने",
   "slot_key": "2026-12-06-1500",
@@ -2510,6 +2502,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-06T19:00:00+05:45",
   "published_at": "2026-12-06T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "7338c25089c0",
+  "title": "भोटेकोशी बाढी : मृत घोषित काभ्रेपलाञ्चोकका ३५ जनाको परिवारलाई राहत वितरण गरिँदै",
+  "slot_key": "2026-12-06-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-06T13:20:35+00:00",
+  "run": "47654401155",
+  "fb_video_id": "1158925213344591",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-06T20:00:00+05:45",
+  "published_at": "2026-12-06T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
