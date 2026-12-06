@@ -1,4 +1,4 @@
-"""Commit posted.json / stats.json / token.enc / maps safely when several runs finish at once.
+"""Commit posted.json / stats.json / maps safely when several runs finish at once.
 
 Our copy is merged into the newest origin/main, then pushed; on a race we fetch again and retry.
 Plain `git pull --rebase` conflicts on JSON appends.
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["posted.json", "stats.json", "token.enc"]
+FILES = ["posted.json", "stats.json"]   # never a token file: tokens live in GitHub Secrets only
 MAX_ROWS = 5000   # was 500, which silently dropped history; ~9 rows a day fits >1 year
 RANK = {"CLAIMED": 0, "RELEASED": 1, "USED": 2, "FAILED": 3, "DRAFT": 4, "SCHEDULED": 4, "PUBLISHED": 4,
         "DELETED": 5}
@@ -99,14 +99,12 @@ def main(msg):
             st[vid] = {**st.get(vid, {}), **row}
         if st:
             (ROOT / "stats.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
-        if (keep / "token.enc").exists():
-            shutil.copy(keep / "token.enc", ROOT / "token.enc")
         if (keep / "maps").exists():
             shutil.copytree(keep / "maps", maps, dirs_exist_ok=True)
-        for f in ["posted.json", "stats.json", "token.enc", "assets/maps"]:
+        for f in ["posted.json", "stats.json", "assets/maps"]:
             if (ROOT / f).exists():
                 git("add", "-A", f)
-        git("rm", "-q", "--cached", "--ignore-unmatch", "token.json", check=False)
+        git("rm", "-q", "--cached", "--ignore-unmatch", "token.json", "token.enc", check=False)
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("[state] nothing to save"); return
         git("commit", "-q", "-m", msg)
