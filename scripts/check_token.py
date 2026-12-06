@@ -1,9 +1,10 @@
 """Read-only check of the Facebook Page token. It never prints, saves or commits a token.
 
-  python scripts/check_token.py [current|new] [--video VIDEO_ID]
+  python scripts/check_token.py [all|current|new] [--video VIDEO_ID]
 
-  current  checks FB_PAGE_TOKEN (the token every publishing workflow uses today)
-  new      checks FB_PAGE_TOKEN_NEW (a replacement saved side by side; publishing does not use it)
+  all      checks FB_PAGE_TOKEN and, if saved, FB_PAGE_TOKEN_NEW; the worse result decides the exit code (default)
+  current  checks FB_PAGE_TOKEN (the token publishing uses unless a valid replacement is saved)
+  new      checks FB_PAGE_TOKEN_NEW (the replacement; it must also have the two insights permissions)
 
 Two Graph API reads, nothing else:
   1. GET /debug_token  (app token in the Authorization header): valid?, Page, permissions, expiry dates
@@ -171,6 +172,10 @@ def check(which="current", video=None, out=print):
 
     publish_ok = report["valid"] and report["app_ok"] and report["page_ok"] is not False and set(PUBLISH) <= scopes
     report["publishing_ok"] = publish_ok
+    insights_required = which == "new"   # the replacement exists to add insights, so missing them is a failure
+    insights_missing = not set(INSIGHTS) <= scopes or report["insights"] == "failed"
+    if insights_required and insights_missing:
+        say("[check-token] PROBLEM: the replacement token cannot read insights")
     expiring = exp_days is not None and exp_days < WARN_DAYS
     report["expiring_soon"] = expiring
     if expiring:
@@ -179,7 +184,8 @@ def check(which="current", video=None, out=print):
         f"insights: {report['insights'].upper()}   "
         f"expiry: {exp if exp == 'never' else f'{exp} ({exp_days} days)'}")
     _summary(report, red)
-    return (0 if publish_ok and not expiring else 1), report
+    bad = not publish_ok or expiring or (insights_required and insights_missing)
+    return (1 if bad else 0), report
 
 
 def _summary(report, red):
@@ -200,13 +206,18 @@ def _summary(report, red):
 
 
 def main(argv):
-    which = "new" if "new" in argv else "current"
+    which = next((w for w in ("all", "current", "new") if w in argv), "all")
     video = argv[argv.index("--video") + 1] if "--video" in argv and argv.index("--video") + 1 < len(argv) else None
     if video and not video.isdigit():
         video = None
     red = Redactor(os.getenv("FB_PAGE_TOKEN", ""), os.getenv("FB_PAGE_TOKEN_NEW", ""), os.getenv("FB_APP_SECRET", ""))
     try:
-        code, _ = check(which, video)
+        if which == "all":
+            code, _ = check("current", video)
+            if os.getenv("FB_PAGE_TOKEN_NEW"):
+                code = max(code, check("new", video)[0])
+        else:
+            code, _ = check(which, video)
     except Exception as e:  # never let a traceback (which can hold a URL) reach the log
         print(red(f"[check-token] unexpected {type(e).__name__}: {e}"))
         code = 2
