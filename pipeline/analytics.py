@@ -35,7 +35,8 @@ _STATE = {"no_permission": False}   # set once per run when the token lacks read
 
 
 def _get(path, tok, **params):
-    r = requests.get(f"{config.GRAPH}/{path}", params={**params, "access_token": tok}, timeout=30)
+    r = requests.get(f"{config.GRAPH}/{path}", params=params, timeout=30,
+                     headers={"Authorization": f"Bearer {tok}"})   # token in a header, never in a URL an error could print
     return r.json() if r.ok else {"error": r.text[:300]}
 
 
