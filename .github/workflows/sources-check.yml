@@ -1,14 +1,20 @@
 name: sources-check
+# Daily health check of every news feed. Fails (red run + GitHub notification) when a Nepali feed returns
+# nothing or nothing newer than 24 h, so a dead source is noticed the same day. Read-only: no secrets.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "10 0 * * *"   # 05:55 Nepal time
+permissions:
+  contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: "3.12"
-      - run: pip install -q requests
-      - run: python -m pipeline.sources
+      - run: pip install -q requests==2.34.2
+      - run: python -m pipeline.sources --strict
