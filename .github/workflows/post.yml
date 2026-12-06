@@ -18,7 +18,9 @@ on:
 permissions:
   contents: write
   issues: write   # failure alerts are filed as one open issue (see "Report failure")
-concurrency: post-reel
+concurrency:
+  # main shares one queue with fb-admin (state writes); a feature-branch test run gets its own queue, so it can never delay a real slot
+  group: ${{ github.ref_name == 'main' && 'post-reel' || format('post-reel-{0}', github.ref_name) }}
 jobs:
   reel:
     runs-on: ubuntu-24.04   # pinned: the Ubuntu 26 image (rolled out from Oct 19) is untested here
