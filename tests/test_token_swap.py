@@ -19,8 +19,7 @@ PUBLISHING = ["post.yml", "post-link.yml", "fb-admin.yml", "voice-test.yml"]
 OLD, NEW, SECRET = "EAAoldTokenValue1234567890", "EAAnewTokenValue0987654321", "f" * 32
 ENV = {"FB_PAGE_TOKEN": OLD, "FB_APP_ID": "111222333", "FB_APP_SECRET": SECRET, "FB_PAGE_ID": "555"}
 GOOD = {"is_valid": True, "app_id": "111222333", "profile_id": "555", "type": "PAGE", "expires_at": 0,
-        "scopes": ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "read_insights",
-                   "pages_manage_engagement"]}
+        "scopes": ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "read_insights"]}
 
 
 class Resp:
@@ -64,12 +63,24 @@ class ChooseTests(unittest.TestCase):
         self.assertEqual(calls[0][1], {"input_token": NEW})          # the app token travels only in the header
         self.assertTrue(calls[0][2]["Authorization"].startswith("Bearer 111222333|"))
 
+    def test_four_permissions_are_enough_and_the_fifth_is_never_required(self):
+        from pipeline import token as tokmod
+        self.assertEqual(tokmod.REQUIRED_PERMS, {"pages_show_list", "pages_read_engagement",
+                                                 "pages_manage_posts", "read_insights"})
+        self.assertNotIn("pages_manage_engagement", tokmod.REQUIRED_PERMS)
+        tok, text, _ = self.pick({**ENV, "FB_PAGE_TOKEN_NEW": NEW}, debug=GOOD)           # exactly four
+        self.assertEqual(tok, NEW)
+        self.assertIn("all four permissions", text)
+        extra = {**GOOD, "scopes": GOOD["scopes"] + ["pages_manage_engagement"]}           # four + the fifth
+        tok, _, _ = self.pick({**ENV, "FB_PAGE_TOKEN_NEW": NEW}, debug=extra)
+        self.assertEqual(tok, NEW)
+
     def test_invalid_replacement_falls_back(self):
         for debug, reason in [({**GOOD, "is_valid": False}, "not valid"),
                               ({**GOOD, "profile_id": "999"}, "different Page"),
                               ({**GOOD, "app_id": "42"}, "different app"),
                               ({**GOOD, "scopes": ["read_insights"]}, "pages_manage_posts"),
-                              ({**GOOD, "scopes": GOOD["scopes"][:3]}, "missing pages_manage_engagement, read_insights"),
+                              ({**GOOD, "scopes": GOOD["scopes"][:3]}, "missing read_insights"),
                               (None, "not valid")]:
             tok, text, _ = self.pick({**ENV, "FB_PAGE_TOKEN_NEW": NEW}, debug=debug)
             self.assertEqual(tok, OLD, reason)
@@ -117,7 +128,7 @@ class SelectionModeTests(unittest.TestCase):
         self.assertIn("replacement not set: a run would use FB_PAGE_TOKEN", text)
         self.assertIn("made-up invalid value: a run would use FB_PAGE_TOKEN", text)
         self.assertIn("lacks the insights permissions): a run would use FB_PAGE_TOKEN", text)
-        self.assertIn("missing pages_manage_engagement, read_insights", text)
+        self.assertIn("missing read_insights", text)
         self.assertIn("the real FB_PAGE_TOKEN_NEW secret: a run would use FB_PAGE_TOKEN_NEW", text)
         self.assertEqual(after, NEW)   # the environment is restored
 
@@ -229,9 +240,12 @@ class DailyCheckTests(unittest.TestCase):
         self.assertIn("WARNING: the token expires in", text)
 
     def test_replacement_without_insights_fails(self):
-        code, text = self.run_all(GOOD, new_debug={**GOOD, "scopes": GOOD["scopes"][:3]}, insights_ok=False)
+        today = {**GOOD, "scopes": GOOD["scopes"][:3]}          # today's real token: no read_insights
+        code, text = self.run_all(today, new_debug=today, insights_ok=False)
         self.assertEqual(code, 1)
-        self.assertIn("replacement token cannot read insights", text)
+        new_part = text.split("checking FB_PAGE_TOKEN_NEW", 1)[1]
+        self.assertIn("this token cannot read Reel insights", new_part)
+        self.assertNotIn("PROBLEM", text.split("checking FB_PAGE_TOKEN_NEW", 1)[0])   # the old token is not blamed
 
     def test_good_replacement_passes_and_both_are_checked(self):
         code, text = self.run_all(GOOD, new_debug=GOOD)
