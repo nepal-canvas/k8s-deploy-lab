@@ -22,13 +22,16 @@ STATS = Path(__file__).resolve().parent.parent / "stats.json"
 METRICS = {"blue_reels_play_count": "plays",          # plays, replays excluded
            "fb_reels_total_plays": "plays_total",       # plays incl. replays
            "fb_reels_replay_count": "replays",
-           "post_impressions_unique": "reach",
            "post_video_avg_time_watched": "avg_watch_ms",
            "post_video_view_time": "view_time_ms",
            "post_video_social_actions": "social_actions",
            "post_video_followers": "follows",
            "post_video_retention_graph": "retention"}
+# Asked for separately: production (Dec 6, v23.0) answers "(#100) The value must be a valid insights metric" for it,
+# and one invalid metric makes the whole combined call fail.
+OPTIONAL = {"post_impressions_unique": "reach"}
 _ERR = []
+_STATE = {"no_permission": False}   # set once per run when the token lacks read_insights: stop asking
 
 
 def _get(path, tok, **params):
@@ -60,21 +63,37 @@ def _retention(v):
     return None
 
 
+def _no_permission(d) -> bool:
+    msg = str(d)
+    return "read_insights" in msg or "(#10)" in msg or '"code":200' in msg or "(#200)" in msg
+
+
 def video_stats(vid: str, tok: str) -> dict:
     out, raw = {}, {}
-    d = _get(f"{vid}/video_insights", tok, metric=",".join(METRICS))
-    if "data" in d:
-        for item in d["data"]:
-            raw[item.get("name")] = _value(item)
-    else:
-        _note_error("all metrics", d)
-        for name in METRICS:   # one refused metric must not hide the others
-            d1 = _get(f"{vid}/video_insights", tok, metric=name)
-            try:
-                raw[name] = _value(d1["data"][0])
-            except Exception:
-                pass
-    for name, key in METRICS.items():
+    if not _STATE["no_permission"]:
+        d = _get(f"{vid}/video_insights", tok, metric=",".join(METRICS))
+        if "data" in d:
+            for item in d["data"]:
+                raw[item.get("name")] = _value(item)
+        elif _no_permission(d):   # no point asking metric by metric, or for the other Reels of this run
+            _note_error("all metrics", d)
+            _STATE["no_permission"] = True
+        else:
+            _note_error("all metrics", d)
+            for name in METRICS:   # one refused metric must not hide the others
+                d1 = _get(f"{vid}/video_insights", tok, metric=name)
+                try:
+                    raw[name] = _value(d1["data"][0])
+                except Exception:
+                    pass
+        if not _STATE["no_permission"]:
+            for name in OPTIONAL:
+                d1 = _get(f"{vid}/video_insights", tok, metric=name)
+                try:
+                    raw[name] = _value(d1["data"][0])
+                except Exception:
+                    pass
+    for name, key in {**METRICS, **OPTIONAL}.items():
         if raw.get(name) is not None:
             out[key] = raw[name]
     if "avg_watch_ms" in out:
