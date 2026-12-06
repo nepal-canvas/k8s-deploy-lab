@@ -2,9 +2,6 @@ name: token-check
 # Read-only check of the Facebook Page token: valid?, permissions, expiry, does insights work.
 # Never prints the token, never changes posted.json, never pushes, never publishes.
 on:
-  push:   # branch test only: a manual-only workflow cannot be started from a branch; remove before merging
-    branches: [token-check, token-swap]
-    paths: [scripts/check_token.py, .github/workflows/token-check.yml]
   schedule:
     - cron: "25 1 * * *"   # 07:10 Nepal time, daily (runs from main only, once merged); a failed run emails the owner
   workflow_dispatch:
