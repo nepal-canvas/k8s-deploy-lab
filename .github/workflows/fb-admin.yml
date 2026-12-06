@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "delete | stats | list"
+        description: "delete | stats | list | status"
         default: stats
       args:
-        description: "video ids for delete (space separated)"
+        description: "video ids for delete/status (space separated; status with no ids = last 30 days)"
         default: ""
   schedule:
     - cron: "40 17 * * *"   # 23:25 NPT: daily stats
@@ -34,7 +34,7 @@ jobs:
           CMD: ${{ github.event.inputs.cmd || 'stats' }}
           ARGS: ${{ github.event.inputs.args }}
         run: |
-          case "$CMD" in delete|stats|list) ;; *) echo "unknown cmd"; exit 1;; esac
+          case "$CMD" in delete|stats|list|status) ;; *) echo "unknown cmd"; exit 1;; esac
           ARGS_CLEAN=$(printf '%s' "$ARGS" | tr -cd '0-9 ')   # video ids are digits only
           python scripts/fb_admin.py "$CMD" $ARGS_CLEAN
       - name: Save state
