@@ -75,6 +75,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_TOKEN_NEW: ${{ secrets.FB_PAGE_TOKEN_NEW }}   # used only if present and valid (pipeline/token.py)
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}

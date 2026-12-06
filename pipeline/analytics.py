@@ -3,8 +3,9 @@
 stats.json: {video_id: {title, slot, published_at, updated, plays, reach, avg_watch_s, view_time_s, replays,
                         social_actions, follows, retention, likes, comments, length_s}}
 
-Reels metrics come from GET /{video-id}/video_insights. Meta's reference (Dec 2026) says this needs a Page token
-with the `read_insights` permission (and `pages_manage_engagement`) from someone who can ANALYZE the Page.
+Reels metrics come from GET /{video-id}/video_insights, with a Page token that has `read_insights`, from someone
+who can ANALYZE the Page. Meta's reference also lists `pages_manage_engagement`; a live test (6 Dec 2026, Graph API Explorer, v26.0)
+read Reel insights without it, so it is not required.
 Until the token has it, every insights call is refused and only likes/comments/length are saved; the first
 refusal is printed once with that hint. All metrics are asked for in ONE call per Reel; if that call is refused,
 each metric is tried alone so one unsupported metric cannot hide the others.
@@ -35,7 +36,8 @@ _STATE = {"no_permission": False}   # set once per run when the token lacks read
 
 
 def _get(path, tok, **params):
-    r = requests.get(f"{config.GRAPH}/{path}", params={**params, "access_token": tok}, timeout=30)
+    r = requests.get(f"{config.GRAPH}/{path}", params=params, timeout=30,
+                     headers={"Authorization": f"Bearer {tok}"})   # token in a header, never in a URL an error could print
     return r.json() if r.ok else {"error": r.text[:300]}
 
 

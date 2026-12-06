@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: "delete | stats | list | status"
+        description: "delete | stats | list | status | check-token"
         default: stats
       args:
         description: "video ids for delete/status (space separated; status with no ids = last 30 days)"
@@ -30,12 +30,18 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_TOKEN_NEW: ${{ secrets.FB_PAGE_TOKEN_NEW }}   # used only if present and valid (pipeline/token.py)
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           CMD: ${{ github.event.inputs.cmd || 'stats' }}
           ARGS: ${{ github.event.inputs.args }}
         run: |
-          case "$CMD" in delete|stats|list|status) ;; *) echo "unknown cmd"; exit 1;; esac
+          case "$CMD" in delete|stats|list|status|check-token) ;; *) echo "unknown cmd"; exit 1;; esac
+          if [ "$CMD" = "check-token" ]; then   # read-only token report (scripts/check_token.py); prints no token
+            WHICH=$(printf '%s' "$ARGS" | tr -cd 'a-z-')
+            case "$WHICH" in ""|all|current|new|selection) ;; *) echo "check-token args: all | current | new | selection"; exit 2;; esac
+            python scripts/check_token.py "${WHICH:-all}"; exit $?
+          fi
           ARGS_CLEAN=$(printf '%s' "$ARGS" | tr -cd '0-9 ')   # video ids are digits only
           python scripts/fb_admin.py "$CMD" $ARGS_CLEAN
       - name: Save state

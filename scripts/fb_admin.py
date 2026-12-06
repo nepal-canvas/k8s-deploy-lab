@@ -34,8 +34,8 @@ def check_status(posted: list, ids: list, tok: str, days: int = 30) -> list:
     out = []
     for vid in dict.fromkeys(ids):
         r = requests.get(f"{config.GRAPH}/{vid}", params={
-            "fields": "status,published,permalink_url,created_time,scheduled_publish_time", "access_token": tok},
-            timeout=30)
+            "fields": "status,published,permalink_url,created_time,scheduled_publish_time"},
+            headers={"Authorization": f"Bearer {tok}"}, timeout=30)
         if r.ok:
             d = r.json()
             st = d.get("status") or {}
@@ -69,11 +69,13 @@ def main():
     config.FB_PAGE_TOKEN = token.refresh_if_needed(os.getenv("FB_APP_ID", ""), os.getenv("FB_APP_SECRET", ""))
     tok = config.FB_PAGE_TOKEN
     cmd, args = sys.argv[1], sys.argv[2:]
+    if cmd == "delete" and config.BRANCH != "main":
+        sys.exit(f"[admin] delete is disabled on branch '{config.BRANCH}'")
     if cmd == "delete":
         posted = json.loads(config.POSTED.read_text())
         for vid in args:
-            info = requests.get(f"{config.GRAPH}/{vid}", params={"fields": "id,post_id,permalink_url,status",
-                                                                   "access_token": tok}, timeout=30)
+            info = requests.get(f"{config.GRAPH}/{vid}", params={"fields": "id,post_id,permalink_url,status"},
+                                headers={"Authorization": f"Bearer {tok}"}, timeout=30)
             print(f"[admin] info {vid}: {info.status_code} {info.text[:300]}")
             targets = [vid]
             try:
@@ -83,7 +85,7 @@ def main():
             except Exception:
                 pass
             for t in targets:
-                r = requests.delete(f"{config.GRAPH}/{t}", params={"access_token": tok}, timeout=30)
+                r = requests.delete(f"{config.GRAPH}/{t}", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
                 print(f"[admin] delete {t}: {r.status_code} {r.text[:160]}")
                 if r.ok:
                     break
@@ -97,11 +99,11 @@ def main():
         for edge, extra in (("video_reels", {}), ("videos", {"type": "uploaded"}), ("scheduled_posts", {})):
             url = f"{config.GRAPH}/{config.FB_PAGE_ID}/{edge}"
             params = {"fields": "id,description,created_time,published,scheduled_publish_time,status",
-                      "limit": 100, "access_token": tok, **extra}
+                      "limit": 100, **extra}
             if edge == "scheduled_posts":
                 params["fields"] = "id,message,created_time,scheduled_publish_time"
             for _ in range(5):
-                r = requests.get(url, params=params, timeout=30)
+                r = requests.get(url, params=params, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
                 if not r.ok:
                     print(f"[admin] {edge}: {r.status_code} {r.text[:200]}"); break
                 d = r.json()

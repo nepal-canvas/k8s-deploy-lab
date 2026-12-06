@@ -47,8 +47,8 @@ def _post(url, retries=2, wait=5, **kw):
 
 def _status(video_id: str, tok: str) -> dict:
     try:
-        return requests.get(f"{config.GRAPH}/{video_id}", params={"fields": "status", "access_token": tok},
-                            timeout=30).json().get("status", {}) or {}
+        return requests.get(f"{config.GRAPH}/{video_id}", params={"fields": "status"}, timeout=30,
+                            headers={"Authorization": f"Bearer {tok}"}).json().get("status", {}) or {}
     except Exception as e:
         print(f"[facebook] status read failed: {type(e).__name__}")
         return {}
@@ -82,6 +82,8 @@ def _upload(video: Path, video_id: str, tok: str, attempts: int = 3, wait: int =
 def publish_reel(video: Path, description: str, state: str = "PUBLISHED", publish_at: int | None = None,
                  ai_generated: bool | None = None, poll: int = 30, poll_wait: int = 10) -> str:
     """state: PUBLISHED | DRAFT | SCHEDULED (with publish_at = unix time, >= 10 min ahead). Returns the video id."""
+    if config.BRANCH != "main":   # a feature branch can never publish, schedule or draft anything on the Page
+        raise PublishError(f"publishing is disabled on branch '{config.BRANCH}'", None, "guard")
     LAST_STATUS.clear()
     base = f"{config.GRAPH}/{config.FB_PAGE_ID}/video_reels"
     tok = config.FB_PAGE_TOKEN

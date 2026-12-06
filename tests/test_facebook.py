@@ -20,6 +20,8 @@ class Resp:
 class FacebookTests(unittest.TestCase):
     def setUp(self):
         config.FB_PAGE_ID, config.FB_PAGE_TOKEN = "page", "tok"
+        self._branch, config.BRANCH = config.BRANCH, "main"   # publish_reel refuses off main
+        self.addCleanup(setattr, config, "BRANCH", self._branch)
         self.video = Path(__file__)   # any small file stands in for the mp4
         self.sleep = mock.patch("pipeline.facebook.time.sleep").start()
         self.addCleanup(mock.patch.stopall)
