@@ -1,0 +1,43 @@
+name: token-check
+# Read-only check of the Facebook Page token: valid?, permissions, expiry, does insights work.
+# Never prints the token, never changes posted.json, never pushes, never publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "current (FB_PAGE_TOKEN, used for publishing) | new (FB_PAGE_TOKEN_NEW, not used for publishing)"
+        default: current
+      video:
+        description: "optional Reel id for the insights test (default: newest live Reel in posted.json)"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: token-check-${{ github.ref_name }}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests==2.34.2
+      - name: Check token (read-only)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_TOKEN_NEW: ${{ secrets.FB_PAGE_TOKEN_NEW }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          WHICH: ${{ github.event.inputs.which }}
+          VIDEO: ${{ github.event.inputs.video }}
+        run: |
+          case "$WHICH" in current|new) ;; *) echo "which must be current or new"; exit 2;; esac
+          VIDEO_CLEAN=$(printf '%s' "$VIDEO" | tr -cd '0-9')
+          if [ -n "$VIDEO_CLEAN" ]; then python scripts/check_token.py "$WHICH" --video "$VIDEO_CLEAN"
+          else python scripts/check_token.py "$WHICH"; fi
