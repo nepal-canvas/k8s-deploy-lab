@@ -5,6 +5,8 @@ on:
   push:   # branch test only: a manual-only workflow cannot be started from a branch; remove before merging
     branches: [token-check]
     paths: [scripts/check_token.py, .github/workflows/token-check.yml]
+  schedule:
+    - cron: "25 1 * * *"   # 07:10 Nepal time, daily (runs from main only, once merged); a failed run emails the owner
   workflow_dispatch:
     inputs:
       which:
