@@ -103,11 +103,11 @@ class ChooseTests(unittest.TestCase):
 class SelectionModeTests(unittest.TestCase):
     """check_token.py selection: the real choice in pipeline/token.py, per case, with Meta's answers faked here."""
 
-    def run_selection(self, new_scopes=None):
+    def run_selection(self, new_scopes=None, old_scopes=None):
         def fake_get(url, params=None, headers=None, timeout=None):
             tok = (params or {}).get("input_token")
             if tok == OLD:
-                return Resp({"data": {**GOOD, "scopes": GOOD["scopes"][:3]}})
+                return Resp({"data": {**GOOD, "scopes": old_scopes or GOOD["scopes"][:3]}})
             if tok == NEW:
                 return Resp({"data": {**GOOD, "scopes": new_scopes or GOOD["scopes"]}})
             return Resp({"error": {"message": "Invalid OAuth access token - Cannot parse access token", "code": 190}}, 400)
@@ -127,10 +127,17 @@ class SelectionModeTests(unittest.TestCase):
         self.assertEqual(text.count("[selection] OK"), 4)
         self.assertIn("replacement not set: a run would use FB_PAGE_TOKEN", text)
         self.assertIn("made-up invalid value: a run would use FB_PAGE_TOKEN", text)
-        self.assertIn("lacks the insights permissions): a run would use FB_PAGE_TOKEN", text)
-        self.assertIn("missing read_insights", text)
+        self.assertIn("the old token (missing read_insights): a run would use FB_PAGE_TOKEN |", text)
         self.assertIn("the real FB_PAGE_TOKEN_NEW secret: a run would use FB_PAGE_TOKEN_NEW", text)
         self.assertEqual(after, NEW)   # the environment is restored
+
+    def test_old_token_that_gained_the_permissions_is_expected_to_be_used(self):
+        # what happened on 6 Dec: granting read_insights to the app also showed it on the old Page token
+        code, text, _ = self.run_selection(old_scopes=GOOD["scopes"])
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count("[selection] OK"), 4)
+        self.assertIn("the old token (Meta now reports all four permissions on it too): a run would use "
+                      "FB_PAGE_TOKEN_NEW", text)
 
     def test_real_replacement_without_insights_is_reported_as_failure(self):
         code, text, _ = self.run_selection(new_scopes=GOOD["scopes"][:3])
