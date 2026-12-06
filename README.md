@@ -61,10 +61,11 @@ comments and length are saved.
 
 Token rules: the token lives only in GitHub Secrets; nothing refreshes, stores, prints or commits it.
 To replace it safely, save the new one as `FB_PAGE_TOKEN_NEW`: each run uses it only if Meta confirms it is valid,
-for our app and Page, with the publishing permissions; otherwise the run uses `FB_PAGE_TOKEN`. Deleting that
+for our app and Page, with all five permissions; otherwise the run uses `FB_PAGE_TOKEN`. Deleting that
 secret rolls back. Once the new token has published and read insights, paste it into
 `FB_PAGE_TOKEN` and delete `FB_PAGE_TOKEN_NEW`. The `token-check` workflow (daily, and by hand) reports validity,
 permissions, expiry and an insights test without printing the token, and fails 14 days before expiry.
+On a branch, run the same report with `fb-admin` (cmd `check-token`, args `all`, `new` or `selection`).
 
 Gemini: one key, one project. Google's API terms forbid working around documented limits, so there is no
 second-project key rotation; each run prints how many Gemini requests it used (`[llm] Gemini requests this run`).
