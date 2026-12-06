@@ -1,4 +1,9 @@
-"""One run = one Reel. Exit 0 on publish errors (no spammy retries); state in posted.json."""
+"""One run = one Reel; state in posted.json.
+
+Exit codes (Dec 2026): 0 = a Reel was published/scheduled, or nothing was due (no story good enough, cap reached,
+already done). 1 = something failed (voice, length, render, publish), so GitHub marks the run red and notifies.
+A slot that failed before anything reached Facebook is released (a later attempt may retry it); a slot that
+failed after the upload finished is kept as FAILED (never retried automatically: no duplicate Reels)."""
 import json
 import random
 import re
@@ -55,6 +60,28 @@ def alert(subject, body):
 UPLOAD_STARTED = False
 
 
+class RunFailed(SystemExit):
+    """A real failure: alert, release/keep the slot as appropriate, exit 1."""
+
+
+def fail(subject, body):
+    print(f"[main] FAILED: {subject}: {body}")
+    alert(f"Nepal Canvas: {subject}", str(body))
+    raise RunFailed(1)
+
+
+def record(posted, slot_key, row):
+    """One stable record per slot: the slot's CLAIMED row becomes the published (or failed) row, keeping its
+    claim fields (claimed_at, run). Without a claimed slot (manual/draft runs) a new row is appended."""
+    claim = next((p for p in posted if slot_key and p.get("slot_key") == slot_key and p.get("state") == "CLAIMED"),
+                 None)
+    if claim is not None and row.get("slot_key"):
+        claim.update(row)
+        return claim
+    posted.append(row)
+    return row
+
+
 def _release_claim(slot_key):
     """The run ended without uploading anything: let a later attempt try this slot again."""
     if not slot_key or UPLOAD_STARTED:
@@ -75,6 +102,11 @@ def main():
         _main()
     finally:
         _release_claim(os.getenv("SLOT_KEY", ""))
+        try:
+            from . import llm
+            print(llm.summary())
+        except Exception:
+            pass
 
 
 def _main():
@@ -153,8 +185,7 @@ def _main():
         try:
             vlen = tts.synth(pack["script"], voice, says)
         except Exception as e:
-            print(f"[main] tts failed: {e}")
-            alert("Nepal Canvas: TTS failed", str(e)); return
+            fail("TTS failed", e)
         if vlen > MAX_VOICE and vlen <= MAX_VOICE * 1.10:
             fast = work / "voice_fast.mp3"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice), "-af",
@@ -168,8 +199,7 @@ def _main():
             keep = {k: pack[k] for k in ("id", "title", "link")}
             pack = write.write(story, shorter=True); pack.update(keep)
             continue
-        print(f"[main] voice {vlen:.0f}s over budget, not publishing")
-        alert("Nepal Canvas: script too long", f"{pack['headline']} {vlen:.0f}s"); return
+        fail("script too long", f"{pack['headline']} {vlen:.0f}s voice, over the {MAX_VOICE:.0f}s budget")
     says = [s["say"] for s in pack["sentences"]]
     shows = [s["show"] for s in pack["sentences"]]
     sent_times = tts.sentence_times(voice, says)
@@ -222,7 +252,7 @@ def _main():
     (work / "caption.txt").write_text(caption, encoding="utf-8")
     print("[main] caption:\n" + caption)
     if total > 89.5:
-        print("[main] video over 90 s, not publishing"); alert("Nepal Canvas: video too long", str(total)); return
+        fail("video too long", f"{total:.1f}s (Reels API max 90 s)")
 
     if config.MODE == "dry":
         return
@@ -242,22 +272,28 @@ def _main():
         vid = facebook.publish_reel(out, caption, state, int(at.timestamp()) if at else None)
         print(f"[main] {state.lower()} video {vid}" + (f" for {at.isoformat()}" if at else ""))
     except Exception as e:
-        print(f"[main] publish failed: {e}")
-        alert("Nepal Canvas: publish failed", f"{pack['headline']}\n{e}")
-        return  # exit 0 on purpose
-    for p in posted:
-        if slot_key and p.get("slot_key") == slot_key and p.get("state") == "CLAIMED":
-            p["state"] = "USED"
-    posted.append({"id": pack["id"], "title": pack.get("title", pack["headline"]), "fb_video_id": vid,
-                   "source": pack.get("source", ""), "follow_up": pack.get("follow_up", False),
-                   "slot": slot, "slot_key": (slot_key or None) if state != "DRAFT" else None, "state": state,
-                   "scheduled_for": at.isoformat() if at else None,
-                   "published_at": (at or datetime.now(timezone.utc)).isoformat()})
-    config.POSTED.write_text(json.dumps(posted[-500:], ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[main] published video {vid}")
+        phase, vid = getattr(e, "phase", ""), getattr(e, "video_id", None)
+        if phase in ("start", "upload"):   # nothing can be visible on the Page yet: the slot may be retried
+            UPLOAD_STARTED = False
+        else:                              # finish/status/unknown: keep the slot so it is never posted twice
+            record(posted, slot_key, {"id": pack["id"], "title": pack.get("title", pack["headline"]),
+                                      "fb_video_id": vid, "source": pack.get("source", ""), "slot": slot,
+                                      "slot_key": slot_key or None, "state": "FAILED", "fail_phase": phase or "?",
+                                      "error": str(e)[:300],
+                                      "failed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+            config.POSTED.write_text(json.dumps(posted, ensure_ascii=False, indent=1), encoding="utf-8")
+        fail("publish failed", f"{pack['headline']} (phase {phase or '?'}, video {vid or '-'})\n{e}")
+    record(posted, slot_key, {"id": pack["id"], "title": pack.get("title", pack["headline"]), "fb_video_id": vid,
+                              "source": pack.get("source", ""), "follow_up": pack.get("follow_up", False),
+                              "slot": slot, "slot_key": (slot_key or None) if state != "DRAFT" else None,
+                              "state": state, "scheduled_for": at.isoformat() if at else None,
+                              "published_at": (at or datetime.now(timezone.utc)).isoformat(),
+                              "fb_status": dict(facebook.LAST_STATUS)})
+    config.POSTED.write_text(json.dumps(posted, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[main] published video {vid} status={facebook.LAST_STATUS}")
     try:
         from . import analytics
-        analytics.update(posted, config.FB_PAGE_TOKEN)
+        analytics.update(posted, config.FB_PAGE_TOKEN, days=2)   # the full 30-day refresh runs daily in fb-admin
     except Exception as e:
         print(f"[main] stats skipped: {e}")
 
