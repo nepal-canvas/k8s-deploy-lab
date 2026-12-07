@@ -2625,14 +2625,6 @@
   }
  },
  {
-  "id": "claim-2026-12-07-2000",
-  "title": "",
-  "slot_key": "2026-12-07-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-07T13:20:36+00:00",
-  "run": "47829494741"
- },
- {
   "id": "86f5abb7e5cd",
   "title": "गोरखामा जिप दुर्घटना : बालकसहित दुई जनाको मृत्यु, चालकसहित १६ घाइते",
   "slot_key": "2026-12-07-1500",
@@ -2721,6 +2713,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-07T19:00:00+05:45",
   "published_at": "2026-12-07T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "8a62d6a4cb31",
+  "title": "पर्यटन बोर्ड सीईओमा पूर्वमन्त्री श्रद्धा श्रेष्ठ नियुक्त",
+  "slot_key": "2026-12-07-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-07T13:20:36+00:00",
+  "run": "47829494741",
+  "fb_video_id": "1101768259554987",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-07T20:00:00+05:45",
+  "published_at": "2026-12-07T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
