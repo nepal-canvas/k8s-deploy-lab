@@ -2625,14 +2625,6 @@
   }
  },
  {
-  "id": "claim-2026-12-07-1800",
-  "title": "",
-  "slot_key": "2026-12-07-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-07T11:20:45+00:00",
-  "run": "47809121974"
- },
- {
   "id": "86f5abb7e5cd",
   "title": "गोरखामा जिप दुर्घटना : बालकसहित दुई जनाको मृत्यु, चालकसहित १६ घाइते",
   "slot_key": "2026-12-07-1500",
@@ -2683,6 +2675,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-07T17:00:00+05:45",
   "published_at": "2026-12-07T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "7754f6c98aa8",
+  "title": "खुलामञ्चमा ओलीको प्रश्न– सभापतिमाथि दिउँसै हमला हुँदा कांग्रेस किन उठ्न सकेन?",
+  "slot_key": "2026-12-07-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-07T11:20:45+00:00",
+  "run": "47809121974",
+  "fb_video_id": "1471861921815552",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-07T18:00:00+05:45",
+  "published_at": "2026-12-07T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
