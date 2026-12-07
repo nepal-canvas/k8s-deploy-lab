@@ -2625,14 +2625,6 @@
   }
  },
  {
-  "id": "claim-2026-12-07-1600",
-  "title": "",
-  "slot_key": "2026-12-07-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-07T09:20:46+00:00",
-  "run": "47788960842"
- },
- {
   "id": "86f5abb7e5cd",
   "title": "गोरखामा जिप दुर्घटना : बालकसहित दुई जनाको मृत्यु, चालकसहित १६ घाइते",
   "slot_key": "2026-12-07-1500",
@@ -2645,6 +2637,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-07T15:00:00+05:45",
   "published_at": "2026-12-07T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "add0c23773cd",
+  "title": "चितवन प्रशासनको गेटमा किसानले थुपारे गोबर, दूधको मूल्य बढाउन माग [तस्वीरहरू]",
+  "slot_key": "2026-12-07-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-07T09:20:46+00:00",
+  "run": "47788960842",
+  "fb_video_id": "30690379983885016",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-07T16:00:00+05:45",
+  "published_at": "2026-12-07T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
