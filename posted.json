@@ -2560,11 +2560,22 @@
   }
  },
  {
-  "id": "claim-2026-12-07-0700",
-  "title": "",
+  "id": "7368d180a090",
+  "title": "हेटौंडामा गाडीको ठक्करबाट १० वर्षीय बालकको मृत्यु",
   "slot_key": "2026-12-07-0700",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-07T00:20:36+00:00",
-  "run": "47721743438"
+  "run": "47721743438",
+  "fb_video_id": "1183518077475069",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-07T07:00:00+05:45",
+  "published_at": "2026-12-07T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
