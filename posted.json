@@ -2568,12 +2568,23 @@
   "run": "47725049665"
  },
  {
-  "id": "claim-brk-2026-12-07-0705",
-  "title": "",
+  "id": "0cd5c551dc94",
+  "title": "आज बालाचतुर्दशी, पितृको सम्झनामा पशुपति क्षेत्रमा बत्ती बाल्ने र शतबीज छर्नेको घुइँचो",
   "slot_key": "brk-2026-12-07-0705",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-07T01:20:33+00:00",
-  "run": "47728387423"
+  "run": "47728387423",
+  "fb_video_id": "1644356500079609",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "breaking",
+  "scheduled_for": null,
+  "published_at": "2026-12-07T01:26:54.563672+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "7368d180a090",
