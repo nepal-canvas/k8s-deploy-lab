@@ -2625,14 +2625,6 @@
   }
  },
  {
-  "id": "claim-2026-12-07-1700",
-  "title": "",
-  "slot_key": "2026-12-07-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-07T10:20:38+00:00",
-  "run": "47799152868"
- },
- {
   "id": "86f5abb7e5cd",
   "title": "गोरखामा जिप दुर्घटना : बालकसहित दुई जनाको मृत्यु, चालकसहित १६ घाइते",
   "slot_key": "2026-12-07-1500",
@@ -2664,6 +2656,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-07T16:00:00+05:45",
   "published_at": "2026-12-07T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "60822a2eb314",
+  "title": "संसद् अधिवेशन बोलाउन विपक्षी दलको माग, राष्ट्रपति र सभामुखलाई भेट्ने",
+  "slot_key": "2026-12-07-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-07T10:20:38+00:00",
+  "run": "47799152868",
+  "fb_video_id": "3704949213000565",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-07T17:00:00+05:45",
+  "published_at": "2026-12-07T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
