@@ -2606,14 +2606,6 @@
   }
  },
  {
-  "id": "claim-2026-12-07-1500",
-  "title": "",
-  "slot_key": "2026-12-07-1500",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-07T08:20:44+00:00",
-  "run": "47779448986"
- },
- {
   "id": "db81a9405b10",
   "title": "कांग्रेस देउवा समूहको महाधिवेशन उद्घाटन आज, ८ हजार बढी प्रतिनिधि सहभागी हुँदै",
   "slot_key": "2026-12-07-0900",
@@ -2626,6 +2618,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-07T09:00:00+05:45",
   "published_at": "2026-12-07T09:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "86f5abb7e5cd",
+  "title": "गोरखामा जिप दुर्घटना : बालकसहित दुई जनाको मृत्यु, चालकसहित १६ घाइते",
+  "slot_key": "2026-12-07-1500",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-07T08:20:44+00:00",
+  "run": "47779448986",
+  "fb_video_id": "2459937868077200",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-07T15:00:00+05:45",
+  "published_at": "2026-12-07T15:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
