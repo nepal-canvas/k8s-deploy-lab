@@ -2812,14 +2812,6 @@
   }
  },
  {
-  "id": "claim-2026-12-08-1700",
-  "title": "",
-  "slot_key": "2026-12-08-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-08T10:20:36+00:00",
-  "run": "48038678966"
- },
- {
   "id": "d7936c95ad25",
   "title": "रास्वपा सभापति र तीन मन्त्रीको राष्ट्रपतिलाई आग्रह : ‘पूर्वाधार सम्मेलन लक्षित अध्यादेश तत्काल जारी गरिदिनुस्’",
   "slot_key": "2026-12-08-1500",
@@ -2851,6 +2843,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-08T16:00:00+05:45",
   "published_at": "2026-12-08T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "494ed676a7b3",
+  "title": "बाढी प्रभावित पाँच जिल्लाका १६ स्थानीय तह थप तीन महिना विपद् संकटग्रस्त क्षेत्र घोषित",
+  "slot_key": "2026-12-08-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-08T10:20:36+00:00",
+  "run": "48038678966",
+  "fb_video_id": "1877013210165867",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-08T17:00:00+05:45",
+  "published_at": "2026-12-08T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
