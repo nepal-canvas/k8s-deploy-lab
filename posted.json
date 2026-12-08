@@ -2812,14 +2812,6 @@
   }
  },
  {
-  "id": "claim-2026-12-08-1800",
-  "title": "",
-  "slot_key": "2026-12-08-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-08T11:20:37+00:00",
-  "run": "48048790037"
- },
- {
   "id": "d7936c95ad25",
   "title": "रास्वपा सभापति र तीन मन्त्रीको राष्ट्रपतिलाई आग्रह : ‘पूर्वाधार सम्मेलन लक्षित अध्यादेश तत्काल जारी गरिदिनुस्’",
   "slot_key": "2026-12-08-1500",
@@ -2870,6 +2862,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-08T17:00:00+05:45",
   "published_at": "2026-12-08T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "91b2d9d315f5",
+  "title": "मालपोत कार्यालय भैरहवाका नासुसहित दुई जनाविरुद्ध भ्रष्टाचार मुद्दा दायर",
+  "slot_key": "2026-12-08-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-08T11:20:37+00:00",
+  "run": "48048790037",
+  "fb_video_id": "2246540899590931",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-08T18:00:00+05:45",
+  "published_at": "2026-12-08T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
