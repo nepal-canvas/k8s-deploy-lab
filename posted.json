@@ -2755,12 +2755,23 @@
   "run": "47974051267"
  },
  {
-  "id": "claim-brk-2026-12-08-0859",
-  "title": "",
+  "id": "cacd386e298e",
+  "title": "महिनावारीका नाममा हुने विभेद र गलत मान्यता अन्त्य गर्न सरकार प्रतिबद्ध छ : प्रधानमन्त्री शाह",
   "slot_key": "brk-2026-12-08-0859",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-08T03:14:34+00:00",
-  "run": "47977234421"
+  "run": "47977234421",
+  "fb_video_id": "4488247431426745",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "breaking",
+  "scheduled_for": null,
+  "published_at": "2026-12-08T03:19:27.895269+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "b52a01b6ce7d",
