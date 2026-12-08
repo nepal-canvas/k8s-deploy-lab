@@ -2812,14 +2812,6 @@
   }
  },
  {
-  "id": "claim-2026-12-08-2000",
-  "title": "",
-  "slot_key": "2026-12-08-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-08T13:50:43+00:00",
-  "run": "48074541306"
- },
- {
   "id": "d7936c95ad25",
   "title": "रास्वपा सभापति र तीन मन्त्रीको राष्ट्रपतिलाई आग्रह : ‘पूर्वाधार सम्मेलन लक्षित अध्यादेश तत्काल जारी गरिदिनुस्’",
   "slot_key": "2026-12-08-1500",
@@ -2908,6 +2900,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-08T19:00:00+05:45",
   "published_at": "2026-12-08T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "e912da952189",
+  "title": "१७ हजार बचतकर्ताको रकम हिनामिना गरेको आरोप : १० अर्ब ७३ करोड बिगो तोकिएका सहकारीका अध्यक्षसहित १० जना पक्राउ",
+  "slot_key": "2026-12-08-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-08T13:50:43+00:00",
+  "run": "48074541306",
+  "fb_video_id": "1178187728253441",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-08T20:00:00+05:45",
+  "published_at": "2026-12-08T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
