@@ -2747,14 +2747,6 @@
   "run": "47965920117"
  },
  {
-  "id": "claim-2026-12-08-0900",
-  "title": "",
-  "slot_key": "2026-12-08-0900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-08T02:20:37+00:00",
-  "run": "47970006257"
- },
- {
   "id": "b52a01b6ce7d",
   "title": "नेपाल फुटबल लिगमा झण्डै एक अर्बको कीर्तिमानी प्रायोजन, एक्स्ट्रिम इनर्जी ड्रिंक मुख्य प्रायोजक",
   "slot_key": "2026-12-08-0700",
@@ -2767,6 +2759,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-08T07:00:00+05:45",
   "published_at": "2026-12-08T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "9216f44c98a2",
+  "title": "रास्वपा सभापति लामिछानेको आह्वानमा आज उच्चस्तरीय राजनीतिक संयन्त्रको बैठक बस्दै",
+  "slot_key": "2026-12-08-0900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-08T02:20:37+00:00",
+  "run": "47970006257",
+  "fb_video_id": "1371583631647190",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-08T09:00:00+05:45",
+  "published_at": "2026-12-08T09:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
