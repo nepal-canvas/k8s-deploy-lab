@@ -2739,11 +2739,22 @@
   }
  },
  {
-  "id": "claim-2026-12-08-0700",
-  "title": "",
+  "id": "b52a01b6ce7d",
+  "title": "नेपाल फुटबल लिगमा झण्डै एक अर्बको कीर्तिमानी प्रायोजन, एक्स्ट्रिम इनर्जी ड्रिंक मुख्य प्रायोजक",
   "slot_key": "2026-12-08-0700",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-08T00:20:42+00:00",
-  "run": "47952828805"
+  "run": "47952828805",
+  "fb_video_id": "1517882427152137",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-08T07:00:00+05:45",
+  "published_at": "2026-12-08T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
