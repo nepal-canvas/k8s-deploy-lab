@@ -2924,5 +2924,13 @@
    "publishing": "complete",
    "ai_label": true
   }
+ },
+ {
+  "id": "claim-2026-12-09-0700",
+  "title": "",
+  "slot_key": "2026-12-09-0700",
+  "state": "CLAIMED",
+  "claimed_at": "2026-12-09T00:20:36+00:00",
+  "run": "48195125806"
  }
 ]
