@@ -2926,14 +2926,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-0900",
-  "title": "",
-  "slot_key": "2026-12-09-0900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T02:50:37+00:00",
-  "run": "48216251754"
- },
- {
   "id": "ae2c1e48f1cb",
   "title": "नेपाल पूर्वाधार सम्मेलन आजबाट सुरु हुँदै, प्रधानमन्त्रीले उद्घाटन गर्ने",
   "slot_key": "2026-12-09-0700",
@@ -2946,6 +2938,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-09T07:00:00+05:45",
   "published_at": "2026-12-09T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "4dac383acb08",
+  "title": "पूर्वाधारमा २५ अर्ब डलर विदेशी लगानी भित्र्याउने सरकारी चाहना, भूराजनीति 'मिलाउन' विज्ञको सुझाव",
+  "slot_key": "2026-12-09-0900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T02:50:37+00:00",
+  "run": "48216251754",
+  "fb_video_id": "2703645453474948",
+  "source": "BBC Nepali",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-09T09:00:00+05:45",
+  "published_at": "2026-12-09T09:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
