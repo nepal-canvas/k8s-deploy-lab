@@ -2964,14 +2964,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-1500",
-  "title": "",
-  "slot_key": "2026-12-09-1500",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T08:50:38+00:00",
-  "run": "48264720900"
- },
- {
   "id": "4dac383acb08",
   "title": "पूर्वाधारमा २५ अर्ब डलर विदेशी लगानी भित्र्याउने सरकारी चाहना, भूराजनीति 'मिलाउन' विज्ञको सुझाव",
   "slot_key": "2026-12-09-0900",
@@ -2984,6 +2976,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-09T09:00:00+05:45",
   "published_at": "2026-12-09T09:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "0231bfc9593a",
+  "title": "शेखर कोइरालाको सम्पर्क कार्यालय तोडफोड प्रयास, दुई जना पक्राउ",
+  "slot_key": "2026-12-09-1500",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T08:50:38+00:00",
+  "run": "48264720900",
+  "fb_video_id": "1331662315767384",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-09T15:00:00+05:45",
+  "published_at": "2026-12-09T15:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
