@@ -2983,14 +2983,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-2000",
-  "title": "",
-  "slot_key": "2026-12-09-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T13:20:45+00:00",
-  "run": "48311207991"
- },
- {
   "id": "0231bfc9593a",
   "title": "शेखर कोइरालाको सम्पर्क कार्यालय तोडफोड प्रयास, दुई जना पक्राउ",
   "slot_key": "2026-12-09-1500",
@@ -3079,6 +3071,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-09T19:00:00+05:45",
   "published_at": "2026-12-09T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "0bd243e441c4",
+  "title": "रावल आयोगको प्रतिवेदन कार्यान्वयन : काठमाडौंको ७२१ रोपनी जग्गा सरकारको नाममा ल्याइयो",
+  "slot_key": "2026-12-09-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T13:20:45+00:00",
+  "run": "48311207991",
+  "fb_video_id": "4804352036518542",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-09T20:00:00+05:45",
+  "published_at": "2026-12-09T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
