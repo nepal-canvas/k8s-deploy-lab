@@ -2926,11 +2926,22 @@
   }
  },
  {
-  "id": "claim-2026-12-09-0700",
-  "title": "",
+  "id": "ae2c1e48f1cb",
+  "title": "नेपाल पूर्वाधार सम्मेलन आजबाट सुरु हुँदै, प्रधानमन्त्रीले उद्घाटन गर्ने",
   "slot_key": "2026-12-09-0700",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-09T00:20:36+00:00",
-  "run": "48195125806"
+  "run": "48195125806",
+  "fb_video_id": "1475586468016677",
+  "source": "Baahrakhari",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-09T07:00:00+05:45",
+  "published_at": "2026-12-09T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
