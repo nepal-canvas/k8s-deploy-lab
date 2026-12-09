@@ -2983,14 +2983,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-1700",
-  "title": "",
-  "slot_key": "2026-12-09-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T10:50:41+00:00",
-  "run": "48285253173"
- },
- {
   "id": "0231bfc9593a",
   "title": "शेखर कोइरालाको सम्पर्क कार्यालय तोडफोड प्रयास, दुई जना पक्राउ",
   "slot_key": "2026-12-09-1500",
@@ -3022,6 +3014,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-09T16:00:00+05:45",
   "published_at": "2026-12-09T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6e151623ac5a",
+  "title": "देउवा समूहको महाधिवेशन : उपसभापतिमा ११ र महामन्त्रीमा १२ जनाको उम्मेदवारी",
+  "slot_key": "2026-12-09-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T10:50:41+00:00",
+  "run": "48285253173",
+  "fb_video_id": "2632251627277776",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-09T17:00:00+05:45",
+  "published_at": "2026-12-09T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
