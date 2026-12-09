@@ -2983,14 +2983,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-1800",
-  "title": "",
-  "slot_key": "2026-12-09-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T11:20:37+00:00",
-  "run": "48290382527"
- },
- {
   "id": "0231bfc9593a",
   "title": "शेखर कोइरालाको सम्पर्क कार्यालय तोडफोड प्रयास, दुई जना पक्राउ",
   "slot_key": "2026-12-09-1500",
@@ -3041,6 +3033,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-09T17:00:00+05:45",
   "published_at": "2026-12-09T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "0d4b4120dd42",
+  "title": "भोटेकोशी बाढीमा ज्यान गुमाएका थप १७ जनाको शव पहिचान",
+  "slot_key": "2026-12-09-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T11:20:37+00:00",
+  "run": "48290382527",
+  "fb_video_id": "1197506685960219",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-09T18:00:00+05:45",
+  "published_at": "2026-12-09T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
