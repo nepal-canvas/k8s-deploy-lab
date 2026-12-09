@@ -2983,14 +2983,6 @@
   }
  },
  {
-  "id": "claim-2026-12-09-1900",
-  "title": "",
-  "slot_key": "2026-12-09-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-09T12:20:39+00:00",
-  "run": "48300570451"
- },
- {
   "id": "0231bfc9593a",
   "title": "शेखर कोइरालाको सम्पर्क कार्यालय तोडफोड प्रयास, दुई जना पक्राउ",
   "slot_key": "2026-12-09-1500",
@@ -3060,6 +3052,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-09T18:00:00+05:45",
   "published_at": "2026-12-09T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "e43c70072303",
+  "title": "प्रमुख प्रशासकीय अधिकृत भोजराज घिमिरेसहित २ जनाविरुद्ध भ्रष्टाचार मुद्दा दायर",
+  "slot_key": "2026-12-09-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-09T12:20:39+00:00",
+  "run": "48300570451",
+  "fb_video_id": "1861346178348199",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-09T19:00:00+05:45",
+  "published_at": "2026-12-09T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
