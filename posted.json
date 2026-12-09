@@ -2926,12 +2926,23 @@
   }
  },
  {
-  "id": "claim-brk-2026-12-09-0905",
-  "title": "",
+  "id": "ec8df8286e6f",
+  "title": "सल्यानमा जीप दुर्घटना हुँदा चार जनाको मृत्यु",
   "slot_key": "brk-2026-12-09-0905",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-09T03:20:48+00:00",
-  "run": "48220137297"
+  "run": "48220137297",
+  "fb_video_id": "1471524858379766",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "breaking",
+  "scheduled_for": null,
+  "published_at": "2026-12-09T03:25:04.083884+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "ae2c1e48f1cb",
