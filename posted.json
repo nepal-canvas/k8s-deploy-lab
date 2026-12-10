@@ -3181,14 +3181,6 @@
   }
  },
  {
-  "id": "claim-2026-12-10-2000",
-  "title": "",
-  "slot_key": "2026-12-10-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-10T13:20:48+00:00",
-  "run": "48555198633"
- },
- {
   "id": "4ac32219ca69",
   "title": "पूर्वाधार सम्मेलनमा सरकारको तर्फबाट पार्टी सभापति लामिछानेलाई अपमान ! [प्रमाणसहित]",
   "slot_key": "2026-12-10-1500",
@@ -3258,6 +3250,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-10T19:00:00+05:45",
   "published_at": "2026-12-10T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "2c234ef5fd11",
+  "title": "काठमाडौँमा प्रहरीको स्विप अपरेसन : एकै दिन १०१ जना पक्राउ",
+  "slot_key": "2026-12-10-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-10T13:20:48+00:00",
+  "run": "48555198633",
+  "fb_video_id": "4446777902286078",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-10T20:00:00+05:45",
+  "published_at": "2026-12-10T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
