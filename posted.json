@@ -3181,14 +3181,6 @@
   }
  },
  {
-  "id": "claim-2026-12-10-1900",
-  "title": "",
-  "slot_key": "2026-12-10-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-10T12:20:43+00:00",
-  "run": "48544562277"
- },
- {
   "id": "4ac32219ca69",
   "title": "पूर्वाधार सम्मेलनमा सरकारको तर्फबाट पार्टी सभापति लामिछानेलाई अपमान ! [प्रमाणसहित]",
   "slot_key": "2026-12-10-1500",
@@ -3239,6 +3231,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-10T18:00:00+05:45",
   "published_at": "2026-12-10T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "36540b962993",
+  "title": "कांग्रेस महाधिवेशन: शुक्रबार बिहान ८ बजेदेखि मतदान",
+  "slot_key": "2026-12-10-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-10T12:20:43+00:00",
+  "run": "48544562277",
+  "fb_video_id": "1446047277711893",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-10T19:00:00+05:45",
+  "published_at": "2026-12-10T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
