@@ -3162,12 +3162,23 @@
   }
  },
  {
-  "id": "claim-2026-12-10-1700",
-  "title": "",
+  "id": "587f57fb36d3",
+  "title": "विद्यार्थीको शैक्षिक भ्रमण र लामो दूरीको यात्रामा सडक सुरक्षा अनिवार्य गर्न शिक्षा विभागको निर्देशन",
   "slot_key": "2026-12-10-1700",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-10T11:20:39+00:00",
-  "run": "48534398070"
+  "run": "48534398070",
+  "fb_video_id": "1643011667871402",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": null,
+  "published_at": "2026-12-10T11:25:05.458162+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "4ac32219ca69",
