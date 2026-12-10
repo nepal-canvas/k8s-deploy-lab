@@ -3105,12 +3105,23 @@
   "run": "48467414942"
  },
  {
-  "id": "claim-brk-2026-12-10-1002",
-  "title": "",
+  "id": "e8f733b82f54",
+  "title": "सुन्धारा घटना : देउवा कांग्रेसको महाधिवेशनमा सहभागी हुन नेपाल आएका थिए हत्यामा संलग्न युवक",
   "slot_key": "brk-2026-12-10-1002",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-10T04:17:37+00:00",
-  "run": "48470846784"
+  "run": "48470846784",
+  "fb_video_id": "1159340457105733",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "breaking",
+  "scheduled_for": null,
+  "published_at": "2026-12-10T04:22:42.468044+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "cfc704378404",
