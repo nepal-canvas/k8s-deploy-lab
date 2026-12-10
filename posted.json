@@ -3165,7 +3165,7 @@
   "id": "claim-2026-12-10-1700",
   "title": "",
   "slot_key": "2026-12-10-1700",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2026-12-10T10:20:44+00:00",
   "run": "48523966537"
  },
