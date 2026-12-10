@@ -24,8 +24,8 @@ MAX_VOICE = 83.0  # LEAD + voice + TAIL + OUTRO must stay under 90 s
 
 
 # Nov 26: every Reel ends by asking the viewer to follow (spoken + end card + caption)
-FOLLOW_CTA = {"say": "यस्तै छोटो समाचारका लागि नेपाल क्यानभास फलो गर्नुहोस्।",
-              "show": "यस्तै छोटो समाचारका लागि Nepal Canvas फलो गर्नुहोस्"}
+FOLLOW_CTA = {"say": "नेपाल क्यानभास फलो गर्नुहोस्।",   # Dec 10: shortened (was ~3.5 s) to keep Reels ~15-18 s
+              "show": "Nepal Canvas फलो गर्नुहोस्"}
 
 def posts_last_24h(posted):
     cut = datetime.now(timezone.utc) - timedelta(hours=24)
