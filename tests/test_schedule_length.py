@@ -1,0 +1,37 @@
+"""Posting slots (6 a day, 15:00-20:00 Nepal, no breaking Reels) and the ~15-18 s Reel length settings."""
+from datetime import datetime
+
+from pipeline import main, render, schedule, write
+from pipeline.schedule import NPT
+
+
+def test_six_afternoon_evening_slots():
+    assert [h for h, _, _ in schedule.SLOTS] == [15, 16, 17, 18, 19, 20]
+
+
+def test_no_morning_slot_is_ever_due():
+    for hour in range(0, 14):
+        assert schedule.due_slot([], datetime(2026, 12, 11, hour, 10, tzinfo=NPT)) is None
+
+
+def test_afternoon_slot_is_due_about_an_hour_ahead():
+    key, t, kind = schedule.due_slot([], datetime(2026, 12, 11, 14, 5, tzinfo=NPT))
+    assert key == "2026-12-11-1500" and kind == "politics" and t.hour == 15
+
+
+def test_done_slot_is_skipped():
+    posted = [{"slot_key": "2026-12-11-1500", "state": "SCHEDULED"}]
+    key, _, _ = schedule.due_slot(posted, datetime(2026, 12, 11, 15, 10, tzinfo=NPT))
+    assert key == "2026-12-11-1600"
+
+
+def test_breaking_reels_are_off():
+    for hour in range(0, 24):
+        assert schedule.breaking_due([], datetime(2026, 12, 11, hour, 35, tzinfo=NPT)) is None
+
+
+def test_length_targets_are_short_and_consistent():
+    assert 20 <= write.MIN_WORDS < write.TARGET < write.MAX_WORDS <= 36
+    assert render.OUTRO <= 2.0
+    assert len(main.FOLLOW_CTA["say"].split()) <= 4
+    assert "Nepal Canvas" in main.FOLLOW_CTA["show"]
