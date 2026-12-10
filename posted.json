@@ -3181,14 +3181,6 @@
   }
  },
  {
-  "id": "claim-2026-12-10-1800",
-  "title": "",
-  "slot_key": "2026-12-10-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-10T11:50:36+00:00",
-  "run": "48539436112"
- },
- {
   "id": "4ac32219ca69",
   "title": "पूर्वाधार सम्मेलनमा सरकारको तर्फबाट पार्टी सभापति लामिछानेलाई अपमान ! [प्रमाणसहित]",
   "slot_key": "2026-12-10-1500",
@@ -3220,6 +3212,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-10T16:00:00+05:45",
   "published_at": "2026-12-10T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "54bcebba0c8a",
+  "title": "चालु आवको कात्तिकसम्म झण्डै दुई हजार अनुगमन, ६१ लाख बढी जरिवाना",
+  "slot_key": "2026-12-10-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-10T11:50:36+00:00",
+  "run": "48539436112",
+  "fb_video_id": "1691864545938679",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-10T18:00:00+05:45",
+  "published_at": "2026-12-10T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
