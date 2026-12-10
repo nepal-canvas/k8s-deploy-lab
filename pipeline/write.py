@@ -6,8 +6,10 @@ import requests
 
 from . import config, llm, sources
 
-MIN_WORDS, MAX_WORDS = 38, 60   # Nov 30: biggest drop at 0:02, only 7-17% reach 20 s, so aim ~22-28 s (was Nov 22: ~25-35 s Reels are watched to the end more often)
-TARGET = 48
+# Dec 10: ~27 s Reels were watched for 6-9 s on average, so aim at ~15-18 s in total (about 2 spoken words a second).
+# Earlier: Nov 30 38-60 words (~22-28 s), Nov 22 ~25-35 s.
+MIN_WORDS, MAX_WORDS = 22, 34
+TARGET = 28
 DIGIT_OR_LATIN = re.compile(r"[0-9०-९A-Za-z]")
 
 
@@ -53,12 +55,12 @@ def write(story: dict, shorter: bool = False) -> dict:
                "rss_text": story["text"], "article_text": article or story["text"],
                "trending_hashtags": [t for t in sources.TREND_CONTEXT.get("x_trends_nepal", []) if t.startswith("#")][:15]}
     if shorter:
-        payload["instruction"] = "Keep it to 40-48 words in total. Same facts only."
+        payload["instruction"] = "Keep it to 22-26 words in total. Same facts only, hook first."
     res = finish(llm.ask_json(config.prompt("write"), json.dumps(payload, ensure_ascii=False), temperature=0.5))
     w = _words(res)
     if not MIN_WORDS <= w <= MAX_WORDS:  # one rewrite pass towards the target length
         payload["previous_sentences"] = res.get("sentences", [])
-        payload["instruction"] = (f"The previous version had {w} words. Rewrite it to 45-55 words in total, "
+        payload["instruction"] = (f"The previous version had {w} words. Rewrite it to 26-30 words in total, "
                                   "same facts only, hook first, same JSON format.")
         res2 = finish(llm.ask_json(config.prompt("write"), json.dumps(payload, ensure_ascii=False), temperature=0.5))
         if abs(_words(res2) - TARGET) < abs(w - TARGET):

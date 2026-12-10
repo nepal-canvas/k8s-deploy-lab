@@ -15,9 +15,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 NPT = timezone(timedelta(hours=5, minutes=45))
-# 10 a day, weighted to the evening: on this Page Reels posted 15:00-21:00 get ~200-320 plays,
-# morning/midday ones ~10. One morning and one lunch slot keep the Page alive during the day.
-KINDS = {7: "national", 9: "politics", 15: "politics", 16: "national", 17: "evening", 18: "national", 19: "politics", 20: "evening"}  # Dec 3 (owner): 7, 9 and 15-20h. Over Nov 2-Dec 2, 12-14h Reels were the weakest (13h: 4 of 8 under 50 plays); 9h was fine until the Gemini quota ran out on Dec 1-2.
+# Posting slots (Nepal hour -> story type). History, newest first:
+# Dec 10 (owner): 6 a day, 15:00-20:00 only. Dec 5-9: 07:00 and 09:00 Reels got 4-19 plays while 15:00-20:00 got
+# ~200-550, and 9 a day gave no more total plays than 6.
+KINDS = {15: "politics", 16: "national", 17: "evening", 18: "national", 19: "politics", 20: "evening"}
+# Dec 3 (owner): 7, 9 and 15-20h. Over Nov 2-Dec 2, 12-14h Reels were the weakest (13h: 4 of 8 under 50 plays).
 # Nov 23 (owner): Reels through the whole Nepal day, first one at 07:00 so the Page has the morning news,
 # while keeping 15:00 and 17:00, which gave the biggest Reels so far.
 # Genres (Nov 22): politics twice (best reach), sports (named players did well), national (society, economy,
@@ -27,7 +29,8 @@ KINDS = {7: "national", 9: "politics", 15: "politics", 16: "national", 17: "even
 # 6 a day, 15:00-20:00 Nepal (09:15-14:15 UTC). Data (Nov 19): Reels posted 07:00-13:00 and after 21:00 mostly died (<30 plays);
 # 15:00-20:00 gave nearly every 200+ and all the 400-800 breakouts.
 SLOTS = [(h, 0, k) for h, k in KINDS.items()]
-BREAK_HOURS = range(6, 21)    # extra breaking Reels only while people are awake (06:00-20:59 Nepal)
+BREAKING_ON = False          # Dec 10 (owner): no extra breaking Reels, 6 a day in total (morning ones got 4-19 plays)
+BREAK_HOURS = range(15, 21)  # if switched back on: only 15:00-20:59 Nepal, the hours that get reach
 BREAK_GAP = 180              # minutes between two breaking Reels
 BREAK_PER_DAY = 1            # breaking Reels under-perform here (43-58 plays): at most 1 a day
 BREAK_MAX_24H = 25           # total posts in 24 h before breaking checks stop (Meta cap is 30)
@@ -60,7 +63,9 @@ def due_slot(posted, now=None):
 
 
 def breaking_due(posted, now=None):
-    """A breaking check is allowed when no slot is due, during the 14:00-20:59 window that gets reach, not too soon after the last one."""
+    """A breaking check is allowed when switched on, no slot is due, inside BREAK_HOURS, not too soon after the last one."""
+    if not BREAKING_ON:
+        return None
     now = now or datetime.now(NPT)
     if now.astimezone(NPT).hour not in BREAK_HOURS:
         return None
