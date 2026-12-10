@@ -3143,14 +3143,6 @@
   }
  },
  {
-  "id": "claim-2026-12-10-1500",
-  "title": "",
-  "slot_key": "2026-12-10-1500",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-10T08:20:42+00:00",
-  "run": "48503682385"
- },
- {
   "id": "f62592304861",
   "title": "कांग्रेसको इतर पक्षमा आज नेतृत्व चयनका लागि मतदान, पदाधिकारीका लागि १०८ जनाको उम्मेदवारी",
   "slot_key": "2026-12-10-0900",
@@ -3163,6 +3155,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-10T09:00:00+05:45",
   "published_at": "2026-12-10T09:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "4ac32219ca69",
+  "title": "पूर्वाधार सम्मेलनमा सरकारको तर्फबाट पार्टी सभापति लामिछानेलाई अपमान ! [प्रमाणसहित]",
+  "slot_key": "2026-12-10-1500",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-10T08:20:42+00:00",
+  "run": "48503682385",
+  "fb_video_id": "1181564090974598",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-10T15:00:00+05:45",
+  "published_at": "2026-12-10T15:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
