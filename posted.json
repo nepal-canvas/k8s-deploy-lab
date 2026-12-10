@@ -3097,14 +3097,6 @@
   }
  },
  {
-  "id": "claim-2026-12-10-0900",
-  "title": "",
-  "slot_key": "2026-12-10-0900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-10T02:20:40+00:00",
-  "run": "48455671496"
- },
- {
   "id": "cfc704378404",
   "title": "डीडीसीमा १२ करोड बढीको अनियमितता प्रकरण : सुजल डेरीका प्रबन्धक पक्राउ, कसरी भयो हिनामिना ?",
   "slot_key": "2026-12-10-0700",
@@ -3117,6 +3109,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-10T07:00:00+05:45",
   "published_at": "2026-12-10T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "f62592304861",
+  "title": "कांग्रेसको इतर पक्षमा आज नेतृत्व चयनका लागि मतदान, पदाधिकारीका लागि १०८ जनाको उम्मेदवारी",
+  "slot_key": "2026-12-10-0900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-10T02:20:40+00:00",
+  "run": "48455671496",
+  "fb_video_id": "4554202568174522",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-10T09:00:00+05:45",
+  "published_at": "2026-12-10T09:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
