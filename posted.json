@@ -3097,11 +3097,22 @@
   }
  },
  {
-  "id": "claim-2026-12-10-0700",
-  "title": "",
+  "id": "cfc704378404",
+  "title": "डीडीसीमा १२ करोड बढीको अनियमितता प्रकरण : सुजल डेरीका प्रबन्धक पक्राउ, कसरी भयो हिनामिना ?",
   "slot_key": "2026-12-10-0700",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-10T00:20:34+00:00",
-  "run": "48438834561"
+  "run": "48438834561",
+  "fb_video_id": "1786683332393329",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-10T07:00:00+05:45",
+  "published_at": "2026-12-10T07:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
