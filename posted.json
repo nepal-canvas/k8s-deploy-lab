@@ -3276,14 +3276,6 @@
   }
  },
  {
-  "id": "claim-2026-12-11-1900",
-  "title": "",
-  "slot_key": "2026-12-11-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-11T12:20:40+00:00",
-  "run": "48781441773"
- },
- {
   "id": "3042d06feaff",
   "title": "बालेनले भने– स्थानीय तह निर्वाचनको मिति छिट्टै घोषणा हुन्छ",
   "slot_key": "2026-12-11-1500",
@@ -3353,6 +3345,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-11T18:00:00+05:45",
   "published_at": "2026-12-11T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "484863bc5675",
+  "title": "राष्ट्रपति पौडेलद्वारा विद्युतसम्बन्धी केही नेपाल ऐन संशोधन गर्न अध्यादेश जारी",
+  "slot_key": "2026-12-11-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-11T12:20:40+00:00",
+  "run": "48781441773",
+  "fb_video_id": "2068947617112295",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-11T19:00:00+05:45",
+  "published_at": "2026-12-11T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
