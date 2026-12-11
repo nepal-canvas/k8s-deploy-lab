@@ -3276,14 +3276,6 @@
   }
  },
  {
-  "id": "claim-2026-12-11-2000",
-  "title": "",
-  "slot_key": "2026-12-11-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-11T13:50:38+00:00",
-  "run": "48796049490"
- },
- {
   "id": "3042d06feaff",
   "title": "बालेनले भने– स्थानीय तह निर्वाचनको मिति छिट्टै घोषणा हुन्छ",
   "slot_key": "2026-12-11-1500",
@@ -3372,6 +3364,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-11T19:00:00+05:45",
   "published_at": "2026-12-11T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "7b360be0f152",
+  "title": "नेपाली कांग्रेसको केन्द्रीय अनुशासन समिति गठन, संयोजकमा योगेन्द्र चौधरी",
+  "slot_key": "2026-12-11-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-11T13:50:38+00:00",
+  "run": "48796049490",
+  "fb_video_id": "1774819393594223",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-11T20:00:00+05:45",
+  "published_at": "2026-12-11T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
