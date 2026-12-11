@@ -3276,14 +3276,6 @@
   }
  },
  {
-  "id": "claim-2026-12-11-1700",
-  "title": "",
-  "slot_key": "2026-12-11-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-11T10:20:37+00:00",
-  "run": "48762701879"
- },
- {
   "id": "3042d06feaff",
   "title": "बालेनले भने– स्थानीय तह निर्वाचनको मिति छिट्टै घोषणा हुन्छ",
   "slot_key": "2026-12-11-1500",
@@ -3315,6 +3307,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-11T16:00:00+05:45",
   "published_at": "2026-12-11T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "43320ff70983",
+  "title": "नक्कली शैक्षिक प्रमाणपत्र पेस गरी बढुवा भएको आरोपमा आयल निगमका कर्मचारीविरुद्ध मुद्दा दायर",
+  "slot_key": "2026-12-11-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-11T10:20:37+00:00",
+  "run": "48762701879",
+  "fb_video_id": "1890393228976235",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-11T17:00:00+05:45",
+  "published_at": "2026-12-11T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
