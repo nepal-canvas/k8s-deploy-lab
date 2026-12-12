@@ -35,3 +35,14 @@ def test_length_targets_are_short_and_consistent():
     assert render.OUTRO <= 2.0
     assert len(main.FOLLOW_CTA["say"].split()) <= 4
     assert "Nepal Canvas" in main.FOLLOW_CTA["show"]
+
+
+def test_hashtags_capped_at_five_with_page_tags_last():
+    raw = ["#BalenShah", "#Kathmandu", "#LocalElection", "#नेपाल", "#viral", "#NepalCanvas", "#balenshah"]
+    assert write.hashtags(raw) == ["#BalenShah", "#Kathmandu", "#LocalElection", "#NepalNews", "#NepalCanvas"]
+
+
+def test_hashtags_handle_bad_input():
+    assert write.hashtags(None) == ["#NepalNews", "#NepalCanvas"]
+    # no '#', not a string, too short, and a Page tag written with a space are all dropped
+    assert write.hashtags(["no hash", 5, "#a", "#Nepal News"]) == ["#NepalNews", "#NepalCanvas"]

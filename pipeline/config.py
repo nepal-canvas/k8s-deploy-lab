@@ -42,11 +42,7 @@ VOICES = ["ne-NP-HemkalaNeural", "ne-NP-SagarNeural"]
 FONT = ASSETS / "fonts" / "NotoSansDevanagari.ttf"
 FONT_LATIN = ASSETS / "fonts" / "NotoSans.ttf"
 
-BASE_HASHTAGS = ["#Nepal", "#NepalNews", "#NepalCanvas"]
-# one genre tag per Reel, picked from the story's category
-GENRE_TAGS = {"politics": "#NepalPolitics", "sports": "#NepalSports", "international": "#WorldNews",
-              "national": "#NepalToday", "economy": "#NepalEconomy", "disaster": "#NepalDisaster",
-              "accident": "#NepalToday", "breaking": "#BreakingNews", "india": "#WorldNews"}
+# Hashtags: pipeline/write.py (MAX_TAGS, 3 specific tags + #NepalNews #NepalCanvas).
 
 # slot -> categories the scorer prefers, and the fallback kind
 SLOTS = {
