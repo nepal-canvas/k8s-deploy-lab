@@ -10,6 +10,9 @@ from . import config, llm, sources
 # Earlier: Nov 30 38-60 words (~22-28 s), Nov 22 ~25-35 s.
 MIN_WORDS, MAX_WORDS = 22, 34
 TARGET = 28
+MAX_TAGS = 5   # hashtags per caption (Facebook guidance, Dec 2026)
+PAGE_TAGS = ["#NepalNews", "#NepalCanvas"]   # always last in every caption
+JUNK_TAGS = {"#news", "#viral", "#fyp", "#trending", "#reels", "#foryou", "#breaking"}
 DIGIT_OR_LATIN = re.compile(r"[0-9०-९A-Za-z]")
 
 
@@ -45,6 +48,22 @@ def _words(res: dict) -> int:
     return len(res.get("script", "").split())
 
 
+def hashtags(raw) -> list[str]:
+    """At most MAX_TAGS hashtags: the model's most specific tags first (they get the Reel found), then the Page's own.
+    Dec 12: Facebook says captions with no more than five hashtags perform best (we used 8-9)."""
+    page = {t.lower() for t in PAGE_TAGS}
+    seen, specific = set(), []
+    for h in raw if isinstance(raw, list) else []:
+        if not isinstance(h, str):
+            continue
+        tag = h.replace(" ", "")
+        key = tag.lower()
+        if tag.startswith("#") and 2 < len(tag) <= 30 and key not in JUNK_TAGS and key not in page and key not in seen:
+            seen.add(key)
+            specific.append(tag)
+    return specific[:MAX_TAGS - len(PAGE_TAGS)] + PAGE_TAGS
+
+
 def write(story: dict, shorter: bool = False) -> dict:
     article = story.get("article") or (fetch_article(story["link"]) if story.get("link") else "")
     from datetime import datetime
@@ -69,13 +88,7 @@ def write(story: dict, shorter: bool = False) -> dict:
     for s in res["sentences"]:
         if DIGIT_OR_LATIN.search(s["say"]):
             print(f"[write] digits/latin left in spoken text: {s['say'][:60]}")
-    junk = {"#news", "#viral", "#fyp", "#trending", "#reels", "#foryou", "#breaking"}
-    topic = [h.replace(" ", "") for h in res.get("hashtags", [])
-             if isinstance(h, str) and h.startswith("#") and 2 < len(h) <= 30 and h.lower() not in junk][:6]
-    genre = config.GENRE_TAGS.get(story.get("category", ""), "")
-    # specific tags first (they are what gets the Reel found), then genre and the Page's own tags; 9 at most
-    tags = list(dict.fromkeys(topic + ([genre] if genre else []) + ["#Nepal", "#NepalNews"]))[:8] + ["#NepalCanvas"]
-    res["hashtags"] = list(dict.fromkeys(tags))
+    res["hashtags"] = hashtags(res.get("hashtags", []))
     res["punch"] = (res.get("punch") or "").strip()[:26]
     res["cards"] = [c[:60] for c in res.get("cards", [])][:4]
     res["headline"] = res.get("headline", story["title"])[:60]
