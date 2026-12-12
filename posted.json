@@ -3393,7 +3393,7 @@
   "id": "claim-2026-12-12-1900",
   "title": "",
   "slot_key": "2026-12-12-1900",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2026-12-12T12:20:40+00:00",
   "run": "48973500350"
  },
