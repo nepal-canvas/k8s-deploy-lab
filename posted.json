@@ -3390,14 +3390,6 @@
   }
  },
  {
-  "id": "claim-2026-12-12-1900",
-  "title": "",
-  "slot_key": "2026-12-12-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-12T12:50:42+00:00",
-  "run": "48976305683"
- },
- {
   "id": "15dd203b67ba",
   "title": "दीपक मनाङे देउवा कांग्रेसकाे सहमहामन्त्रीमा निर्वाचित",
   "slot_key": "2026-12-12-1500",
@@ -3467,6 +3459,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-12T18:00:00+05:45",
   "published_at": "2026-12-12T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "540bb9e8ad25",
+  "title": "युवा र पाका पुस्ता समेट्दै पार्टीलाई बलियो बनाउने अध्यक्ष लिङ्देनको प्रतिबद्धता",
+  "slot_key": "2026-12-12-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-12T12:50:42+00:00",
+  "run": "48976305683",
+  "fb_video_id": "1195938159440870",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-12T19:00:00+05:45",
+  "published_at": "2026-12-12T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
