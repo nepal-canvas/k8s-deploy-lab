@@ -3390,14 +3390,6 @@
   }
  },
  {
-  "id": "claim-2026-12-12-1800",
-  "title": "",
-  "slot_key": "2026-12-12-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-12T11:20:43+00:00",
-  "run": "48968046256"
- },
- {
   "id": "15dd203b67ba",
   "title": "दीपक मनाङे देउवा कांग्रेसकाे सहमहामन्त्रीमा निर्वाचित",
   "slot_key": "2026-12-12-1500",
@@ -3448,6 +3440,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-12T17:00:00+05:45",
   "published_at": "2026-12-12T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "670e143ff563",
+  "title": "दसौँ राष्ट्रिय खेलकुद प्रतियोगिता : बागमती प्रदेशलाई महिला भलिबलमा स्वर्ण",
+  "slot_key": "2026-12-12-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-12T11:20:43+00:00",
+  "run": "48968046256",
+  "fb_video_id": "1031495966114662",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-12T18:00:00+05:45",
+  "published_at": "2026-12-12T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
