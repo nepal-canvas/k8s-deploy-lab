@@ -3390,14 +3390,6 @@
   }
  },
  {
-  "id": "claim-2026-12-12-2000",
-  "title": "",
-  "slot_key": "2026-12-12-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-12T13:20:38+00:00",
-  "run": "48979111802"
- },
- {
   "id": "15dd203b67ba",
   "title": "दीपक मनाङे देउवा कांग्रेसकाे सहमहामन्त्रीमा निर्वाचित",
   "slot_key": "2026-12-12-1500",
@@ -3486,6 +3478,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-12T19:00:00+05:45",
   "published_at": "2026-12-12T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "3b894a6318c6",
+  "title": "राजा हुनु भनेको लोकतन्त्र नहुनु होइन भन्ने कुरा जनतालाई बुझाउन सकेनौँ :  राप्रपा अध्यक्ष",
+  "slot_key": "2026-12-12-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-12T13:20:38+00:00",
+  "run": "48979111802",
+  "fb_video_id": "1780748139653641",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-12T20:00:00+05:45",
+  "published_at": "2026-12-12T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
