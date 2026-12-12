@@ -3390,11 +3390,22 @@
   }
  },
  {
-  "id": "claim-2026-12-12-1500",
-  "title": "",
+  "id": "15dd203b67ba",
+  "title": "दीपक मनाङे देउवा कांग्रेसकाे सहमहामन्त्रीमा निर्वाचित",
   "slot_key": "2026-12-12-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-12T08:20:39+00:00",
-  "run": "48951698739"
+  "run": "48951698739",
+  "fb_video_id": "1684499592667620",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-12T15:00:00+05:45",
+  "published_at": "2026-12-12T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
