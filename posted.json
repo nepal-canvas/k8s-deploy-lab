@@ -3390,14 +3390,6 @@
   }
  },
  {
-  "id": "claim-2026-12-12-1600",
-  "title": "",
-  "slot_key": "2026-12-12-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-12T09:20:47+00:00",
-  "run": "48957132263"
- },
- {
   "id": "15dd203b67ba",
   "title": "दीपक मनाङे देउवा कांग्रेसकाे सहमहामन्त्रीमा निर्वाचित",
   "slot_key": "2026-12-12-1500",
@@ -3410,6 +3402,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-12T15:00:00+05:45",
   "published_at": "2026-12-12T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "8b2447030b8a",
+  "title": "रोहित र बसिरको अर्धशतकमा नेपाल ३ विकेटले विजयी",
+  "slot_key": "2026-12-12-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-12T09:20:47+00:00",
+  "run": "48957132263",
+  "fb_video_id": "1914645836214387",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-12T16:00:00+05:45",
+  "published_at": "2026-12-12T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
