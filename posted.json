@@ -3504,11 +3504,22 @@
   }
  },
  {
-  "id": "claim-2026-12-13-1500",
-  "title": "",
+  "id": "a6cc22bce320",
+  "title": "तीन वर्षको बजेट एकैपटक खर्च गर्नेगरी पूर्वाधार विकास अघि बढाउँदैछौं : अर्थमन्त्री",
   "slot_key": "2026-12-13-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-13T08:20:41+00:00",
-  "run": "49086518695"
+  "run": "49086518695",
+  "fb_video_id": "1715864280111981",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-13T15:00:00+05:45",
+  "published_at": "2026-12-13T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
