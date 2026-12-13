@@ -3504,14 +3504,6 @@
   }
  },
  {
-  "id": "claim-2026-12-13-2000",
-  "title": "",
-  "slot_key": "2026-12-13-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-13T13:20:46+00:00",
-  "run": "49114685969"
- },
- {
   "id": "a6cc22bce320",
   "title": "तीन वर्षको बजेट एकैपटक खर्च गर्नेगरी पूर्वाधार विकास अघि बढाउँदैछौं : अर्थमन्त्री",
   "slot_key": "2026-12-13-1500",
@@ -3600,6 +3592,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-13T19:00:00+05:45",
   "published_at": "2026-12-13T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "1583a0f4472b",
+  "title": "Nepal A beat Bahrain to win Gelephu T20 series title",
+  "slot_key": "2026-12-13-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-13T13:20:46+00:00",
+  "run": "49114685969",
+  "fb_video_id": "4555296271401221",
+  "source": "Onlinekhabar English",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-13T20:00:00+05:45",
+  "published_at": "2026-12-13T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
