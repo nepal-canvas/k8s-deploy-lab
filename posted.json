@@ -3504,14 +3504,6 @@
   }
  },
  {
-  "id": "claim-2026-12-13-1900",
-  "title": "",
-  "slot_key": "2026-12-13-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-13T12:20:43+00:00",
-  "run": "49108791352"
- },
- {
   "id": "a6cc22bce320",
   "title": "तीन वर्षको बजेट एकैपटक खर्च गर्नेगरी पूर्वाधार विकास अघि बढाउँदैछौं : अर्थमन्त्री",
   "slot_key": "2026-12-13-1500",
@@ -3581,6 +3573,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-13T18:00:00+05:45",
   "published_at": "2026-12-13T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "89dc0718a0ce",
+  "title": "मोबाइल जफत राज्य आतंक हो, यस्ता कार्य तत्काल रोक्नुपर्छ : प्रचण्ड",
+  "slot_key": "2026-12-13-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-13T12:20:43+00:00",
+  "run": "49108791352",
+  "fb_video_id": "1885102779212743",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-13T19:00:00+05:45",
+  "published_at": "2026-12-13T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
