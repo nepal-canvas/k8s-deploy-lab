@@ -3504,14 +3504,6 @@
   }
  },
  {
-  "id": "claim-2026-12-13-1700",
-  "title": "",
-  "slot_key": "2026-12-13-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-13T10:20:35+00:00",
-  "run": "49097660001"
- },
- {
   "id": "a6cc22bce320",
   "title": "तीन वर्षको बजेट एकैपटक खर्च गर्नेगरी पूर्वाधार विकास अघि बढाउँदैछौं : अर्थमन्त्री",
   "slot_key": "2026-12-13-1500",
@@ -3543,6 +3535,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-13T16:00:00+05:45",
   "published_at": "2026-12-13T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "d83087719bef",
+  "title": "गृहमन्त्री गुरुङले बाथरुममै थुनिदिए वीर अस्पतालको सरसफाइ गर्ने कम्पनीका सुपरभाइजर",
+  "slot_key": "2026-12-13-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-13T10:20:35+00:00",
+  "run": "49097660001",
+  "fb_video_id": "1153856444162101",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-13T17:00:00+05:45",
+  "published_at": "2026-12-13T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
