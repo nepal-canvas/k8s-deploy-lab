@@ -3504,14 +3504,6 @@
   }
  },
  {
-  "id": "claim-2026-12-13-1800",
-  "title": "",
-  "slot_key": "2026-12-13-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-13T11:20:41+00:00",
-  "run": "49103198428"
- },
- {
   "id": "a6cc22bce320",
   "title": "तीन वर्षको बजेट एकैपटक खर्च गर्नेगरी पूर्वाधार विकास अघि बढाउँदैछौं : अर्थमन्त्री",
   "slot_key": "2026-12-13-1500",
@@ -3562,6 +3554,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-13T17:00:00+05:45",
   "published_at": "2026-12-13T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "410a4a5df3c7",
+  "title": "एपिएफमाथि उत्कृष्ट पुनरागमन गर्दै आर्मीलाई महिला फुटबलको स्वर्ण, सकियो दशौँ राष्ट्रिय खेलकुद",
+  "slot_key": "2026-12-13-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-13T11:20:41+00:00",
+  "run": "49103198428",
+  "fb_video_id": "2768681040242279",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-13T18:00:00+05:45",
+  "published_at": "2026-12-13T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
