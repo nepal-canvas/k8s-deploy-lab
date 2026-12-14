@@ -3618,14 +3618,6 @@
   }
  },
  {
-  "id": "claim-2026-12-14-1600",
-  "title": "",
-  "slot_key": "2026-12-14-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-14T09:20:40+00:00",
-  "run": "49253114268"
- },
- {
   "id": "a57eeab7c49b",
   "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
@@ -3638,6 +3630,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-14T15:00:00+05:45",
   "published_at": "2026-12-14T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "69e10a401638",
+  "title": "विश्वकप छनोट प्लेअफ : क्यानडाविरुद्ध पाँच विकेटको जित निकाल्दै नेपाल बलियो अवस्थामा",
+  "slot_key": "2026-12-14-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-14T09:20:40+00:00",
+  "run": "49253114268",
+  "fb_video_id": "1025188473986655",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-14T16:00:00+05:45",
+  "published_at": "2026-12-14T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
