@@ -3618,14 +3618,6 @@
   }
  },
  {
-  "id": "claim-2026-12-14-2000",
-  "title": "",
-  "slot_key": "2026-12-14-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-14T13:20:41+00:00",
-  "run": "49295816821"
- },
- {
   "id": "a57eeab7c49b",
   "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
@@ -3714,6 +3706,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-14T19:00:00+05:45",
   "published_at": "2026-12-14T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6ba4ab2b1633",
+  "title": "राप्रपा महाधिवेशन : कुल ३ हजार ४३२ मत खस्यो, केही बेरमा मतगणना सुरु हुँदै",
+  "slot_key": "2026-12-14-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-14T13:20:41+00:00",
+  "run": "49295816821",
+  "fb_video_id": "2148306732480447",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-14T20:00:00+05:45",
+  "published_at": "2026-12-14T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
