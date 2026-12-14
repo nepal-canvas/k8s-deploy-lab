@@ -3618,14 +3618,6 @@
   }
  },
  {
-  "id": "claim-2026-12-14-1900",
-  "title": "",
-  "slot_key": "2026-12-14-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-14T12:20:38+00:00",
-  "run": "49284846800"
- },
- {
   "id": "a57eeab7c49b",
   "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
@@ -3695,6 +3687,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-14T18:00:00+05:45",
   "published_at": "2026-12-14T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "10c92712639a",
+  "title": "पूर्वमन्त्री राय र पूर्वमुख्यसचिव अर्यालसहित २८ विरुद्ध मुद्दा, २ अर्ब १७ करोड रूपैयाँ बिगो मागदाबी",
+  "slot_key": "2026-12-14-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-14T12:20:38+00:00",
+  "run": "49284846800",
+  "fb_video_id": "29786141464358009",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-14T19:00:00+05:45",
+  "published_at": "2026-12-14T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
