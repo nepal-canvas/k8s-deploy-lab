@@ -3618,11 +3618,22 @@
   }
  },
  {
-  "id": "claim-2026-12-14-1500",
-  "title": "",
+  "id": "a57eeab7c49b",
+  "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-14T08:20:39+00:00",
-  "run": "49243205680"
+  "run": "49243205680",
+  "fb_video_id": "2634731313712839",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-14T15:00:00+05:45",
+  "published_at": "2026-12-14T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
