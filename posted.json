@@ -3618,14 +3618,6 @@
   }
  },
  {
-  "id": "claim-2026-12-14-1800",
-  "title": "",
-  "slot_key": "2026-12-14-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-14T11:20:40+00:00",
-  "run": "49274444203"
- },
- {
   "id": "a57eeab7c49b",
   "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
@@ -3676,6 +3668,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-14T17:00:00+05:45",
   "published_at": "2026-12-14T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "3d55dac6d8b0",
+  "title": "चीन भूकम्प अपडेट :  ६१ जनाको मृत्यु, १२१ घाइते",
+  "slot_key": "2026-12-14-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-14T11:20:40+00:00",
+  "run": "49274444203",
+  "fb_video_id": "1720589299621331",
+  "source": "Gorkhapatra",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-14T18:00:00+05:45",
+  "published_at": "2026-12-14T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
