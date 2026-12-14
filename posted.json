@@ -3618,14 +3618,6 @@
   }
  },
  {
-  "id": "claim-2026-12-14-1700",
-  "title": "",
-  "slot_key": "2026-12-14-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-14T10:20:39+00:00",
-  "run": "49263880059"
- },
- {
   "id": "a57eeab7c49b",
   "title": "खुलामञ्च फोहोर गरेपछि देउवा–शशाङ्क समूहलाई महानगरले ताेक्याे १ लाख ५० हजार जरिवाना",
   "slot_key": "2026-12-14-1500",
@@ -3657,6 +3649,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-14T16:00:00+05:45",
   "published_at": "2026-12-14T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "215b37108213",
+  "title": "तनहुँ बस दुर्घटना अपडेट: पाँच जनाको मृत्यु",
+  "slot_key": "2026-12-14-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-14T10:20:39+00:00",
+  "run": "49263880059",
+  "fb_video_id": "1619563289858138",
+  "source": "Gorkhapatra",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-14T17:00:00+05:45",
+  "published_at": "2026-12-14T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
