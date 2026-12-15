@@ -3732,14 +3732,6 @@
   }
  },
  {
-  "id": "claim-2026-12-15-1600",
-  "title": "",
-  "slot_key": "2026-12-15-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-15T09:20:30+00:00",
-  "run": "49506567457"
- },
- {
   "id": "9df80583ff66",
   "title": "President calls opposition leaders for talks on Parliament session",
   "slot_key": "2026-12-15-1500",
@@ -3752,6 +3744,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-15T15:00:00+05:45",
   "published_at": "2026-12-15T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "b560ae391807",
+  "title": "बाजुराबाट सुत्केरी र नवजात शिशुको हेलिकप्टरमार्फत उद्धार",
+  "slot_key": "2026-12-15-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-15T09:20:30+00:00",
+  "run": "49506567457",
+  "fb_video_id": "1878666203323013",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-15T16:00:00+05:45",
+  "published_at": "2026-12-15T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
