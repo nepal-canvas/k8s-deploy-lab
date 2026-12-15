@@ -3732,14 +3732,6 @@
   }
  },
  {
-  "id": "claim-2026-12-15-1700",
-  "title": "",
-  "slot_key": "2026-12-15-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-15T10:50:25+00:00",
-  "run": "49522801786"
- },
- {
   "id": "9df80583ff66",
   "title": "President calls opposition leaders for talks on Parliament session",
   "slot_key": "2026-12-15-1500",
@@ -3771,6 +3763,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-15T16:00:00+05:45",
   "published_at": "2026-12-15T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "4341ebd1633b",
+  "title": "संसदीय समितिले माग्यो कर्मचारी सञ्चय कोषको लगानी विविधीकरण योजना",
+  "slot_key": "2026-12-15-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-15T10:50:25+00:00",
+  "run": "49522801786",
+  "fb_video_id": "1801095227850255",
+  "source": "Baahrakhari",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-15T17:00:00+05:45",
+  "published_at": "2026-12-15T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
