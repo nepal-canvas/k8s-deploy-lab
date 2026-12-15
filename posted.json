@@ -3732,6 +3732,14 @@
   }
  },
  {
+  "id": "claim-2026-12-15-1900",
+  "title": "",
+  "slot_key": "2026-12-15-1900",
+  "state": "CLAIMED",
+  "claimed_at": "2026-12-15T12:20:30+00:00",
+  "run": "49538554432"
+ },
+ {
   "id": "9df80583ff66",
   "title": "President calls opposition leaders for talks on Parliament session",
   "slot_key": "2026-12-15-1500",
