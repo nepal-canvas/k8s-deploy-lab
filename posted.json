@@ -3835,11 +3835,22 @@
   }
  },
  {
-  "id": "claim-2026-12-16-1500",
-  "title": "",
+  "id": "d7872fe167bc",
+  "title": "म बिग्रिएँ कि सप्रिएँ थाहा छैन, तर एउटा व्यक्तिले चमत्कार गर्छ भन्ने भ्रममा अब म छैन : रवि",
   "slot_key": "2026-12-16-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-16T08:20:27+00:00",
-  "run": "49752244985"
+  "run": "49752244985",
+  "fb_video_id": "1031623686048478",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-16T15:00:00+05:45",
+  "published_at": "2026-12-16T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
