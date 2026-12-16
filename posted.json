@@ -3843,14 +3843,6 @@
   "run": "49789810952"
  },
  {
-  "id": "claim-2026-12-16-1900",
-  "title": "",
-  "slot_key": "2026-12-16-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-16T12:20:34+00:00",
-  "run": "49795155334"
- },
- {
   "id": "d7872fe167bc",
   "title": "म बिग्रिएँ कि सप्रिएँ थाहा छैन, तर एउटा व्यक्तिले चमत्कार गर्छ भन्ने भ्रममा अब म छैन : रवि",
   "slot_key": "2026-12-16-1500",
@@ -3901,6 +3893,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-16T17:00:00+05:45",
   "published_at": "2026-12-16T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "d8ecf8fd340f",
+  "title": "विशेष अधिवेशनको औचित्य पुष्टि गर्ने सरकारको चुनौती सामना गर्न तयार छौं : प्रचण्ड",
+  "slot_key": "2026-12-16-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-16T12:20:34+00:00",
+  "run": "49795155334",
+  "fb_video_id": "995282546692815",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-16T19:00:00+05:45",
+  "published_at": "2026-12-16T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
