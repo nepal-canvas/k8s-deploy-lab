@@ -3835,14 +3835,6 @@
   }
  },
  {
-  "id": "claim-2026-12-16-1700",
-  "title": "",
-  "slot_key": "2026-12-16-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-16T10:50:24+00:00",
-  "run": "49779168961"
- },
- {
   "id": "d7872fe167bc",
   "title": "म बिग्रिएँ कि सप्रिएँ थाहा छैन, तर एउटा व्यक्तिले चमत्कार गर्छ भन्ने भ्रममा अब म छैन : रवि",
   "slot_key": "2026-12-16-1500",
@@ -3874,6 +3866,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-16T16:00:00+05:45",
   "published_at": "2026-12-16T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "02d13539d2a1",
+  "title": "मन्त्रिपरिषद् बैठक : यी हुन् राजदूत सिफारिस भएका ९ जना",
+  "slot_key": "2026-12-16-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-16T10:50:24+00:00",
+  "run": "49779168961",
+  "fb_video_id": "1904683264040739",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-16T17:00:00+05:45",
+  "published_at": "2026-12-16T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
