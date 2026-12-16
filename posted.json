@@ -3843,14 +3843,6 @@
   "run": "49789810952"
  },
  {
-  "id": "claim-2026-12-16-2000",
-  "title": "",
-  "slot_key": "2026-12-16-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-16T13:20:37+00:00",
-  "run": "49806311272"
- },
- {
   "id": "d7872fe167bc",
   "title": "म बिग्रिएँ कि सप्रिएँ थाहा छैन, तर एउटा व्यक्तिले चमत्कार गर्छ भन्ने भ्रममा अब म छैन : रवि",
   "slot_key": "2026-12-16-1500",
@@ -3920,6 +3912,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-16T19:00:00+05:45",
   "published_at": "2026-12-16T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "527678213653",
+  "title": "आपराधिक विश्वासघातको आरोपमा कांग्रेस सहमहामन्त्री रामहरि खतिवडा पक्राउ",
+  "slot_key": "2026-12-16-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-16T13:20:37+00:00",
+  "run": "49806311272",
+  "fb_video_id": "1685790732937637",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-16T20:00:00+05:45",
+  "published_at": "2026-12-16T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
