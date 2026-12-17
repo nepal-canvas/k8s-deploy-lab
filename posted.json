@@ -3938,14 +3938,6 @@
   }
  },
  {
-  "id": "claim-2026-12-17-1900",
-  "title": "",
-  "slot_key": "2026-12-17-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-17T12:20:29+00:00",
-  "run": "50051420799"
- },
- {
   "id": "3f2a91b351bc",
   "title": "डा. शशाङ्क कोइरालाद्वारा सिरियामा नेपाली शान्ति सैनिकको निधनप्रति निष्पक्ष छानबिन र सुरक्षाको माग",
   "slot_key": "2026-12-17-1500",
@@ -4015,6 +4007,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-17T18:00:00+05:45",
   "published_at": "2026-12-17T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "e6a5fa670c68",
+  "title": "स्थानीय तहलाई उपभोक्ता अदालतको आदेश : चामलमा विषादी प्रयोग भए-नभएको परीक्षण गर्नू",
+  "slot_key": "2026-12-17-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-17T12:20:29+00:00",
+  "run": "50051420799",
+  "fb_video_id": "2195745641815537",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-17T19:00:00+05:45",
+  "published_at": "2026-12-17T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
