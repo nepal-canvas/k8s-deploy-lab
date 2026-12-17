@@ -3938,14 +3938,6 @@
   }
  },
  {
-  "id": "claim-2026-12-17-1700",
-  "title": "",
-  "slot_key": "2026-12-17-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-17T10:20:24+00:00",
-  "run": "50030207465"
- },
- {
   "id": "3f2a91b351bc",
   "title": "डा. शशाङ्क कोइरालाद्वारा सिरियामा नेपाली शान्ति सैनिकको निधनप्रति निष्पक्ष छानबिन र सुरक्षाको माग",
   "slot_key": "2026-12-17-1500",
@@ -3977,6 +3969,25 @@
   "slot": "national",
   "scheduled_for": "2026-12-17T16:00:00+05:45",
   "published_at": "2026-12-17T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "dc75c4ffb7ef",
+  "title": "स्वास्थ्य अवस्था बिग्रिएपछि डा.गोविन्द केसीलाई सेनाको हेलिकप्टरबाट काठमाडौं ल्याइयो",
+  "slot_key": "2026-12-17-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-17T10:20:24+00:00",
+  "run": "50030207465",
+  "fb_video_id": "2148797265899282",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-17T17:00:00+05:45",
+  "published_at": "2026-12-17T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
