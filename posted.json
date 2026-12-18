@@ -4052,14 +4052,6 @@
   }
  },
  {
-  "id": "claim-2026-12-18-1800",
-  "title": "",
-  "slot_key": "2026-12-18-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-18T11:50:30+00:00",
-  "run": "50289294741"
- },
- {
   "id": "bac9a489c601",
   "title": "चार नेपाली शान्ति सैनिकको मृ*त्यु भएको घटनापछि परराष्ट्रमन्त्री खनाल सिरिया र इजरायल जाँदै",
   "slot_key": "2026-12-18-1500",
@@ -4110,6 +4102,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-18T17:00:00+05:45",
   "published_at": "2026-12-18T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "987baba0eed8",
+  "title": "क्रिकेट विश्वकप छनोट प्लेअफ : नामिबियालाई हराउँदै नेपाल च्याम्पियन",
+  "slot_key": "2026-12-18-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-18T11:50:30+00:00",
+  "run": "50289294741",
+  "fb_video_id": "1529626319036394",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-18T18:00:00+05:45",
+  "published_at": "2026-12-18T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
