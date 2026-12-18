@@ -4052,12 +4052,23 @@
   }
  },
  {
-  "id": "claim-2026-12-18-1900",
-  "title": "",
+  "id": "bd9700f207cb",
+  "title": "सम्पत्ति शुद्धीकरण कसुरमा फेरि पक्राउ परे अभिषेक गिरी",
   "slot_key": "2026-12-18-1900",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-18T12:59:57+00:00",
-  "run": "50300323669"
+  "run": "50300323669",
+  "fb_video_id": "1195614452914234",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": null,
+  "published_at": "2026-12-18T13:07:45.972037+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "bac9a489c601",
