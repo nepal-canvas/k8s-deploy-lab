@@ -4166,14 +4166,6 @@
   }
  },
  {
-  "id": "claim-2026-12-19-1800",
-  "title": "",
-  "slot_key": "2026-12-19-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-19T11:20:26+00:00",
-  "run": "50481070026"
- },
- {
   "id": "d7549de90e0d",
   "title": "पोखरालाई चीनका प्रमुख सहरसँग सिधा हवाई उडानमार्फत जोड्ने पहल भइरहेको छ : मन्त्री पौडेल",
   "slot_key": "2026-12-19-1500",
@@ -4224,6 +4216,25 @@
   "slot": "evening",
   "scheduled_for": "2026-12-19T17:00:00+05:45",
   "published_at": "2026-12-19T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "0909bd924b5d",
+  "title": "वैदेशिक रोजगारीको प्रलोभन देखाएर ठगी गर्ने चार जना पक्राउ",
+  "slot_key": "2026-12-19-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-19T11:20:26+00:00",
+  "run": "50481070026",
+  "fb_video_id": "1195332089631750",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "national",
+  "scheduled_for": "2026-12-19T18:00:00+05:45",
+  "published_at": "2026-12-19T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
