@@ -4166,14 +4166,6 @@
   }
  },
  {
-  "id": "claim-2026-12-19-2000",
-  "title": "",
-  "slot_key": "2026-12-19-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-19T13:20:25+00:00",
-  "run": "50492349799"
- },
- {
   "id": "d7549de90e0d",
   "title": "पोखरालाई चीनका प्रमुख सहरसँग सिधा हवाई उडानमार्फत जोड्ने पहल भइरहेको छ : मन्त्री पौडेल",
   "slot_key": "2026-12-19-1500",
@@ -4262,6 +4254,25 @@
   "slot": "politics",
   "scheduled_for": "2026-12-19T19:00:00+05:45",
   "published_at": "2026-12-19T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "f86809850430",
+  "title": "मलाई ७५ वर्ष पुगेजस्तो लाग्दैन, अझै २५ वर्ष बुढो हुने विचार छैन: ओली",
+  "slot_key": "2026-12-19-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-19T13:20:25+00:00",
+  "run": "50492349799",
+  "fb_video_id": "2281907032758086",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "evening",
+  "scheduled_for": "2026-12-19T20:00:00+05:45",
+  "published_at": "2026-12-19T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
