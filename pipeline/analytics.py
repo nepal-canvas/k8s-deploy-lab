@@ -118,7 +118,8 @@ def video_stats(vid: str, tok: str) -> dict:
     return out
 
 
-def update(posted: list, tok: str, days: int = 10) -> dict:
+def update(posted: list, tok: str, days: int = 10, hours: int | None = None) -> dict:
+    """Refresh stats for Reels published in the last `days` (or the last `hours`, when given) and save stats.json."""
     try:
         stats = json.loads(STATS.read_text())
     except Exception:
@@ -133,7 +134,7 @@ def update(posted: list, tok: str, days: int = 10) -> dict:
             at = datetime.fromisoformat(p["published_at"])
         except Exception:
             continue
-        if now - at > timedelta(days=days) or at > now:
+        if now - at > (timedelta(hours=hours) if hours else timedelta(days=days)) or at > now:
             continue
         s = video_stats(vid, tok)
         stats[vid] = {**stats.get(vid, {}), "title": p.get("title", ""), "slot": p.get("slot_key") or p.get("slot"),
