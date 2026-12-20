@@ -5,8 +5,10 @@ first shot for ~3 s, every scene is cut into shots of <= ~4.5 s that follow the 
 subtitles show each sentence (phrase by phrase) in sync with the voice, and a short takeaway card
 closes. Stills get a slow pan made with crop on a pre-scaled frame (much faster than zoompan).
 """
+import json
 import math
 import random
+import re
 import subprocess
 from pathlib import Path
 
@@ -16,13 +18,49 @@ from . import config, visuals
 
 W, H, FPS = 1080, 1920, 30
 CRF, PRESET = "21", "veryfast"
-MUSIC_DB = -25        # bed level under the voice
+MUSIC_DB = -25        # level of the silent fallback bed (no music track)
 LEAD = 0.25           # voice starts this long after frame 0
 TAIL = 0.35           # breath after the last word before the end card
 OUTRO = 1.8           # takeaway / source card (Dec 10: was 2.6 s; Reels now aim at ~15-18 s)
 HOOK_SECS = 3.2       # headline over the first shot (after the punch)
 PUNCH_SECS = 1.5      # giant key fact at second 0
 MAX_SHOT = 3.5     # Dec 20: a cut at least every 3.5 s (was 4.5)
+
+# Dec 20: real background music. The track is normalised to MUSIC_GAP_DB under the voice's own measured loudness,
+# and ducked a further few dB while the presenter speaks (sidechain), so the voice always leads.
+MUSIC_GAP_DB = 14
+DUCK = "threshold=0.05:ratio=3:attack=20:release=400:makeup=1"   # about 4-6 dB less music while the voice speaks
+# Pixabay Content License (free for commercial use, no attribution needed). None of these was marked
+# "Content ID Registered" on Pixabay on 20 Dec 2026: a registered track can get a Reel muted or claimed on Facebook.
+# Picked for a steady level (no big hits or silences) and length (50 s+). Downloaded per run, never stored in the repo.
+_PX = "https://cdn.pixabay.com/download/audio/"
+MUSIC = {
+    "urgent": [_PX + "2026/11/19/audio_b2fdfbc43e.mp3",    # Breaking News - AtlasAudio
+               _PX + "2026/10/30/audio_9ddc9c043a.mp3",    # Action Tension Strings - TOP_SUE
+               _PX + "2025/08/27/audio_b2bd0bbf65.mp3"],   # World News - 45256894
+    "calm":   [_PX + "2025/11/18/audio_077934dcd5.mp3",    # Background News - MiroMaxMusic
+               _PX + "2026/09/15/audio_9345babe94.mp3",    # News - Monume
+               _PX + "2025/11/04/audio_08f6e449d6.mp3",    # News Flash - BackgroundMusicMaster
+               _PX + "2026/09/14/audio_c539196cf6.mp3"],   # News Background - Alex_Besss
+}
+URGENT = {"breaking", "accident", "disaster", "politics", "weather", "international"}
+
+
+def _lufs(path: Path, default: float = -16.0) -> float:
+    """Integrated loudness (LUFS) of an audio file, measured with ffmpeg's loudnorm; `default` if it cannot be read."""
+    try:
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                              "loudnorm=print_format=json", "-f", "null", "-"],
+                             capture_output=True, text=True, timeout=60).stderr
+        val = float(json.loads(re.search(r"\{[^{}]*\}", err[err.rfind("{") - 1:]).group(0))["input_i"])
+        return val if -60 < val < 0 else default
+    except Exception:
+        return default
+
+
+def mood_for(category: str) -> str:
+    """Tense news bed for breaking/serious stories, a lighter one for everything else."""
+    return "urgent" if (category or "").lower() in URGENT else "calm"
 
 
 def _run(cmd, limit=420):
@@ -225,15 +263,25 @@ def _shot_video(src: Path, dur: float, out: Path, start: float = 0.0):
     return out
 
 
-def _bed(workdir: Path, length: float) -> Path:
-    """Background bed: a real track from assets/music if present, else a soft synthesised pad."""
+def _bed(workdir: Path, length: float, mood: str = "calm") -> tuple[Path, bool]:
+    """Background bed -> (path, is_music): a news track for the mood (assets/music/*.mp3 if present, else one of
+    MUSIC downloaded now); silence if nothing can be had, so a download problem never stops a Reel."""
     music = sorted((config.ASSETS / "music").glob("*.mp3"))
     if music:
-        return random.choice(music)
+        return random.choice(music), True
+    for url in random.sample(MUSIC.get(mood, MUSIC["calm"]), len(MUSIC.get(mood, MUSIC["calm"]))):
+        p = workdir / "music.mp3"
+        try:
+            visuals.download(url, p)
+            if p.stat().st_size > 100_000:
+                print(f"[render] music: {mood} {url.rsplit('/', 1)[-1]}")
+                return p, True
+        except Exception as e:
+            print(f"[render] music download failed: {e}")
     out = workdir / "bed.wav"
     src = "anullsrc=r=48000:cl=stereo"  # no fake humming pad: silence is better than a synthetic drone
     _run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", src, "-t", f"{length + 2:.1f}", str(out)])
-    return out
+    return out, False
 
 
 def _scene_spans(scenes, sent_times, sentences, body_end):
@@ -262,7 +310,7 @@ def _scene_spans(scenes, sent_times, sentences, body_end):
 
 def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
           sent_times: list[tuple[float, float]], headline: str, kicker: str, end_card: Path,
-          scenes: list[dict], workdir: Path, out: Path, template: str, punch: str = "") -> Path:
+          scenes: list[dict], workdir: Path, out: Path, template: str, punch: str = "", mood: str = "calm") -> Path:
     """scenes: [{text, card, visuals: [(kind, path, dur, credit)]}] in order."""
     body_end = LEAD + voice_len + TAIL
     spans = _scene_spans(scenes, sent_times, sentences, body_end)
@@ -302,20 +350,30 @@ def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
     hook = _hook_png(headline, kicker, workdir / "hook.png")
     p0 = PUNCH_SECS if punch else 0.0
     pun = _punch_png(punch, workdir / "punch.png")
-    bed = _bed(workdir, total)
+    bed, is_music = _bed(workdir, total, mood)
+    if is_music:   # MUSIC_GAP_DB under the voice's loudness, then ducked under the voice (sidechain key)
+        target = max(-40.0, _lufs(voice) - MUSIC_GAP_DB)
+        print(f"[render] music level {target:.1f} LUFS")
+        voice_chain = f"[3:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,asplit=2[vo][key];"
+        music_chain = (f"[4:a]loudnorm=I={target:.1f}:TP=-3:LRA=7,aresample=48000,"
+                       f"afade=t=in:d=0.8,afade=t=out:st={total - 1.5:.2f}:d=1.5[mr];"
+                       f"[mr][key]sidechaincompress={DUCK}[m];")
+    else:
+        voice_chain = f"[3:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad[vo];"
+        music_chain = f"[4:a]volume={MUSIC_DB}dB,afade=t=in:d=1.0,afade=t=out:st={total - 2.0:.2f}:d=2.0[m];"
+    start = random.uniform(2, 20) if is_music else 0.0   # a different part of the track each time
     fc = (f"[1:v]format=rgba[s];[0:v][s]overlay=0:0:eof_action=pass[v1];"
           f"[2:v]format=rgba,fade=t=in:st={p0:.2f}:d=0.2:alpha=1,fade=t=out:st={p0 + HOOK_SECS - 0.4:.2f}:d=0.4:alpha=1[h];"
           f"[6:v]format=rgba,fade=t=out:st={max(p0 - 0.2, 0):.2f}:d=0.2:alpha=1[pu];"
           f"[v1][h]overlay=0:0:eof_action=pass:enable='gte(t,{p0:.2f})'[v1b];"
           f"[v1b][pu]overlay=0:0:eof_action=pass:enable='lt(t,{max(p0, 0.04):.2f})'[v2];"
           f"[v2][5:v]overlay=x='-w+w*t/{total:.3f}':y=0:eof_action=pass,format=yuv420p[v];"
-          f"[3:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad[vo];"
-          f"[4:a]volume={MUSIC_DB}dB,afade=t=in:d=1.0,afade=t=out:st={total - 2.0:.2f}:d=2.0[m];"
-          f"[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
+          + voice_chain + music_chain +
+          "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent),
           "-f", "concat", "-safe", "0", "-i", str(subs),
           "-loop", "1", "-framerate", str(FPS), "-t", f"{p0 + HOOK_SECS:.2f}", "-i", str(hook),
-          "-i", str(voice), "-stream_loop", "-1", "-i", str(bed),
+          "-i", str(voice), "-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", str(bed),
           "-f", "lavfi", "-i", f"color=c=0xDC143C:s={W}x10:r={FPS}:d={total:.3f}",
           "-loop", "1", "-framerate", str(FPS), "-t", f"{max(p0, 0.1):.2f}", "-i", str(pun),
           "-filter_complex", fc, "-map", "[v]", "-map", "[a]",

@@ -80,6 +80,9 @@ second-project key rotation; each run prints how many Gemini requests it used (`
 - No picture is shown again within ~10 days (`media` keys in `posted.json`, `scenes.RECENT_REELS`).
 - `ARTICLE_PHOTOS=1` (repository variable) puts the outlet's own story photo first. It is off by default: those
   photos are the outlet's copyright, so a takedown or a strike on the Page is possible.
+- Background music: Pixabay Content License tracks not marked "Content ID Registered" (`render.MUSIC`), a tense bed
+  for breaking/serious stories and a lighter one for the rest, downloaded per run (never stored here), set
+  14 dB under the voice and ducked further while the presenter speaks.
 - No downloading other creators' videos, no engagement bots.
 
 ## Files

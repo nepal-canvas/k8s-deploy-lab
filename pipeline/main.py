@@ -257,7 +257,8 @@ def _main():
     out = work / "reel.mp4"
     t1 = time.time()
     render.build(voice, vlen, says, shows, sent_times, pack["headline"], pack.get("kicker", ""), end_card,
-                 plan, work, out, tpl, punch=pack.get("punch", ""))
+                 plan, work, out, tpl, punch=pack.get("punch", ""),
+                 mood=render.mood_for((story or {}).get("category") or pack.get("category", "")))
     total = tts.duration(out)
     print(f"[main] rendered {out} total={total:.1f}s voice={vlen:.1f}s render={time.time() - t1:.0f}s")
     credits = [c for c in (work / "credits.txt").read_text(encoding="utf-8").splitlines() if c.strip()]
