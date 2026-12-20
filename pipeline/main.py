@@ -163,6 +163,11 @@ def _main():
     else:
         if slot == "international":   # world stories rarely reach 75; a good one at 65 still beats a skipped slot
             config.MIN_SCORE = min(config.MIN_SCORE, 65)
+        try:   # fresh plays for the last 8 h, so score._hits sees a Reel that took off since the last run
+            from . import analytics
+            analytics.update(posted, config.FB_PAGE_TOKEN, hours=8)
+        except Exception as e:
+            print(f"[main] stats refresh skipped: {e}")
         story = score.pick(sources.candidates(), slot) if config.GEMINI_API_KEY else None
     if story:
         pack = write.write(story)

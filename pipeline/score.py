@@ -26,26 +26,34 @@ def _recent_titles(hours=72):
     return out[-60:]
 
 
-def _hits(hours=8, min_likes=7):
-    """Reels from the last few hours that are taking off. The app cannot read plays, so likes are the signal:
-    on this Page every Reel with 7+ likes had 400-1000 plays."""
+MAX_FOLLOW_UPS = 2  # per 8-hour window: a big story can get 3 Reels (first news + 2 updates)
+
+
+def _hits(hours=8, min_likes=7, min_plays=350, stats=None):
+    """Reels from the last few hours that are taking off: 350+ plays (a normal Reel on this Page stops at ~200-250)
+    or 7+ likes. Dec 20: plays added because the Golan peacekeepers Reel had 664 plays but only 6 likes, and
+    follow-ups on it got 496 and 352 plays; up to MAX_FOLLOW_UPS follow-ups per window (was 1)."""
     from datetime import datetime, timedelta, timezone
     from pathlib import Path
-    try:
-        stats = json.loads((Path(__file__).resolve().parent.parent / "stats.json").read_text())
-    except Exception:
-        return []
-    now, out = datetime.now(timezone.utc), []
-    for p in sources.load_posted():   # one follow-up per window: once one is posted, no more until it ages out
+    if stats is None:
+        try:
+            stats = json.loads((Path(__file__).resolve().parent.parent / "stats.json").read_text())
+        except Exception:
+            return []
+    now, out, used = datetime.now(timezone.utc), [], 0
+    for p in sources.load_posted():   # follow-ups in this window; once MAX_FOLLOW_UPS are posted, no more until they age out
         try:
             if p.get("follow_up") and now - datetime.fromisoformat(p["published_at"]) < timedelta(hours=hours):
-                print(f"[score] follow-up already used: {p.get('title', '')[:50]}")
-                return []
+                used += 1
         except Exception:
             pass
+    if used >= MAX_FOLLOW_UPS:
+        print(f"[score] {used} follow-ups already used in the last {hours} h")
+        return []
     for s in stats.values():
         try:
-            if now - datetime.fromisoformat(s["published_at"]) < timedelta(hours=hours) and s.get("likes", 0) >= min_likes:
+            if (now - datetime.fromisoformat(s["published_at"]) < timedelta(hours=hours)
+                    and ((s.get("plays") or 0) >= min_plays or (s.get("likes") or 0) >= min_likes)):
                 out.append(s.get("title", ""))
         except Exception:
             pass
