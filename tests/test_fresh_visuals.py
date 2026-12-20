@@ -95,6 +95,25 @@ class FreshVisualsTests(unittest.TestCase):
         neutral = {scenes.media_key(f"https://v/{q}/{i}.mp4") for q in scenes.NEUTRAL for i in range(3)}
         self.assertIn(scenes.PATH_KEY[str(got[0][1])], neutral)   # a neutral clip, not a rejected one
 
+    def test_article_photos_may_show_public_figures_in_a_normal_story(self):
+        wiki = mock.patch("pipeline.scenes.wikipedia", return_value=[("image", "https://w/nc.jpg", 5, "W")]).start()
+        mock.patch("pipeline.scenes._videos", return_value=[("video", "https://v/a.mp4", 8, "Pixabay")]).start()
+        ask = mock.patch("pipeline.scenes.llm.ask_images", return_value={"pictures": []}).start()
+        scene = {"text": "t", "subject": "Nepali Congress", "wiki_title": "Nepali Congress", "video_query": "x"}
+        scenes.fetch_for_scene(scene, self.dir, 1, want=2, used=set(), headline="कांग्रेसको बैठक")
+        self.assertTrue(wiki.call_args.kwargs["people_ok"])
+        prompt = ask.call_args[0][0]
+        self.assertIn("EXCEPTION: Picture(s) 1 come from the Wikipedia article", prompt)   # 0 = the clip
+
+    def test_no_public_figure_faces_in_an_arrest_story(self):
+        wiki = mock.patch("pipeline.scenes.wikipedia", return_value=[("image", "https://w/x.jpg", 5, "W")]).start()
+        mock.patch("pipeline.scenes._videos", return_value=[]).start()
+        ask = mock.patch("pipeline.scenes.llm.ask_images", return_value={"pictures": []}).start()
+        scene = {"text": "t", "subject": "Nepali Congress", "wiki_title": "Nepali Congress", "video_query": "x"}
+        scenes.fetch_for_scene(scene, self.dir, 1, want=1, used=set(), headline="नेता पक्राउ")
+        self.assertFalse(wiki.call_args.kwargs["people_ok"])
+        self.assertNotIn("EXCEPTION", ask.call_args[0][0])
+
     def test_generic_wiki_titles_are_skipped(self):
         mock.patch.stopall()
         get = mock.patch("pipeline.scenes.requests.get").start()
