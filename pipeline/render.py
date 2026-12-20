@@ -29,7 +29,7 @@ MAX_SHOT = 3.5     # Dec 20: a cut at least every 3.5 s (was 4.5)
 # Dec 20: real background music. The track is normalised to MUSIC_GAP_DB under the voice's own measured loudness,
 # and ducked a further few dB while the presenter speaks (sidechain), so the voice always leads.
 MUSIC_GAP_DB = 14
-DUCK = "threshold=0.02:ratio=6:attack=20:release=400:makeup=1"
+DUCK = "threshold=0.05:ratio=3:attack=20:release=400:makeup=1"   # about 4-6 dB less music while the voice speaks
 # Pixabay Content License (free for commercial use, no attribution needed). None of these was marked
 # "Content ID Registered" on Pixabay on 20 Dec 2026: a registered track can get a Reel muted or claimed on Facebook.
 # Picked for a steady level (no big hits or silences) and length (50 s+). Downloaded per run, never stored in the repo.
