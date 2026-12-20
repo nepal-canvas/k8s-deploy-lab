@@ -4280,14 +4280,6 @@
   }
  },
  {
-  "id": "claim-2026-12-20-1800",
-  "title": "",
-  "slot_key": "2026-12-20-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-20T11:20:29+00:00",
-  "run": "50618455299"
- },
- {
   "id": "b27eb35dd88d",
   "title": "राजनीति गर्ने भए ‘मार्कर’ छोडेर आउनुस् : शिक्षामन्त्री पोखरेल",
   "slot_key": "2026-12-20-1500",
@@ -4338,6 +4330,32 @@
   "slot": "evening",
   "scheduled_for": "2026-12-20T17:00:00+05:45",
   "published_at": "2026-12-20T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "45d7f5bb0daa",
+  "title": "बाढी प्रभावित दुई हजार ८५३ परिवारलाई २८ करोड ५३ लाख राहत",
+  "slot_key": "2026-12-20-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-20T11:20:29+00:00",
+  "run": "50618455299",
+  "fb_video_id": "1718007146599029",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "3da91f3ffb77",
+   "f7abf48c6435",
+   "960bb7045b0b",
+   "555d560d892e",
+   "059a03c9e178"
+  ],
+  "scheduled_for": "2026-12-20T18:00:00+05:45",
+  "published_at": "2026-12-20T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
