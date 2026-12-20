@@ -87,6 +87,7 @@ jobs:
           BREAKING: ${{ steps.gate.outputs.breaking }}
           MODE: ${{ github.event.inputs.mode || 'publish' }}
           FB_AI_LABEL: ${{ vars.FB_AI_LABEL || '1' }}       # Meta AI-info self-disclosure (AI voice-over)
+          ARTICLE_PHOTOS: ${{ vars.ARTICLE_PHOTOS || '0' }} # 1 = the outlet's own story photo first (copyright risk)
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v23.0' }}
         run: python -m pipeline.main
       - name: Save state

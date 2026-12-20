@@ -71,7 +71,7 @@ def pexels(keyword: str, n: int = 2, kind: str = "videos"):
         return []
     url = f"https://api.pexels.com/v1/{kind}/search" if kind == "videos" else "https://api.pexels.com/v1/search"
     r = requests.get(url, headers={"Authorization": config.PEXELS_API_KEY},
-                     params={"query": keyword, "orientation": "portrait", "per_page": 8, "size": "medium"}, timeout=20)
+                     params={"query": keyword, "orientation": "portrait", "per_page": 15, "size": "medium"}, timeout=20)
     if r.status_code != 200:
         print(f"[pexels] {r.status_code} for {keyword}")
         return []
@@ -106,7 +106,7 @@ def pixabay(keyword: str, n: int = 2, kind: str = "videos"):
     if not key:
         return []
     url = "https://pixabay.com/api/videos/" if kind == "videos" else "https://pixabay.com/api/"
-    params = {"key": key, "q": keyword, "per_page": 10, "safesearch": "true", "order": "popular"}
+    params = {"key": key, "q": keyword, "per_page": 30, "safesearch": "true", "order": "popular"}   # Dec 20: 30 (was 10)
     params["orientation"] = "vertical"
     r = requests.get(url, params=params, timeout=20)
     if r.status_code != 200:

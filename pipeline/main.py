@@ -213,17 +213,25 @@ def _main():
     tpl = random.choice(visuals.TEMPLATES)
     end_card = visuals.card(pack.get("takeaway", ""), work / "c_end.png", tpl, kicker="तपाईंका लागि",
                             small=f"स्रोत: {pack['source']}", follow=True)
+    # Dec 20: the scene planner never sees the follow line (it got its own scene and almost always the same
+    # Kathmandu photo); it is spoken over the last story scene instead.
+    plan_script = " ".join(s["say"] for s in pack["sentences"] if s.get("say") != FOLLOW_CTA["say"])
     try:
-        plan = scenes.plan(pack["script"], pack["headline"], pack.get("category", "news")) if config.GEMINI_API_KEY else []
+        plan = scenes.plan(plan_script, pack["headline"], pack.get("category", "news")) if config.GEMINI_API_KEY else []
     except Exception as e:
         print(f"[main] scene plan failed: {e}"); plan = []
+    if plan:
+        plan[-1]["text"] = plan[-1]["text"].rstrip() + " " + FOLLOW_CTA["say"]
     if not plan:  # fallback: split sentences evenly over the cards
         cards = pack.get("cards") or [pack["headline"]]
         k = max(len(says) // max(len(cards), 1), 1)
         plan = [{"text": " ".join(says[i*k:(i+1)*k]) or c, "card": c, "subject": "", "query_en": kw, "source": "stock"}
                 for i, (c, kw) in enumerate(zip(cards, (pack.get("keywords") or ["Nepal"]) * 4))]
-    used, shots = set(), 0
+    used, shots = scenes.recent_keys(posted), 0   # never repeat a picture from the last ~10 days of Reels
+    art = scenes.article_photo(pack.get("link", ""), pack.get("source", "")) if config.ARTICLE_PHOTOS and story else []
     for i, sc in enumerate(plan):
+        print(f"[plan] scene {i}: subject={sc.get('subject', '')!r} wiki={sc.get('wiki_title', '')!r} "
+              f"person={sc.get('person_wiki', '')!r} video={sc.get('video_query', '')!r}")
         est = len(sc.get("text", "")) / 14  # ~14 Devanagari chars per second of speech
         info = []
         try:
@@ -238,10 +246,13 @@ def _main():
                     info.append(("card", n, 0, None))
         except Exception as e:
             print(f"[main] info card failed: {e}")
-        want = max(1, min(3, round(est / 4)) - len(info))
-        sc["visuals"] = info + scenes.fetch_for_scene(sc, work, i, want=want, used=used, headline=pack.get("headline", ""))
+        want = max(1, min(4, round(est / 3)) - len(info))   # Dec 20: a new picture every ~3 s (was ~4-5 s, repeated)
+        sc["visuals"] = info + scenes.fetch_for_scene(sc, work, i, want=want, used=used, headline=pack.get("headline", ""),
+                                                      extra=art if i == 0 else None)
         shots += len(sc["visuals"])
-    print(f"[main] scenes={len(plan)} visuals={shots} ({time.time() - t0:.0f}s so far)")
+    media = list(dict.fromkeys(k for sc in plan for v in sc.get("visuals", [])
+                               if (k := scenes.PATH_KEY.get(str(v[1])))))
+    print(f"[main] scenes={len(plan)} visuals={shots} new pictures={len(media)} ({time.time() - t0:.0f}s so far)")
 
     out = work / "reel.mp4"
     t1 = time.time()
@@ -291,6 +302,7 @@ def _main():
     record(posted, slot_key, {"id": pack["id"], "title": pack.get("title", pack["headline"]), "fb_video_id": vid,
                               "source": pack.get("source", ""), "follow_up": pack.get("follow_up", False),
                               "slot": slot, "slot_key": (slot_key or None) if state != "DRAFT" else None,
+                              "media": media,
                               "state": state, "scheduled_for": at.isoformat() if at else None,
                               "published_at": (at or datetime.now(timezone.utc)).isoformat(),
                               "fb_status": dict(facebook.LAST_STATUS)})

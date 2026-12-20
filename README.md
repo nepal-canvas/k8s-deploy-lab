@@ -6,7 +6,7 @@ Makes and schedules original Nepali news Reels for the **Nepal Canvas** Facebook
 
 ```
 RSS + Google News + trends -> Gemini (score, Nepali script, scene plan, picture check) -> Gemini TTS voice
--> Pixabay / Wikipedia / Wikimedia Commons visuals + Devanagari cards -> ffmpeg 1080x1920 -> Facebook Reels API (scheduled)
+-> Pixabay / Wikipedia / Openverse / Wikimedia Commons visuals + Devanagari cards -> ffmpeg 1080x1920 -> Facebook Reels API (scheduled)
 ```
 
 ## How a run works
@@ -74,8 +74,12 @@ second-project key rotation; each run prints how many Gemini requests it used (`
 ## Content rules
 
 - Scripts use only the fetched article; the outlet is credited on screen and in the caption.
-- Pictures: free licences only (Pixabay licence, Wikimedia Commons PD/CC0/CC BY/CC BY-SA, credited); no identifiable
-  real people, no logos of other channels.
+- Pictures: free licences only (Pixabay licence, Wikimedia Commons and Openverse PD/CC0/CC BY/CC BY-SA, credited);
+  no logos of other channels. The only real person shown is the named public figure the story is about (the lead
+  photo of their own Wikipedia article), never in a story about an arrest, allegation, crime or court case.
+- No picture is shown again within ~10 days (`media` keys in `posted.json`, `scenes.RECENT_REELS`).
+- `ARTICLE_PHOTOS=1` (repository variable) puts the outlet's own story photo first. It is off by default: those
+  photos are the outlet's copyright, so a takedown or a strike on the Page is possible.
 - No downloading other creators' videos, no engagement bots.
 
 ## Files
