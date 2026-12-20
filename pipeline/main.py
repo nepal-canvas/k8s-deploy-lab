@@ -230,6 +230,8 @@ def _main():
     used, shots = scenes.recent_keys(posted), 0   # never repeat a picture from the last ~10 days of Reels
     art = scenes.article_photo(pack.get("link", ""), pack.get("source", "")) if config.ARTICLE_PHOTOS and story else []
     for i, sc in enumerate(plan):
+        print(f"[plan] scene {i}: subject={sc.get('subject', '')!r} wiki={sc.get('wiki_title', '')!r} "
+              f"person={sc.get('person_wiki', '')!r} video={sc.get('video_query', '')!r}")
         est = len(sc.get("text", "")) / 14  # ~14 Devanagari chars per second of speech
         info = []
         try:

@@ -288,7 +288,8 @@ _CHECK = {"start": None, "calls": 0, "fails": 0}
 CHECK_BUDGET_S = 300   # at most 5 min of picture checks per Reel, so the job never runs out of time
 CHECK_MAX_CALLS = 8    # Dec 6: one batched call per scene (5-7 scenes) instead of one call per picture (was up to 20)
 CHECK_MAX_FAILS = 3    # Gemini busy/quota: stop checking for this Reel, keep the pictures
-MAX_CANDIDATES = 6     # pictures downloaded and judged per scene
+MAX_CANDIDATES = 8     # pictures downloaded and judged per scene (Dec 20: 8, was 6; still one Gemini request)
+PER_SOURCE = 2         # photos taken from each photo source, so one source cannot fill the whole scene
 
 
 def check_many(paths: list, scene: dict, headline: str) -> list:
@@ -351,7 +352,7 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
     n_vid = max(1, want // 2) if (named and want > 1) or idx == 0 else want
     if not named:
         n_vid = want
-    cap = min(MAX_CANDIDATES, want + 3)
+    cap = min(MAX_CANDIDATES, want + 5)
 
     cands = []   # (kind, path, dur, credit)
     trusted = set()   # paths that skip the picture check (the named person's portrait, the article photo)
@@ -388,14 +389,15 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
     got_v = grab(_videos(vq, n_vid + 1), n_vid + 1)
     if got_v < n_vid and q_en != vq:
         grab(_videos(q_en, n_vid), n_vid - got_v)
-    need = max(0, want - n_vid - len(first)) + 1
+    # Dec 20: up to PER_SOURCE photos from EACH source (was: fill from the first source that had any), so the
+    # picture check can choose between Wikipedia, Openverse/Flickr, Commons and stock photos.
     wiki = scene.get("wiki_title") or subject
     sources_ = ([lambda: wikipedia(wiki, 8), lambda: openverse(subject, 6), lambda: commons(subject, 6)]
-                if named else [lambda: _stock(q_en, ("photos",)), lambda: openverse(q_en, 6), lambda: commons(subject, 5)])
+                if named else [lambda: openverse(q_en, 6), lambda: _stock(q_en, ("photos",)), lambda: commons(subject, 5)])
     for get in sources_:
-        if len(cands) >= cap or need <= 0:
+        if len(cands) >= cap:
             break
-        need -= grab(get(), need)
+        grab(get(), PER_SOURCE)
 
     to_check = [c for c in cands if c[1] not in trusted]
     verdicts = check_many([c[1] for c in to_check], scene, headline)
