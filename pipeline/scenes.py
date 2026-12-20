@@ -122,7 +122,7 @@ def _imageinfo(titles: list[str], n: int, people_ok: bool = False, min_w: int = 
     return out
 
 
-def wikipedia(title: str, n: int = 3):
+def wikipedia(title: str, n: int = 3, people_ok: bool = False):
     """Photos actually used in the English Wikipedia article about the subject, in random order (Dec 20: it was
     always the lead photo first, so the same article gave every Reel the same picture)."""
     if not title or title.strip().lower() in GENERIC_WIKI:
@@ -146,7 +146,7 @@ def wikipedia(title: str, n: int = 3):
         if t not in titles and re.search(r"\.jpe?g$", t, re.I) and not BAD.search(t):
             titles.append(t)
     random.shuffle(titles)
-    res = _imageinfo(titles, n)
+    res = _imageinfo(titles, n, people_ok=people_ok)
     if res:
         print(f"[wiki] {title}: {len(res)} photos")
     return res
@@ -260,7 +260,7 @@ candidates for the moment the presenter says:
 "{text}"
 (story headline: "{headline}"; picture subject wanted: "{subject}")
 Judge EACH picture on its own. Reject a picture (ok=false) if ANY of these is true:
-- a real person's face is clearly recognisable (close-up or medium shot of a specific person). Distant crowds, hands, backs are fine.
+- a real person's face is clearly recognisable (close-up or medium shot of a specific person). Distant crowds, hands, backs are fine.{faces_rule}
 - it shows fire, riots, burning buildings, blood, weapons or violence, unless the sentence is about exactly that
 - a foreign country's flag, landmark or city when the story is about Nepal
 - big readable text, words, dates or numbers in the image (e.g. a calendar, a sign) that are not about the story
@@ -292,9 +292,14 @@ MAX_CANDIDATES = 8     # pictures downloaded and judged per scene (Dec 20: 8, wa
 PER_SOURCE = 2         # photos taken from each photo source, so one source cannot fill the whole scene
 
 
-def check_many(paths: list, scene: dict, headline: str) -> list:
+FACES_RULE = ("\n  EXCEPTION: Picture(s) {nums} come from the Wikipedia article about \"{subject}\": in those, a public "
+              "figure (politician, official, player) at a public event or in a formal portrait is fine.")
+
+
+def check_many(paths: list, scene: dict, headline: str, faces_ok: set | None = None) -> list:
     """Gemini judges all candidate pictures of one scene in ONE request.
-    Returns [(ok, relevance)] in the same order. Fails open (all ok, relevance 5) on error or over budget."""
+    Returns [(ok, relevance)] in the same order. Fails open (all ok, relevance 5) on error or over budget.
+    faces_ok: positions in `paths` whose public-figure faces are allowed (photos of the subject's own article)."""
     import time
     keep_all = [(True, 5)] * len(paths)
     if not paths or not config.GEMINI_API_KEY:
@@ -310,8 +315,11 @@ def check_many(paths: list, scene: dict, headline: str) -> list:
         return keep_all
     st["calls"] += 1
     try:
+        nums = [str(k) for k, i in enumerate(idx) if i in (faces_ok or set())]
+        faces_rule = FACES_RULE.format(nums=", ".join(nums), subject=scene.get("subject", "")) if nums else ""
         res = llm.ask_images(CHECK.format(n=len(idx), last=len(idx) - 1, text=scene.get("text", "")[:400],
-                                          headline=headline[:150], subject=scene.get("subject", "")),
+                                          headline=headline[:150], subject=scene.get("subject", ""),
+                                          faces_rule=faces_rule),
                              [frames[i] for i in idx])
     except Exception as e:
         st["fails"] += 1
@@ -357,7 +365,10 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
     cands = []   # (kind, path, dur, credit)
     trusted = set()   # paths that skip the picture check (the named person's portrait, the article photo)
 
-    def grab(items, limit, trust=False, over_cap=False):
+    faces = portrait_ok(headline, scene.get("text", ""))   # public figures may appear (not an arrest/crime story)
+    from_article = set()   # paths from the subject's own Wikipedia article (their public-figure faces are allowed)
+
+    def grab(items, limit, trust=False, over_cap=False, article=False):
         added = 0
         for kind, url, dur, credit in items:
             if added >= limit or (len(cands) >= cap and not over_cap):
@@ -375,6 +386,8 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
                     PATH_KEY[str(p)] = key
                     if trust:
                         trusted.add(p)
+                    if article:
+                        from_article.add(p)
             except Exception as e:
                 print(f"[scene {idx}] download failed: {e}")
         return added
@@ -383,7 +396,7 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
     if extra:
         n0 = len(cands); grab(extra, 1, trust=True); first += [c for c in cands[n0:]]
     person = scene.get("person_wiki") or ""
-    if person and portrait_ok(headline, scene.get("text", "")):
+    if person and faces:
         n0 = len(cands); grab(portrait(person), 1, trust=True); first += [c for c in cands[n0:]]
 
     got_v = grab(_videos(vq, n_vid + 1), n_vid + 1)
@@ -392,15 +405,21 @@ def fetch_for_scene(scene: dict, workdir: Path, idx: int, want: int = 2, used: s
     # Dec 20: up to PER_SOURCE photos from EACH source (was: fill from the first source that had any), so the
     # picture check can choose between Wikipedia, Openverse/Flickr, Commons and stock photos.
     wiki = scene.get("wiki_title") or subject
-    sources_ = ([lambda: wikipedia(wiki, 8), lambda: openverse(subject, 6), lambda: commons(subject, 6)]
-                if named else [lambda: openverse(q_en, 6), lambda: _stock(q_en, ("photos",)), lambda: commons(subject, 5)])
-    for get in sources_:
+    # Dec 20: photos of the subject's own article may show its public figures (a party's leaders, a team's
+    # players) in a story that is not about an arrest or crime; in the first test every relevant photo
+    # (relevance 8-9, "close-up of specific politician") was rejected and generic office footage won.
+    sources_ = ([(lambda: wikipedia(wiki, 8, people_ok=faces), faces), (lambda: openverse(subject, 6), False),
+                 (lambda: commons(subject, 6), False)]
+                if named else [(lambda: openverse(q_en, 6), False), (lambda: _stock(q_en, ("photos",)), False),
+                               (lambda: commons(subject, 5), False)])
+    for get, article in sources_:
         if len(cands) >= cap:
             break
-        grab(get(), PER_SOURCE)
+        grab(get(), PER_SOURCE, article=article)
 
     to_check = [c for c in cands if c[1] not in trusted]
-    verdicts = check_many([c[1] for c in to_check], scene, headline)
+    verdicts = check_many([c[1] for c in to_check], scene, headline,
+                          faces_ok={i for i, c in enumerate(to_check) if c[1] in from_article})
     good = [(c, rel) for c, (ok, rel) in zip(to_check, verdicts) if ok]
     good.sort(key=lambda x: -x[1])   # stable: equal relevance keeps source order
     vids = [c for c, _ in good if c[0] == "video"][:n_vid]
