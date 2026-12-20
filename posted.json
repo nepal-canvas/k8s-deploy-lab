@@ -4280,11 +4280,22 @@
   }
  },
  {
-  "id": "claim-2026-12-20-1500",
-  "title": "",
+  "id": "b27eb35dd88d",
+  "title": "राजनीति गर्ने भए ‘मार्कर’ छोडेर आउनुस् : शिक्षामन्त्री पोखरेल",
   "slot_key": "2026-12-20-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-20T08:20:24+00:00",
-  "run": "50601198851"
+  "run": "50601198851",
+  "fb_video_id": "2114487345900326",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "politics",
+  "scheduled_for": "2026-12-20T15:00:00+05:45",
+  "published_at": "2026-12-20T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
