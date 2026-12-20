@@ -22,7 +22,7 @@ TAIL = 0.35           # breath after the last word before the end card
 OUTRO = 1.8           # takeaway / source card (Dec 10: was 2.6 s; Reels now aim at ~15-18 s)
 HOOK_SECS = 3.2       # headline over the first shot (after the punch)
 PUNCH_SECS = 1.5      # giant key fact at second 0
-MAX_SHOT = 4.5
+MAX_SHOT = 3.5     # Dec 20: a cut at least every 3.5 s (was 4.5)
 
 
 def _run(cmd, limit=420):

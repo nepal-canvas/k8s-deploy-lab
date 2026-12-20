@@ -37,6 +37,9 @@ RUPLOAD = f"https://rupload.facebook.com/video-upload/{GRAPH_VERSION}"
 # Meta: realistic AI video or audio needs an AI label; unlabeled realistic AI content can lose recommendations.
 # Our voice-over is AI (Gemini TTS), so Reels self-declare with is_ai_generated (facebook.py). FB_AI_LABEL=0 turns it off.
 FB_AI_LABEL = os.getenv("FB_AI_LABEL", "1") == "1"
+# The outlet's own photo for the story as the first picture (repo variable ARTICLE_PHOTOS=1). Off by default: news
+# photos are the outlet's copyright, so a takedown or a strike on the Page is possible.
+ARTICLE_PHOTOS = os.getenv("ARTICLE_PHOTOS", "0") == "1"
 
 VOICES = ["ne-NP-HemkalaNeural", "ne-NP-SagarNeural"]
 FONT = ASSETS / "fonts" / "NotoSansDevanagari.ttf"
