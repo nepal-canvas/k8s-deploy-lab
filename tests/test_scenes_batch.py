@@ -23,6 +23,7 @@ class SceneTests(unittest.TestCase):
             ("video", f"https://v/{q}/{i}", 8, "Pixabay") for i in range(n + 2)]).start()
         mock.patch("pipeline.scenes._stock", return_value=[("image", "https://p/1", 5, "Pixabay")]).start()
         mock.patch("pipeline.scenes.commons", return_value=[]).start()
+        mock.patch("pipeline.scenes.openverse", return_value=[]).start()   # no network in tests
         self.addCleanup(mock.patch.stopall)
 
     def test_one_request_per_scene_and_rejections_respected(self):
