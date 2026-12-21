@@ -4414,14 +4414,6 @@
   }
  },
  {
-  "id": "claim-2026-12-21-1800",
-  "title": "",
-  "slot_key": "2026-12-21-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-21T11:20:26+00:00",
-  "run": "50789249888"
- },
- {
   "id": "5b385ae4ba7b",
   "title": "सरकारलाई जवाफदेही बनाउन विशेष अधिवेशन मागेका हौँ, सरकारले चाहने बित्तिकै अधिवेशन अन्त्य हुँदैनः वर्षमान पुन",
   "slot_key": "2026-12-21-1500",
@@ -4491,6 +4483,30 @@
   ],
   "scheduled_for": "2026-12-21T17:00:00+05:45",
   "published_at": "2026-12-21T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "384d24f65767",
+  "title": "सिरहामा कारको ठक्करबाट १० वर्षीया बालिकासहित दुई जनाको मृत्यु, दुई घाइते",
+  "slot_key": "2026-12-21-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-21T11:20:26+00:00",
+  "run": "50789249888",
+  "fb_video_id": "2989802361413876",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "15bf248fc2e7",
+   "ba0c059673b1",
+   "aad1bc822484"
+  ],
+  "scheduled_for": "2026-12-21T18:00:00+05:45",
+  "published_at": "2026-12-21T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
