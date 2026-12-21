@@ -4414,14 +4414,6 @@
   }
  },
  {
-  "id": "claim-2026-12-21-1600",
-  "title": "",
-  "slot_key": "2026-12-21-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-21T09:20:28+00:00",
-  "run": "50768714433"
- },
- {
   "id": "5b385ae4ba7b",
   "title": "सरकारलाई जवाफदेही बनाउन विशेष अधिवेशन मागेका हौँ, सरकारले चाहने बित्तिकै अधिवेशन अन्त्य हुँदैनः वर्षमान पुन",
   "slot_key": "2026-12-21-1500",
@@ -4440,6 +4432,32 @@
   ],
   "scheduled_for": "2026-12-21T15:00:00+05:45",
   "published_at": "2026-12-21T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "61293c259442",
+  "title": "राष्ट्रपतिबाट जारी भएका सबै अध्यादेश पुस ८ को प्रतिनिधि सभा बैठकमा पेस गर्ने सरकारको तयारी",
+  "slot_key": "2026-12-21-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-21T09:20:28+00:00",
+  "run": "50768714433",
+  "fb_video_id": "1486540716268945",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "c3de1a667cc3",
+   "5d733b3be063",
+   "7fa753f1d09e",
+   "15e69dcc66d8",
+   "8d5afaf6b86c"
+  ],
+  "scheduled_for": "2026-12-21T16:00:00+05:45",
+  "published_at": "2026-12-21T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
