@@ -4414,14 +4414,6 @@
   }
  },
  {
-  "id": "claim-2026-12-21-1900",
-  "title": "",
-  "slot_key": "2026-12-21-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-21T12:20:26+00:00",
-  "run": "50799288164"
- },
- {
   "id": "5b385ae4ba7b",
   "title": "सरकारलाई जवाफदेही बनाउन विशेष अधिवेशन मागेका हौँ, सरकारले चाहने बित्तिकै अधिवेशन अन्त्य हुँदैनः वर्षमान पुन",
   "slot_key": "2026-12-21-1500",
@@ -4515,6 +4507,33 @@
   ],
   "scheduled_for": "2026-12-21T18:00:00+05:45",
   "published_at": "2026-12-21T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6431229c6832",
+  "title": "त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल भन्सारमा व्यापक सुधार गर्न अर्थमन्त्री वाग्लेको निर्देशन",
+  "slot_key": "2026-12-21-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-21T12:20:26+00:00",
+  "run": "50799288164",
+  "fb_video_id": "4024657554342628",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "1fc70b668dcf",
+   "b4de3ddeeaa5",
+   "91bed19d398c",
+   "381c1b91683d",
+   "7142a096a3d9",
+   "aeb7ceec4892"
+  ],
+  "scheduled_for": "2026-12-21T19:00:00+05:45",
+  "published_at": "2026-12-21T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
