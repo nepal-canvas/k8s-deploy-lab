@@ -4414,14 +4414,6 @@
   }
  },
  {
-  "id": "claim-2026-12-21-1700",
-  "title": "",
-  "slot_key": "2026-12-21-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-21T10:50:27+00:00",
-  "run": "50784140037"
- },
- {
   "id": "5b385ae4ba7b",
   "title": "सरकारलाई जवाफदेही बनाउन विशेष अधिवेशन मागेका हौँ, सरकारले चाहने बित्तिकै अधिवेशन अन्त्य हुँदैनः वर्षमान पुन",
   "slot_key": "2026-12-21-1500",
@@ -4466,6 +4458,31 @@
   ],
   "scheduled_for": "2026-12-21T16:00:00+05:45",
   "published_at": "2026-12-21T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "d2744b93ff66",
+  "title": "इनम सापकोटा प्रकरण : कांग्रेस नेता श्रेष्ठविरुद्ध पक्राउ पुर्जी, प्रहरी घरमा पुग्यो",
+  "slot_key": "2026-12-21-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-21T10:50:27+00:00",
+  "run": "50784140037",
+  "fb_video_id": "3066892500332420",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "1d6af9d2304a",
+   "e7786a0cc50e",
+   "a8864fa57d33",
+   "3fb103a98216"
+  ],
+  "scheduled_for": "2026-12-21T17:00:00+05:45",
+  "published_at": "2026-12-21T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
