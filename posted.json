@@ -4414,11 +4414,28 @@
   }
  },
  {
-  "id": "claim-2026-12-21-1500",
-  "title": "",
+  "id": "5b385ae4ba7b",
+  "title": "सरकारलाई जवाफदेही बनाउन विशेष अधिवेशन मागेका हौँ, सरकारले चाहने बित्तिकै अधिवेशन अन्त्य हुँदैनः वर्षमान पुन",
   "slot_key": "2026-12-21-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-21T08:20:31+00:00",
-  "run": "50759069669"
+  "run": "50759069669",
+  "fb_video_id": "2060236128267340",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "4799fe826df1",
+   "b502e7501c46",
+   "7629312cdb2a",
+   "558e088ef851"
+  ],
+  "scheduled_for": "2026-12-21T15:00:00+05:45",
+  "published_at": "2026-12-21T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
