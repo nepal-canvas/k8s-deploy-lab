@@ -4566,14 +4566,6 @@
   }
  },
  {
-  "id": "claim-2026-12-22-1600",
-  "title": "",
-  "slot_key": "2026-12-22-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-22T09:20:26+00:00",
-  "run": "51020767091"
- },
- {
   "id": "f78cc6beae45",
   "title": "अध्यादेशबाट देश चलाउँदा संसद् र सभामुखको अपमान भयो : आरेन राई",
   "slot_key": "2026-12-22-1500",
@@ -4594,6 +4586,32 @@
   ],
   "scheduled_for": "2026-12-22T15:00:00+05:45",
   "published_at": "2026-12-22T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "042b0eb180bb",
+  "title": "विद्यार्थी सवार ट्याक्टर दुर्घटना हुँदा १२ वर्षीया बालिकाको मृत्यु, २५ जना घाइते",
+  "slot_key": "2026-12-22-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-22T09:20:26+00:00",
+  "run": "51020767091",
+  "fb_video_id": "1213357864411197",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "8f8921de5554",
+   "7a698de2b91e",
+   "92336a4ffaac",
+   "b092184a6715",
+   "a6b7e9040e70"
+  ],
+  "scheduled_for": "2026-12-22T16:00:00+05:45",
+  "published_at": "2026-12-22T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
