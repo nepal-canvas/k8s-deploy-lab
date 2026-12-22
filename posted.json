@@ -4566,14 +4566,6 @@
   }
  },
  {
-  "id": "claim-2026-12-22-1800",
-  "title": "",
-  "slot_key": "2026-12-22-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-22T11:20:26+00:00",
-  "run": "51044335889"
- },
- {
   "id": "f78cc6beae45",
   "title": "अध्यादेशबाट देश चलाउँदा संसद् र सभामुखको अपमान भयो : आरेन राई",
   "slot_key": "2026-12-22-1500",
@@ -4646,6 +4638,31 @@
   ],
   "scheduled_for": "2026-12-22T17:00:00+05:45",
   "published_at": "2026-12-22T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "217046e5360d",
+  "title": "घुस लिएको आरोपमा लेखा अधिकृतविरुद्ध मुद्दा दायर",
+  "slot_key": "2026-12-22-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-22T11:20:26+00:00",
+  "run": "51044335889",
+  "fb_video_id": "4658026257768998",
+  "source": "Gorkhapatra",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "eb4c34a5aaa5",
+   "8ee8449daa1e",
+   "6c0541c82ff0",
+   "8d1be6666cdb"
+  ],
+  "scheduled_for": "2026-12-22T18:00:00+05:45",
+  "published_at": "2026-12-22T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
