@@ -4566,11 +4566,30 @@
   }
  },
  {
-  "id": "claim-2026-12-22-1500",
-  "title": "",
+  "id": "f78cc6beae45",
+  "title": "अध्यादेशबाट देश चलाउँदा संसद् र सभामुखको अपमान भयो : आरेन राई",
   "slot_key": "2026-12-22-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-22T08:20:27+00:00",
-  "run": "51009387969"
+  "run": "51009387969",
+  "fb_video_id": "1192788323165240",
+  "source": "Baahrakhari",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "a9ebf95f460b",
+   "87dfd070ecc4",
+   "56ab3bc54669",
+   "4cba076af260",
+   "e803d2c89120",
+   "a44d80d06312"
+  ],
+  "scheduled_for": "2026-12-22T15:00:00+05:45",
+  "published_at": "2026-12-22T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
