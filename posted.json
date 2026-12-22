@@ -4566,14 +4566,6 @@
   }
  },
  {
-  "id": "claim-2026-12-22-1900",
-  "title": "",
-  "slot_key": "2026-12-22-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-22T12:20:31+00:00",
-  "run": "51055889277"
- },
- {
   "id": "f78cc6beae45",
   "title": "अध्यादेशबाट देश चलाउँदा संसद् र सभामुखको अपमान भयो : आरेन राई",
   "slot_key": "2026-12-22-1500",
@@ -4671,6 +4663,31 @@
   ],
   "scheduled_for": "2026-12-22T18:00:00+05:45",
   "published_at": "2026-12-22T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "07b073c2d5de",
+  "title": "भोटेकोशी बाढी प्रभावितलाई स्थायी आवासका लागि जग्गा व्यवस्थापन गर्ने मन्त्रिपरिषदको निर्णय",
+  "slot_key": "2026-12-22-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-22T12:20:31+00:00",
+  "run": "51055889277",
+  "fb_video_id": "1579419297436800",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "a41cc8573efb",
+   "8b9eac9cabb7",
+   "e5db30b027ad",
+   "86d7a1be8ecc"
+  ],
+  "scheduled_for": "2026-12-22T19:00:00+05:45",
+  "published_at": "2026-12-22T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
