@@ -4703,14 +4703,6 @@
   }
  },
  {
-  "id": "claim-2026-12-23-1800",
-  "title": "",
-  "slot_key": "2026-12-23-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-23T11:20:26+00:00",
-  "run": "51319461401"
- },
- {
   "id": "eed026283e68",
   "title": "सिरियामा ज्यान गुमाएका शान्ति सैनिकको शव परिवारलाई बुझाइँदै",
   "slot_key": "2026-12-23-1500",
@@ -4782,6 +4774,33 @@
   ],
   "scheduled_for": "2026-12-23T17:00:00+05:45",
   "published_at": "2026-12-23T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "d3c6b30f336c",
+  "title": "कांग्रेसको आधिकारिकता सम्बन्धी मुद्दा छिटो टुंग्याउन माग गर्दै सर्वोच्चमा देउवा पक्षको निवेदन",
+  "slot_key": "2026-12-23-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-23T11:20:26+00:00",
+  "run": "51319461401",
+  "fb_video_id": "1184989394467186",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "60b61d8081fd",
+   "0edceef6e961",
+   "75608f61391d",
+   "5d3d21ef5f92",
+   "8d85868b83c9",
+   "e3f61457fcf3"
+  ],
+  "scheduled_for": "2026-12-23T18:00:00+05:45",
+  "published_at": "2026-12-23T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
