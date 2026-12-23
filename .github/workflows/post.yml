@@ -57,8 +57,18 @@ jobs:
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
         with:
           python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null
+      - name: Install ffmpeg (retried; a hung mirror must not eat the whole job)
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
+        timeout-minutes: 14
+        run: |
+          # Dec 22: apt-get hung for 35 min and the job was cancelled, losing the 20:00 slot.
+          for i in 1 2; do
+            if timeout 150 sudo apt-get update -qq && timeout 210 sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null; then
+              exit 0
+            fi
+            echo "apt attempt $i failed or timed out; retrying"; sleep 20
+          done
+          exit 1
       - run: pip install -q -r requirements.txt
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
       - name: Fetch fonts (OFL) if missing
@@ -68,6 +78,7 @@ jobs:
           [ -f assets/fonts/NotoSansDevanagari.ttf ] || curl -sSL -o assets/fonts/NotoSansDevanagari.ttf "https://github.com/google/fonts/raw/main/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf"
           [ -f assets/fonts/NotoSans.ttf ] || curl -sSL -o assets/fonts/NotoSans.ttf "https://github.com/google/fonts/raw/main/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf"
       - name: Run pipeline
+        id: pipeline
         if: steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -90,6 +101,11 @@ jobs:
           ARTICLE_PHOTOS: ${{ vars.ARTICLE_PHOTOS || '0' }} # 1 = the outlet's own story photo first (copyright risk)
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v23.0' }}
         run: python -m pipeline.main
+      - name: Release the slot if the pipeline never started (nothing can have been uploaded)
+        if: always() && steps.claim.outputs.claimed == 'yes' && steps.pipeline.outcome == 'skipped'
+        env:
+          KEY: ${{ steps.gate.outputs.key }}
+        run: python3 scripts/release.py "$KEY"
       - name: Save state
         if: always() && steps.go.outputs.run == 'yes' && steps.claim.outputs.claimed != 'no'
         run: |
