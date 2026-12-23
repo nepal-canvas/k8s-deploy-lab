@@ -4703,14 +4703,6 @@
   }
  },
  {
-  "id": "claim-2026-12-23-1600",
-  "title": "",
-  "slot_key": "2026-12-23-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-23T09:20:32+00:00",
-  "run": "51296493917"
- },
- {
   "id": "eed026283e68",
   "title": "सिरियामा ज्यान गुमाएका शान्ति सैनिकको शव परिवारलाई बुझाइँदै",
   "slot_key": "2026-12-23-1500",
@@ -4729,6 +4721,32 @@
   ],
   "scheduled_for": "2026-12-23T15:00:00+05:45",
   "published_at": "2026-12-23T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "5388864afddf",
+  "title": "प्रतिनिधिसभाको विशेष अधिवेशन सुरु (लाइभ)",
+  "slot_key": "2026-12-23-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-23T09:20:32+00:00",
+  "run": "51296493917",
+  "fb_video_id": "2393727068052767",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "d705badb68c9",
+   "ea0a056db57c",
+   "ac22a98c038c",
+   "581a089b001a",
+   "91ed5b86b8c9"
+  ],
+  "scheduled_for": "2026-12-23T16:00:00+05:45",
+  "published_at": "2026-12-23T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
