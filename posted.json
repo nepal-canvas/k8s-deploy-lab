@@ -4703,14 +4703,6 @@
   }
  },
  {
-  "id": "claim-2026-12-23-2000",
-  "title": "",
-  "slot_key": "2026-12-23-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-23T13:20:31+00:00",
-  "run": "51342313100"
- },
- {
   "id": "eed026283e68",
   "title": "सिरियामा ज्यान गुमाएका शान्ति सैनिकको शव परिवारलाई बुझाइँदै",
   "slot_key": "2026-12-23-1500",
@@ -4835,6 +4827,32 @@
   ],
   "scheduled_for": "2026-12-23T19:00:00+05:45",
   "published_at": "2026-12-23T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "54371e8e3284",
+  "title": "स्वास्थ्य बीमा बोर्ड कार्यकारी निर्देशकमा बुद्धकाजी श्रेष्ठ नियुक्त",
+  "slot_key": "2026-12-23-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-23T13:20:31+00:00",
+  "run": "51342313100",
+  "fb_video_id": "1534258398567644",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "9cfa63c1907c",
+   "46b885c4881e",
+   "e522f5ff003e",
+   "b831e7666d6d",
+   "3a8f9c4c9e0f"
+  ],
+  "scheduled_for": "2026-12-23T20:00:00+05:45",
+  "published_at": "2026-12-23T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
