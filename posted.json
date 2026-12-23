@@ -4703,14 +4703,6 @@
   }
  },
  {
-  "id": "claim-2026-12-23-1900",
-  "title": "",
-  "slot_key": "2026-12-23-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-23T12:20:25+00:00",
-  "run": "51330719799"
- },
- {
   "id": "eed026283e68",
   "title": "सिरियामा ज्यान गुमाएका शान्ति सैनिकको शव परिवारलाई बुझाइँदै",
   "slot_key": "2026-12-23-1500",
@@ -4809,6 +4801,32 @@
   ],
   "scheduled_for": "2026-12-23T18:00:00+05:45",
   "published_at": "2026-12-23T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "5c15c5c93ba2",
+  "title": "रास्वपाको स्पष्टीकरण- विपक्षीको सहमतिमै सरकारले विशेष अधिवेशनमा अध्यादेश पेस गरेको हो",
+  "slot_key": "2026-12-23-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-23T12:20:25+00:00",
+  "run": "51330719799",
+  "fb_video_id": "1552118460062973",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "8df453df0644",
+   "f03c89f15f50",
+   "ca748e5149b2",
+   "44884b2d23e7",
+   "111a2269ef11"
+  ],
+  "scheduled_for": "2026-12-23T19:00:00+05:45",
+  "published_at": "2026-12-23T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
