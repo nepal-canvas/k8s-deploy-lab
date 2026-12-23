@@ -27,12 +27,16 @@ def _recent_titles(hours=72):
 
 
 MAX_FOLLOW_UPS = 2  # per 8-hour window: a big story can get 3 Reels (first news + 2 updates)
+# Dec 23: a Reel counts as a hit for 24 h (was 8). Reels run 15:00-20:00 only, so with 8 h a hit from the
+# evening (KP Oli, 20 Dec 20:00, 639 views) had aged out before the next day's 15:00 slot and never got its
+# next-day update; hits also grow slowly (the Syria peacekeepers Reel: ~150 plays after 2 h, 1,600 by night).
+HIT_HOURS = 24
 
 
-def _hits(hours=8, min_likes=7, min_plays=350, stats=None):
-    """Reels from the last few hours that are taking off: 350+ plays (a normal Reel on this Page stops at ~200-250)
+def _hits(hours=8, min_likes=7, min_plays=350, stats=None, hit_hours=HIT_HOURS):
+    """Reels from the last `hit_hours` that are taking off: 350+ plays (a normal Reel on this Page stops at ~200-250)
     or 7+ likes. Dec 20: plays added because the Golan peacekeepers Reel had 664 plays but only 6 likes, and
-    follow-ups on it got 496 and 352 plays; up to MAX_FOLLOW_UPS follow-ups per window (was 1)."""
+    follow-ups on it got 496 and 352 plays; up to MAX_FOLLOW_UPS follow-ups per `hours` window (was 1)."""
     from datetime import datetime, timedelta, timezone
     from pathlib import Path
     if stats is None:
@@ -52,7 +56,7 @@ def _hits(hours=8, min_likes=7, min_plays=350, stats=None):
         return []
     for s in stats.values():
         try:
-            if (now - datetime.fromisoformat(s["published_at"]) < timedelta(hours=hours)
+            if (now - datetime.fromisoformat(s["published_at"]) < timedelta(hours=hit_hours)
                     and ((s.get("plays") or 0) >= min_plays or (s.get("likes") or 0) >= min_likes)):
                 out.append(s.get("title", ""))
         except Exception:

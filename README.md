@@ -24,7 +24,8 @@ RSS + Google News + trends -> Gemini (score, Nepali script, scene plan, picture 
 - Any real failure (voice, length, render, publish) **exits 1**: the run is red, GitHub notifies, and the job files a
   comment on the open issue **"Pipeline failure alert"** (run link only, no logs). Optional email: secrets
   `ALERT_EMAIL` + `GMAIL_APP_PASSWORD`.
-- Failed **before** anything reached Facebook: the slot is released and the next :05/:35 attempt retries it.
+- Failed **before** anything reached Facebook: the slot is released and the next :05/:35 attempt retries it. This
+  includes a setup step (ffmpeg install, pip) that fails or hangs before the pipeline starts (`scripts/release.py`).
 - Failed **after** the upload finished: the row is kept as `FAILED` with the video id and phase, and is never retried
   automatically (no duplicate Reels). Check it with *fb-admin -> status*.
 - "No story scored high enough" is not a failure: the slot is skipped and the run is green.
@@ -96,6 +97,6 @@ second-project key rotation; each run prints how many Gemini requests it used (`
 | `pipeline/render.py` | ffmpeg assembly, subtitles, branding |
 | `pipeline/facebook.py` | Reels API with retries, final status, AI label |
 | `pipeline/analytics.py` | per-Reel insights into `stats.json` |
-| `scripts/claim.py`, `save_state.py` | slot claims and safe state merge (one row per slot) |
+| `scripts/claim.py`, `release.py`, `save_state.py` | slot claims, release after a failed setup, safe state merge (one row per slot) |
 | `scripts/fb_admin.py` | delete / stats / list / status |
 | `tests/` | unit tests |
