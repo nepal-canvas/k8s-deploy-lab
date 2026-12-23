@@ -4703,11 +4703,28 @@
   }
  },
  {
-  "id": "claim-2026-12-23-1500",
-  "title": "",
+  "id": "eed026283e68",
+  "title": "सिरियामा ज्यान गुमाएका शान्ति सैनिकको शव परिवारलाई बुझाइँदै",
   "slot_key": "2026-12-23-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-23T08:20:24+00:00",
-  "run": "51285280220"
+  "run": "51285280220",
+  "fb_video_id": "1180349134700921",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "51138a484a96",
+   "4e3ee03c7615",
+   "6d383e399f3a",
+   "74fa5e3e1f37"
+  ],
+  "scheduled_for": "2026-12-23T15:00:00+05:45",
+  "published_at": "2026-12-23T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
