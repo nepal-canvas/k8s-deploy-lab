@@ -4860,12 +4860,30 @@
   }
  },
  {
-  "id": "claim-2026-12-24-1900",
-  "title": "",
+  "id": "4d596c08e00a",
+  "title": "गगन थापालाई पछ्याउने व्यक्ति राष्ट्रिय अनुसन्धान विभागका तालिमे",
   "slot_key": "2026-12-24-1900",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2026-12-24T13:20:25+00:00",
-  "run": "51593484444"
+  "run": "51593484444",
+  "fb_video_id": "1195038033075647",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "d9a286bf4b65",
+   "cf05e477732d",
+   "2c3a3a72ca47",
+   "61ee0956ad18",
+   "634fc40fbc25"
+  ],
+  "scheduled_for": null,
+  "published_at": "2026-12-24T13:26:27.551698+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "376bafc3fa4f",
