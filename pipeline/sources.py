@@ -253,17 +253,31 @@ def candidates(max_age_hours=None):
     out.extend(s for s in fetch_dhm() if s["id"] not in recent_ids)
     for s in out:
         s["age_h"] = round((now - datetime.fromisoformat(s["published"])).total_seconds() / 3600, 1)
-    # duplicate-across-outlets count is an importance signal
-    titles = [re.sub(r"\W+", " ", s["title"].lower()) for s in out]
-    for s, t in zip(out, titles):
-        words = set(t.split())
-        s["coverage"] = sum(1 for u in titles if len(words & set(u.split())) >= 4)
+    from . import trending
+    coverage(out)
     out.sort(key=lambda s: s["published"], reverse=True)
     print(f"[sources] {len(out)} candidates within {hours}h from {sum(1 for b in batches if b)}/{len(SITES)} sites")
-    from . import trending
+    top = sorted(out, key=lambda s: -s["coverage"])[:5]
+    print(f"[sources] most covered: {[(s['coverage'], s['title'][:40]) for s in top]}")
     global TREND_CONTEXT
     out, TREND_CONTEXT = trending.annotate(out, posted)
     return out
+
+
+def coverage(items: list) -> None:
+    """s['coverage'] = how many DIFFERENT outlets carry the same story (itself included): the day's big story is the
+    one every newsroom runs. Dec 25: the old count split Nepali words at every vowel sign (re \\W), so unrelated
+    headlines shared 4+ letter fragments and every Nepali story looked widely covered; this uses the same word
+    tokens and same-story test as trending.py."""
+    from . import trending
+    toks = [trending.tokens(s.get("title", "")) for s in items]
+    for s, tk in zip(items, toks):
+        outlets = {s.get("source", "")}
+        if tk:
+            for o, ot in zip(items, toks):
+                if ot and len(tk & ot) >= max(2, 0.4 * min(len(tk), len(ot))):
+                    outlets.add(o.get("source", ""))
+        s["coverage"] = len(outlets)
 
 
 STALE_HOURS = 24   # a Nepali feed with nothing newer than this is reported as stale
