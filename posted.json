@@ -5016,14 +5016,6 @@
   }
  },
  {
-  "id": "claim-2026-12-25-1600",
-  "title": "",
-  "slot_key": "2026-12-25-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-25T09:50:25+00:00",
-  "run": "51765803109"
- },
- {
   "id": "0ad9bfc14bf7",
   "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
@@ -5042,6 +5034,32 @@
   ],
   "scheduled_for": "2026-12-25T15:00:00+05:45",
   "published_at": "2026-12-25T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "728b4012601d",
+  "title": "बिदामा काम गर्ने कर्मचारीलाई अनावश्यक हैरानी नदिन आन्तरिक राजस्व विभागको अपिल",
+  "slot_key": "2026-12-25-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-25T09:50:25+00:00",
+  "run": "51765803109",
+  "fb_video_id": "2707187286408638",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "80fdcf617c5d",
+   "1ed42b87f8a3",
+   "c9e0c72983d9",
+   "54f8adbbefda",
+   "9c118a019026"
+  ],
+  "scheduled_for": "2026-12-25T16:00:00+05:45",
+  "published_at": "2026-12-25T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
