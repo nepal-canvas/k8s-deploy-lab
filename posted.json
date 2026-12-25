@@ -5016,14 +5016,6 @@
   }
  },
  {
-  "id": "claim-2026-12-25-1800",
-  "title": "",
-  "slot_key": "2026-12-25-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-25T11:20:26+00:00",
-  "run": "51776916646"
- },
- {
   "id": "0ad9bfc14bf7",
   "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
@@ -5094,6 +5086,32 @@
   ],
   "scheduled_for": "2026-12-25T17:00:00+05:45",
   "published_at": "2026-12-25T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "b59b808ae896",
+  "title": "अर्घाखाँचीमा बोलेरो दुर्घटनामा दुई जनाको मृत्यु",
+  "slot_key": "2026-12-25-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-25T11:20:26+00:00",
+  "run": "51776916646",
+  "fb_video_id": "1207641598263107",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "74dc912b79fc",
+   "b1953805ae22",
+   "261813fbd7d0",
+   "ecaaca7cffd7",
+   "19cc01f55c4c"
+  ],
+  "scheduled_for": "2026-12-25T18:00:00+05:45",
+  "published_at": "2026-12-25T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
