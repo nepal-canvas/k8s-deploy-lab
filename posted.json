@@ -5016,11 +5016,28 @@
   }
  },
  {
-  "id": "claim-2026-12-25-1500",
-  "title": "",
+  "id": "0ad9bfc14bf7",
+  "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-25T08:20:26+00:00",
-  "run": "51754288575"
+  "run": "51754288575",
+  "fb_video_id": "1211972241177031",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "6119d7e38813",
+   "f194c964c5ee",
+   "82f5fac3cfbd",
+   "cb272a889669"
+  ],
+  "scheduled_for": "2026-12-25T15:00:00+05:45",
+  "published_at": "2026-12-25T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
