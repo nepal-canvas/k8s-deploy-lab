@@ -5016,14 +5016,6 @@
   }
  },
  {
-  "id": "claim-2026-12-25-1900",
-  "title": "",
-  "slot_key": "2026-12-25-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-25T12:50:26+00:00",
-  "run": "51787758306"
- },
- {
   "id": "0ad9bfc14bf7",
   "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
@@ -5120,6 +5112,32 @@
   ],
   "scheduled_for": "2026-12-25T18:00:00+05:45",
   "published_at": "2026-12-25T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "a9d32daf96f3",
+  "title": "सरकारले ल्याएका १५ मध्ये १३ अध्यादेशमा अस्वीकृत गर्न विपक्षीको सूचना",
+  "slot_key": "2026-12-25-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-25T12:50:26+00:00",
+  "run": "51787758306",
+  "fb_video_id": "1543874000950513",
+  "source": "Setopati",
+  "follow_up": true,
+  "slot": "politics",
+  "media": [
+   "101d276c6bb3",
+   "3b76574550f6",
+   "33b62a41d8dd",
+   "5f3a24f2fd0d",
+   "c10d65452706"
+  ],
+  "scheduled_for": "2026-12-25T19:00:00+05:45",
+  "published_at": "2026-12-25T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
