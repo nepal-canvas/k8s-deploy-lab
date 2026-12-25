@@ -5016,14 +5016,6 @@
   }
  },
  {
-  "id": "claim-2026-12-25-2000",
-  "title": "",
-  "slot_key": "2026-12-25-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-25T13:20:25+00:00",
-  "run": "51791422771"
- },
- {
   "id": "0ad9bfc14bf7",
   "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
@@ -5146,6 +5138,32 @@
   ],
   "scheduled_for": "2026-12-25T19:00:00+05:45",
   "published_at": "2026-12-25T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "88b3e75862ba",
+  "title": "एमाले स्थायी कमिटी बैठक : फागुन ७ देखि हुलाकी यात्रा सञ्चालनको निर्णय",
+  "slot_key": "2026-12-25-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-25T13:20:25+00:00",
+  "run": "51791422771",
+  "fb_video_id": "29538340689119051",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "68dbfa8adfe4",
+   "945f80d2c67a",
+   "c88563c402b0",
+   "0dffa0442078",
+   "13369a48c67d"
+  ],
+  "scheduled_for": "2026-12-25T20:00:00+05:45",
+  "published_at": "2026-12-25T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
