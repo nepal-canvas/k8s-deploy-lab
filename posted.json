@@ -5016,14 +5016,6 @@
   }
  },
  {
-  "id": "claim-2026-12-25-1700",
-  "title": "",
-  "slot_key": "2026-12-25-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-25T10:20:26+00:00",
-  "run": "51769548912"
- },
- {
   "id": "0ad9bfc14bf7",
   "title": "पाँच अध्यादेश अस्वीकृत गर्न कांग्रेसको प्रस्ताव",
   "slot_key": "2026-12-25-1500",
@@ -5068,6 +5060,32 @@
   ],
   "scheduled_for": "2026-12-25T16:00:00+05:45",
   "published_at": "2026-12-25T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "e90cebaaf240",
+  "title": "काठमाडौँको रिसोर्टबाट ४१ जना चिनियाँ नागरिक पक्राउ",
+  "slot_key": "2026-12-25-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-25T10:20:26+00:00",
+  "run": "51769548912",
+  "fb_video_id": "2109534416392656",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "582bbd1148e0",
+   "6ffe7c57c800",
+   "72e02835af80",
+   "63402c83c8b6",
+   "839ed771c166"
+  ],
+  "scheduled_for": "2026-12-25T17:00:00+05:45",
+  "published_at": "2026-12-25T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
