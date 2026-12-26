@@ -5171,14 +5171,6 @@
   }
  },
  {
-  "id": "claim-2026-12-26-1900",
-  "title": "",
-  "slot_key": "2026-12-26-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-26T12:20:30+00:00",
-  "run": "51946840456"
- },
- {
   "id": "28623b7a8026",
   "title": "निर्वाचन क्षेत्रको स्थानीयका समस्या बुझ्दै सभापति लामिछाने",
   "slot_key": "2026-12-26-1500",
@@ -5273,6 +5265,33 @@
   ],
   "scheduled_for": "2026-12-26T18:00:00+05:45",
   "published_at": "2026-12-26T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "a15b06731548",
+  "title": "पोखरामा गृहमन्त्री गुरुङको वाचा- नागरिकको विश्वास टुट्न दिँदैनौँ, देशको शिर उच्च राख्ने गरी काम गर्छौँ",
+  "slot_key": "2026-12-26-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-26T12:20:30+00:00",
+  "run": "51946840456",
+  "fb_video_id": "1213472677918313",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "1366370ad99a",
+   "ae1f6494d231",
+   "36611e702c32",
+   "2191ca9af26d",
+   "1f02ff3423cb",
+   "dc2d30e1a46b"
+  ],
+  "scheduled_for": "2026-12-26T19:00:00+05:45",
+  "published_at": "2026-12-26T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
