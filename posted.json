@@ -5171,14 +5171,6 @@
   }
  },
  {
-  "id": "claim-2026-12-26-1800",
-  "title": "",
-  "slot_key": "2026-12-26-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-26T11:20:24+00:00",
-  "run": "51940320242"
- },
- {
   "id": "28623b7a8026",
   "title": "निर्वाचन क्षेत्रको स्थानीयका समस्या बुझ्दै सभापति लामिछाने",
   "slot_key": "2026-12-26-1500",
@@ -5247,6 +5239,32 @@
   ],
   "scheduled_for": "2026-12-26T17:00:00+05:45",
   "published_at": "2026-12-26T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "f558b401ab53",
+  "title": "निर्माण सम्पन्न आयोजनाको भुक्तानी २४ घन्टाभित्र गर्न मन्त्री लम्सालको निर्देशन",
+  "slot_key": "2026-12-26-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-26T11:20:24+00:00",
+  "run": "51940320242",
+  "fb_video_id": "1151777924288129",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "3ab10c55493c",
+   "f2e315cc80e7",
+   "68879f7a8a00",
+   "76451160d8a8",
+   "0b7cf17a1767"
+  ],
+  "scheduled_for": "2026-12-26T18:00:00+05:45",
+  "published_at": "2026-12-26T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
