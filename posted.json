@@ -5324,14 +5324,6 @@
   }
  },
  {
-  "id": "claim-2026-12-27-1900",
-  "title": "",
-  "slot_key": "2026-12-27-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-27T12:20:24+00:00",
-  "run": "52107600021"
- },
- {
   "id": "336da2dd160b",
   "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
@@ -5430,6 +5422,32 @@
   ],
   "scheduled_for": "2026-12-27T18:00:00+05:45",
   "published_at": "2026-12-27T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "49095457cb10",
+  "title": "मधेशका मुख्यमन्त्री यादवले पाए विश्वासको मत",
+  "slot_key": "2026-12-27-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-27T12:20:24+00:00",
+  "run": "52107600021",
+  "fb_video_id": "1185028084129244",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "b74f77c5e5d3",
+   "816ac174d106",
+   "0bed2536c667",
+   "29b227623b20",
+   "73a59778d46f"
+  ],
+  "scheduled_for": "2026-12-27T19:00:00+05:45",
+  "published_at": "2026-12-27T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
