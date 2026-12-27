@@ -5324,14 +5324,6 @@
   }
  },
  {
-  "id": "claim-2026-12-27-1800",
-  "title": "",
-  "slot_key": "2026-12-27-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-27T11:20:26+00:00",
-  "run": "52100767800"
- },
- {
   "id": "336da2dd160b",
   "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
@@ -5403,6 +5395,33 @@
   ],
   "scheduled_for": "2026-12-27T17:00:00+05:45",
   "published_at": "2026-12-27T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "d3fc0ad38054",
+  "title": "नियोफिन हायर पर्चेजले चुक्ता पूँजी ५० करोड पुर्‍याउने प्रस्ताव साधारणसभाबाट पारित",
+  "slot_key": "2026-12-27-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-27T11:20:26+00:00",
+  "run": "52100767800",
+  "fb_video_id": "1530222445839390",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "fd0dfb3e4b64",
+   "e3e20b73220f",
+   "f8e48dbd789a",
+   "01bda9830f24",
+   "dc6a1771b8cd",
+   "d8a2ecfab998"
+  ],
+  "scheduled_for": "2026-12-27T18:00:00+05:45",
+  "published_at": "2026-12-27T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
