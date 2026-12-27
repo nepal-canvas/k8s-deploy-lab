@@ -5324,14 +5324,6 @@
   }
  },
  {
-  "id": "claim-2026-12-27-1600",
-  "title": "",
-  "slot_key": "2026-12-27-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-27T09:20:25+00:00",
-  "run": "52087240857"
- },
- {
   "id": "336da2dd160b",
   "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
@@ -5351,6 +5343,31 @@
   ],
   "scheduled_for": "2026-12-27T15:00:00+05:45",
   "published_at": "2026-12-27T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "594b5852379a",
+  "title": "नुवाकोटमा कोदालो प्रहार गरी श्रीमान्‌को हत्या, श्रीमती पक्राउ",
+  "slot_key": "2026-12-27-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-27T09:20:25+00:00",
+  "run": "52087240857",
+  "fb_video_id": "2676064796172246",
+  "source": "Baahrakhari",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "1a5ca1941258",
+   "7ed6f0946c34",
+   "4802f61f8264",
+   "2e0aaf48b4ce"
+  ],
+  "scheduled_for": "2026-12-27T16:00:00+05:45",
+  "published_at": "2026-12-27T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
