@@ -5324,11 +5324,29 @@
   }
  },
  {
-  "id": "claim-2026-12-27-1500",
-  "title": "",
+  "id": "336da2dd160b",
+  "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-27T08:20:28+00:00",
-  "run": "52080602312"
+  "run": "52080602312",
+  "fb_video_id": "1171133502201037",
+  "source": "Khabarhub",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "0beabdf69f69",
+   "106f89246f53",
+   "7010416e1412",
+   "d591f5a788b4",
+   "b2745df1a89d"
+  ],
+  "scheduled_for": "2026-12-27T15:00:00+05:45",
+  "published_at": "2026-12-27T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
