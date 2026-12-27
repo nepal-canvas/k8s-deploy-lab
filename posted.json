@@ -5324,14 +5324,6 @@
   }
  },
  {
-  "id": "claim-2026-12-27-2000",
-  "title": "",
-  "slot_key": "2026-12-27-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-27T13:20:28+00:00",
-  "run": "52114676819"
- },
- {
   "id": "336da2dd160b",
   "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
@@ -5456,6 +5448,30 @@
   ],
   "scheduled_for": "2026-12-27T19:00:00+05:45",
   "published_at": "2026-12-27T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "c784c8615b1b",
+  "title": "निर्वाचन ऐनमा नयाँ प्रस्ताव : विदेशबाट मतदान, नोटा र ३३ प्रतिशत महिला उम्मेदवार अनिवार्य",
+  "slot_key": "2026-12-27-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-27T13:20:28+00:00",
+  "run": "52114676819",
+  "fb_video_id": "1502543488519366",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "bf663667f583",
+   "ed7327037065",
+   "a4b8a42ab1ac"
+  ],
+  "scheduled_for": "2026-12-27T20:00:00+05:45",
+  "published_at": "2026-12-27T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
