@@ -5324,14 +5324,6 @@
   }
  },
  {
-  "id": "claim-2026-12-27-1700",
-  "title": "",
-  "slot_key": "2026-12-27-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-27T10:20:27+00:00",
-  "run": "52094033809"
- },
- {
   "id": "336da2dd160b",
   "title": "दुर्घटना अपडेट : दुर्घटनाग्रस्त हेलिकप्टरमा सवार चारै जना पहिचान खुल्यो",
   "slot_key": "2026-12-27-1500",
@@ -5376,6 +5368,33 @@
   ],
   "scheduled_for": "2026-12-27T16:00:00+05:45",
   "published_at": "2026-12-27T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "5a5690f109f0",
+  "title": "दोलखा हेलिकप्टर दुर्घटना : चारै जनाको शव काठमाडौं ल्याइँदै, प्राविधिक सम्मिलित जाँचबुझ आयोग बन्ने",
+  "slot_key": "2026-12-27-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-27T10:20:27+00:00",
+  "run": "52094033809",
+  "fb_video_id": "1881946279619427",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "6a73106288ca",
+   "f29b9370d04c",
+   "a9e95c996c31",
+   "eac5c40a695c",
+   "0e40076a4d21",
+   "e9bf234d3d34"
+  ],
+  "scheduled_for": "2026-12-27T17:00:00+05:45",
+  "published_at": "2026-12-27T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
