@@ -79,6 +79,10 @@ second-project key rotation; each run prints how many Gemini requests it used (`
   no logos of other channels. The only real person shown is the named public figure the story is about (the lead
   photo of their own Wikipedia article), never in a story about an arrest, allegation, crime or court case.
 - No picture is shown again within ~10 days (`media` keys in `posted.json`, `scenes.RECENT_REELS`).
+- `ANIMATIONS=1` (repository variable, or the post-reel `animations` input for one test run) adds animated scenes
+  (`pipeline/motion.py`, Pillow frames piped to ffmpeg, free): the headline appearing word by word, a story-progress
+  chip, the key number counting up, a district map with a dropping pin, a quote card and a keyword pop. On-screen
+  quotes and keywords must be words the voice-over says (`main._said`). Off by default.
 - `ARTICLE_PHOTOS=1` (repository variable) puts the outlet's own story photo first. It is off by default: those
   photos are the outlet's copyright, so a takedown or a strike on the Page is possible.
 - Background music: Pixabay Content License tracks not marked "Content ID Registered" (`render.MUSIC`), a tense bed
