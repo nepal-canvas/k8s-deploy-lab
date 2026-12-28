@@ -5479,11 +5479,28 @@
   }
  },
  {
-  "id": "claim-2026-12-28-1500",
-  "title": "",
+  "id": "3857f0a4c9ec",
+  "title": "संसदमा प्रचण्डको प्रश्न : नेपाली शान्ति सैनिक मारिँदा ह*त्यारा देशको नाम लिन सरकार किन डरायो ?",
   "slot_key": "2026-12-28-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-28T08:20:25+00:00",
-  "run": "52255629658"
+  "run": "52255629658",
+  "fb_video_id": "1213368887885073",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "4ef0ac40c70e",
+   "aa081198e731",
+   "cee0d1143683",
+   "874a0ea50156"
+  ],
+  "scheduled_for": "2026-12-28T15:00:00+05:45",
+  "published_at": "2026-12-28T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
