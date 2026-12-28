@@ -17,7 +17,8 @@ from email.message import EmailMessage
 from pathlib import Path
 
 import os
-from . import config, facebook, infocards, link, render, scenes, schedule, score, sources, token, tts, visuals, write
+from . import (config, facebook, infocards, link, motion, render, scenes, schedule, score, sources, token, tts, visuals,
+               write)
 
 
 MAX_VOICE = 83.0  # LEAD + voice + TAIL + OUTRO must stay under 90 s
@@ -26,6 +27,51 @@ MAX_VOICE = 83.0  # LEAD + voice + TAIL + OUTRO must stay under 90 s
 # Nov 26: every Reel ends by asking the viewer to follow (spoken + end card + caption)
 FOLLOW_CTA = {"say": "नेपाल क्यानभास फलो गर्नुहोस्।",   # Dec 10: shortened (was ~3.5 s) to keep Reels ~15-18 s
               "show": "Nepal Canvas फलो गर्नुहोस्"}
+
+
+def _said(part: str, text: str) -> bool:
+    """True when every word of `part` occurs in `text`: on-screen words (keyword, quote) must be words the voice-over
+    really says, never something the model made up or attributed."""
+    words = re.sub(r"[।॥,.!?;:'\"“”‘’()\[\]{}–—-]", " ", part or "").split()
+    return bool(words) and all(w in (text or "") for w in words)
+
+
+def _info_visuals(sc: dict, i: int, pack: dict, work) -> list:
+    """Map, number and quote cards for one scene; animated (motion.py) when config.ANIMATIONS, else still cards.
+    Scene 0 gets none of them: it opens on the story's own picture. Animated: at most ONE card per scene (a quote,
+    else the number, else the map) so it has time to play, and the keyword pop (sc['keyword_clip']) only in a scene
+    without a card, where it lands on the footage instead of on another card's text."""
+    info, anim = [], config.ANIMATIONS
+    if i == 0:
+        return info
+    if anim:
+        q = sc.get("quote") or {}
+        if q.get("text") and q.get("who") and _said(q["text"], sc.get("text", "")):
+            if (c := motion.quote_clip(q["text"], q["who"], work / f"quote{i}.mp4")):
+                return [("anim", c, 0, None)]
+        elif q.get("text"):
+            print(f"[main] quote skipped (not in the script): {q['text'][:40]}")
+        num = sc.get("number") or {}
+        if num.get("value") and any(ch.isdigit() for ch in num["value"]):
+            if (n := motion.number_clip(num["value"], num.get("label", ""), work / f"num{i}.mp4")):
+                return [("anim", n, 0, None)]
+        if sc.get("map"):
+            if (m := motion.map_clip(sc["map"], sc.get("map_ne", ""), pack.get("kicker", ""), work / f"map{i}.mp4")):
+                return [("anim", m, 0, "geoBoundaries (CC BY 4.0)")]
+        kw = sc.get("keyword", "")
+        if kw and _said(kw, sc.get("text", "")):
+            sc["keyword_clip"] = motion.keyword_overlay(kw, work / f"kw{i}.mov")
+        elif kw:
+            print(f"[main] keyword skipped (not in the script): {kw}")
+        return info
+    if sc.get("map"):   # still cards, as before (both may appear)
+        if (m := infocards.map_card(sc["map"], sc.get("map_ne", ""), pack.get("kicker", ""), work / f"map{i}.png")):
+            info.append(("card", m, 0, "geoBoundaries (CC BY 4.0)"))
+    num = sc.get("number") or {}
+    if num.get("value") and any(ch.isdigit() for ch in num["value"]):
+        if (n := infocards.number_card(num["value"], num.get("label", ""), work / f"num{i}.png")):
+            info.append(("card", n, 0, None))
+    return info
 
 def posts_last_24h(posted):
     cut = datetime.now(timezone.utc) - timedelta(hours=24)
@@ -235,15 +281,7 @@ def _main():
         est = len(sc.get("text", "")) / 14  # ~14 Devanagari chars per second of speech
         info = []
         try:
-            if i > 0 and sc.get("map"):
-                m = infocards.map_card(sc["map"], sc.get("map_ne", ""), pack.get("kicker", ""), work / f"map{i}.png")
-                if m:
-                    info.append(("card", m, 0, "geoBoundaries (CC BY 4.0)"))
-            num = sc.get("number") or {}
-            if i > 0 and num.get("value") and any(ch.isdigit() for ch in num["value"]):
-                n = infocards.number_card(num["value"], num.get("label", ""), work / f"num{i}.png")
-                if n:
-                    info.append(("card", n, 0, None))
+            info = _info_visuals(sc, i, pack, work)
         except Exception as e:
             print(f"[main] info card failed: {e}")
         want = max(1, min(4, round(est / 3)) - len(info))   # Dec 20: a new picture every ~3 s (was ~4-5 s, repeated)
@@ -257,7 +295,7 @@ def _main():
     out = work / "reel.mp4"
     t1 = time.time()
     render.build(voice, vlen, says, shows, sent_times, pack["headline"], pack.get("kicker", ""), end_card,
-                 plan, work, out, tpl, punch=pack.get("punch", ""),
+                 plan, work, out, tpl, punch=pack.get("punch", ""), animate=config.ANIMATIONS,
                  mood=render.mood_for((story or {}).get("category") or pack.get("category", "")))
     total = tts.duration(out)
     print(f"[main] rendered {out} total={total:.1f}s voice={vlen:.1f}s render={time.time() - t1:.0f}s")
