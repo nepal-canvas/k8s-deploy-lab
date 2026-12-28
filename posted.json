@@ -5479,14 +5479,6 @@
   }
  },
  {
-  "id": "claim-2026-12-28-1800",
-  "title": "",
-  "slot_key": "2026-12-28-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-28T11:20:29+00:00",
-  "run": "52284196006"
- },
- {
   "id": "3857f0a4c9ec",
   "title": "संसदमा प्रचण्डको प्रश्न : नेपाली शान्ति सैनिक मारिँदा ह*त्यारा देशको नाम लिन सरकार किन डरायो ?",
   "slot_key": "2026-12-28-1500",
@@ -5556,6 +5548,32 @@
   ],
   "scheduled_for": "2026-12-28T17:00:00+05:45",
   "published_at": "2026-12-28T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "51ffa51e2028",
+  "title": "उदयपुर सिमेन्टको क्लिन सेल खरिदमा अनियमितता, दीपक मल्होत्रासहित सात जनाविरुद्ध भ्रष्टाचार मुद्दा",
+  "slot_key": "2026-12-28-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-28T11:20:29+00:00",
+  "run": "52284196006",
+  "fb_video_id": "1750059867156105",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "9a12f5fbc12b",
+   "0ae53e438757",
+   "e24ae61e6505",
+   "2cad98207a8e",
+   "a32d3f6bc4a4"
+  ],
+  "scheduled_for": "2026-12-28T18:00:00+05:45",
+  "published_at": "2026-12-28T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
