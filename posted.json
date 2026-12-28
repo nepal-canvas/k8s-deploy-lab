@@ -5479,14 +5479,6 @@
   }
  },
  {
-  "id": "claim-2026-12-28-1900",
-  "title": "",
-  "slot_key": "2026-12-28-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-28T12:20:25+00:00",
-  "run": "52293674476"
- },
- {
   "id": "3857f0a4c9ec",
   "title": "संसदमा प्रचण्डको प्रश्न : नेपाली शान्ति सैनिक मारिँदा ह*त्यारा देशको नाम लिन सरकार किन डरायो ?",
   "slot_key": "2026-12-28-1500",
@@ -5582,6 +5574,31 @@
   ],
   "scheduled_for": "2026-12-28T18:00:00+05:45",
   "published_at": "2026-12-28T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "4e497fc1833b",
+  "title": "इनम सापकोटा, पूर्वप्रधानन्यायाधीश चोलेन्द्र शमशेरसहित ९ जनाविरूद्ध चार कसुरमा मुद्दा",
+  "slot_key": "2026-12-28-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-28T12:20:25+00:00",
+  "run": "52293674476",
+  "fb_video_id": "2251454602914946",
+  "source": "Setopati",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "8b0fd7962e25",
+   "a5f3fbdb4c3d",
+   "056a2c8c9056",
+   "e563b43cf120"
+  ],
+  "scheduled_for": "2026-12-28T19:00:00+05:45",
+  "published_at": "2026-12-28T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
