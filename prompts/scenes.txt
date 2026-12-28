@@ -11,6 +11,8 @@ For each scene return:
 - "map": ONLY when these sentences say where something happened in a specific Nepali DISTRICT, the district's English name as on Wikipedia ("Sindhupalchok", "Kaski", "Jhapa"); else "". Use it in at most 2 scenes.
 - "map_ne": that district's Nepali name ("सिन्धुपाल्चोक"), else "".
 - "number": ONLY when these sentences hinge on one key number (an amount, a count, a percent, a date), {"value": "<the number in Devanagari digits with its unit, <= 10 chars, e.g. ४०%, रु. ५ अर्ब, १२५>", "label": "<= 40 chars Nepali: what the number is>"}; else null. Use it in at most 2 scenes, and never for a number the script does not say.
+- "keyword": the ONE word or short phrase (1-3 Nepali words, <= 18 characters) that carries these sentences, copied from the sentences themselves (same spelling), e.g. "अध्यादेश", "५ जनाको मृत्यु", "राजीनामा", "सभापति". It pops up big on screen while the scene plays. "" for the first scene (the opening fact already covers it) and when nothing stands out.
+- "quote": ONLY when these sentences report a named person's own words ("... भने", "... बताए", "... ले भनेका छन्"): {"text": "<= 70 characters, those words exactly as the script says them, without the name or the verb of saying>", "who": "<the person's name or title as the script says it, <= 25 characters>"}; else null. At most one quote in the whole Reel. Never put words in anyone's mouth that the script does not say.
 - "card": a <= 50 character Nepali phrase with this scene's key fact (on-screen caption; also the fallback card when no picture fits).
 
 Visual rules:
@@ -22,4 +24,4 @@ Visual rules:
 
 Rules: apart from the person_wiki portrait and photos in the subject's own Wikipedia article, never choose images of identifiable people (no judges, officials, victims, private individuals), victims, injuries, or children. When person_wiki is empty, for politicians use their office/building ("Office of the Prime Minister and Council of Ministers", wiki_title "Singha Durbar"), not their face. For a ministry, use the ministry's building or Singha Durbar. For weather use the place affected. For prices use the product or the market.
 
-Return ONLY JSON: {"scenes":[{"text":"...","subject":"...","wiki_title":"...","person_wiki":"","query_en":"...","source":"commons","card":"...","video_query":"...","map":"","map_ne":"","number":null}]}
+Return ONLY JSON: {"scenes":[{"text":"...","subject":"...","wiki_title":"...","person_wiki":"","query_en":"...","source":"commons","card":"...","video_query":"...","map":"","map_ne":"","number":null,"keyword":"","quote":null}]}

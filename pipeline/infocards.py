@@ -66,8 +66,10 @@ def find(name: str, districts: dict):
     return None
 
 
-def map_card(district_en: str, label_ne: str, sub_ne: str, path: Path):
-    """Locator card or None if the district is unknown / near the disputed border / data unavailable."""
+def map_layout(district_en: str):
+    """Screen geometry of the locator map -> {"near": [(key, [(x, y), ...]), ...], "target": key, "pin": (x, y)},
+    or None if the district is unknown / near the disputed border / data unavailable. Used by map_card and by the
+    animated map in motion.py."""
     try:
         ds = _load()
     except Exception as e:
@@ -94,13 +96,21 @@ def map_card(district_en: str, label_ne: str, sub_ne: str, path: Path):
     def xy(p):
         return ox + (p[0] - x0) * kx * s, oy + (y1 - p[1]) * s
 
+    return {"near": [(k, [xy(p) for p in r]) for k in near for r in ds[k]], "target": tk, "pin": xy((cx, cy))}
+
+
+def map_card(district_en: str, label_ne: str, sub_ne: str, path: Path):
+    """Locator card or None if the district is unknown / near the disputed border / data unavailable."""
+    lay = map_layout(district_en)
+    if not lay:
+        return None
+    tk = lay["target"]
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 28], fill=HI)
-    for k in near:
-        for r in ds[k]:
-            d.polygon([xy(p) for p in r], fill=HI if k == tk else LAND, outline=EDGE if k != tk else (255, 255, 255))
-    tx, ty = xy((cx, cy))
+    for k, ring in lay["near"]:
+        d.polygon(ring, fill=HI if k == tk else LAND, outline=EDGE if k != tk else (255, 255, 255))
+    tx, ty = lay["pin"]
     d.ellipse([tx - 16, ty - 16, tx + 16, ty + 16], fill=(255, 255, 255), outline=HI, width=6)
     d.text((80, 175), "कहाँ?", font=visuals._font(46), fill=HI)
     d.text((80, 240), label_ne or district_en, font=visuals._font(104), fill=TXT)

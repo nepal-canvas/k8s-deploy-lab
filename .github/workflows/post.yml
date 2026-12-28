@@ -15,6 +15,9 @@ on:
       mode:
         description: "publish | draft | dry"
         default: "publish"
+      animations:
+        description: "1 = animated scenes for this run only (test); empty = repository variable ANIMATIONS"
+        required: false
 permissions:
   contents: write
   issues: write   # failure alerts are filed as one open issue (see "Report failure")
@@ -99,6 +102,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'publish' }}
           FB_AI_LABEL: ${{ vars.FB_AI_LABEL || '1' }}       # Meta AI-info self-disclosure (AI voice-over)
           ARTICLE_PHOTOS: ${{ vars.ARTICLE_PHOTOS || '0' }} # 1 = the outlet's own story photo first (copyright risk)
+          ANIMATIONS: ${{ github.event.inputs.animations || vars.ANIMATIONS || '0' }}  # 1 = animated scenes (motion.py)
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION || 'v23.0' }}
         run: python -m pipeline.main
       - name: Release the slot if the pipeline never started (nothing can have been uploaded)

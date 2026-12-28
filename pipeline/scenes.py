@@ -76,7 +76,9 @@ def plan(script: str, headline: str, category: str) -> list[dict]:
                     "person_wiki": s.get("person_wiki", "") if isinstance(s.get("person_wiki"), str) else "",
                     "query_en": s.get("query_en", ""), "source": s.get("source", "stock"), "card": s.get("card", ""),
                     "map": s.get("map", ""), "map_ne": s.get("map_ne", ""), "video_query": s.get("video_query", ""),
-                    "number": s.get("number") if isinstance(s.get("number"), dict) else None})
+                    "number": s.get("number") if isinstance(s.get("number"), dict) else None,
+                    "keyword": s.get("keyword", "") if isinstance(s.get("keyword"), str) else "",
+                    "quote": s.get("quote") if isinstance(s.get("quote"), dict) else None})
     return out
 
 

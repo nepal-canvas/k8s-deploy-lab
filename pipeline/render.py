@@ -97,10 +97,23 @@ def _brand(im):
     im.alpha_composite(_BRAND["png"], (0, 0))
 
 
-def _sub_png(text: str, path: Path, hi: int = -1):
+def _chip(im, label: str):
+    """Story-progress chip, top-right ('राजनीति २/३'): shows how far into the story the viewer is."""
+    d = ImageDraw.Draw(im)
+    f = visuals._font(36)
+    tw = d.textlength(label, font=f)
+    x1, y0 = W - 60, 150
+    d.rounded_rectangle([x1 - tw - 48, y0, x1, y0 + 58], radius=29, fill=(10, 14, 26, 190))
+    d.ellipse([x1 - tw - 32, y0 + 22, x1 - tw - 18, y0 + 36], fill=(220, 20, 60, 255))
+    d.text((x1 - tw - 8, y0 + 4), label, font=f, fill=(255, 255, 255, 235))
+
+
+def _sub_png(text: str, path: Path, hi: int = -1, chip: str = ""):
     """Subtitle phrase in a dark box; word number `hi` is highlighted (karaoke style)."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     _brand(im)
+    if chip:
+        _chip(im, chip)
     if text:
         d = ImageDraw.Draw(im)
         f = visuals._font(62)
@@ -198,21 +211,36 @@ def _phrases(text: str, max_lines: int = 2) -> list[str]:
     return out
 
 
-def _subtitle_track(cues: list[tuple[float, float, str]], total: float, workdir: Path) -> Path:
+def _subtitle_track(cues: list[tuple[float, float, str]], total: float, workdir: Path,
+                    chips: list[tuple[float, float, str]] | None = None) -> Path:
     """Concat-demuxer list of full-frame transparent PNGs: one per spoken word (that word highlighted
-    inside its phrase), timed by character share within the sentence; gaps show only the brand mark."""
-    blank = _sub_png("", workdir / "sub_blank.png")
+    inside its phrase), timed by character share within the sentence; gaps show only the brand mark.
+    chips: optional [(start, end, label)] progress chip shown top-right in that time span."""
+    chips = chips or []
+
+    def chip_at(t):
+        return next((lab for a, b, lab in chips if a <= t + 0.01 < b), "")
+
+    blanks = {}
+
+    def blank_for(t):
+        lab = chip_at(t)
+        if lab not in blanks:
+            blanks[lab] = _sub_png("", workdir / f"sub_blank{len(blanks)}.png", chip=lab)
+        return blanks[lab]
+
+    blank = blank_for(total + 1)   # no chip: the end card and the final hold frame
     items, t, n = [], 0.0, 0
     for start, end, text in cues:
         words_all = text.split()
         chars = sum(len(w) + 1 for w in words_all) or 1
         a = max(start, t)
         if a > t + 0.02:
-            items.append((blank, a - t)); t = a
+            items.append((blank_for(t), a - t)); t = a
         for ph in _phrases(text):
             for k, w in enumerate(ph.split()):
                 b = a + (end - start) * (len(w) + 1) / chars
-                png = _sub_png(ph, workdir / f"sub{n:04d}.png", hi=k); n += 1
+                png = _sub_png(ph, workdir / f"sub{n:04d}.png", hi=k, chip=chip_at(a)); n += 1
                 items.append((png, b - t))
                 t = a = b
     if total > t:
@@ -263,6 +291,13 @@ def _shot_video(src: Path, dur: float, out: Path, start: float = 0.0):
     return out
 
 
+def _shot_anim(src: Path, dur: float, out: Path):
+    """An animated scene clip (motion.py): plays from its start and holds its last frame if the shot is longer."""
+    vf = f"tpad=stop_mode=clone:stop_duration=30,fps={FPS},format=yuv420p"
+    _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-t", f"{dur:.3f}", "-vf", vf] + _enc() + [str(out)])
+    return out
+
+
 def _bed(workdir: Path, length: float, mood: str = "calm") -> tuple[Path, bool]:
     """Background bed -> (path, is_music): a news track for the mood (assets/music/*.mp3 if present, else one of
     MUSIC downloaded now); silence if nothing can be had, so a download problem never stops a Reel."""
@@ -310,8 +345,10 @@ def _scene_spans(scenes, sent_times, sentences, body_end):
 
 def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
           sent_times: list[tuple[float, float]], headline: str, kicker: str, end_card: Path,
-          scenes: list[dict], workdir: Path, out: Path, template: str, punch: str = "", mood: str = "calm") -> Path:
-    """scenes: [{text, card, visuals: [(kind, path, dur, credit)]}] in order."""
+          scenes: list[dict], workdir: Path, out: Path, template: str, punch: str = "", mood: str = "calm",
+          animate: bool = False) -> Path:
+    """scenes: [{text, card, visuals: [(kind, path, dur, credit)], keyword_clip: (path, y) | None}] in order.
+    animate: animated headline, story-progress chip and the scenes' keyword pops (motion.py)."""
     body_end = LEAD + voice_len + TAIL
     spans = _scene_spans(scenes, sent_times, sentences, body_end)
     shots, credits, mi = [], [], random.randrange(4)
@@ -331,6 +368,8 @@ def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
             seg = workdir / f"shot{i:02d}_{j}.mp4"
             if kind == "video":
                 _shot_video(p, sd, seg, start=(j // len(vis)) * sd)
+            elif kind == "anim":
+                _shot_anim(p, sd, seg)
             elif kind == "card":
                 _shot_still(p, sd, seg, "down" if j % 2 else "up", scale=1.04)
             else:  # alternate framing on reuse so a repeated photo reads as a new shot
@@ -346,9 +385,25 @@ def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
 
     total = body_end + OUTRO
     cues = [(LEAD + a, LEAD + b, txt) for (a, b), txt in zip(sent_times, shows)]
-    subs = _subtitle_track(cues, total, workdir)
-    hook = _hook_png(headline, kicker, workdir / "hook.png")
     p0 = PUNCH_SECS if punch else 0.0
+    # the headline stays on the first scene only (it used to run on over the next scene's map or number card)
+    hook_end = max(p0 + 1.2, min(p0 + HOOK_SECS, spans[0][1] - 0.1))
+    chips, kws = [], []
+    if animate:
+        from . import motion
+        lab = (kicker + " ") if kicker else ""
+        chips = [(a, b, f"{lab}{i + 1}/{len(spans)}".translate(motion.DEV)) for i, (a, b) in enumerate(spans)]
+        for sc, (a, b) in zip(scenes, spans):
+            kc = sc.get("keyword_clip")
+            if kc and b - a > 1.2:
+                kws.append((a + 0.15, kc[0], kc[1]))
+    subs = _subtitle_track(cues, total, workdir, chips)
+    if animate:
+        hook = motion.hook_overlay(headline, kicker, workdir / "hook.mov", hook_end, start=p0)
+        hook_in = ["-i", str(hook)]
+    else:
+        hook = _hook_png(headline, kicker, workdir / "hook.png")
+        hook_in = ["-loop", "1", "-framerate", str(FPS), "-t", f"{hook_end:.2f}", "-i", str(hook)]
     pun = _punch_png(punch, workdir / "punch.png")
     bed, is_music = _bed(workdir, total, mood)
     if is_music:   # MUSIC_GAP_DB under the voice's loudness, then ducked under the voice (sidechain key)
@@ -363,19 +418,22 @@ def build(voice: Path, voice_len: float, sentences: list[str], shows: list[str],
         music_chain = f"[4:a]volume={MUSIC_DB}dB,afade=t=in:d=1.0,afade=t=out:st={total - 2.0:.2f}:d=2.0[m];"
     start = random.uniform(2, 20) if is_music else 0.0   # a different part of the track each time
     fc = (f"[1:v]format=rgba[s];[0:v][s]overlay=0:0:eof_action=pass[v1];"
-          f"[2:v]format=rgba,fade=t=in:st={p0:.2f}:d=0.2:alpha=1,fade=t=out:st={p0 + HOOK_SECS - 0.4:.2f}:d=0.4:alpha=1[h];"
+          f"[2:v]format=rgba,fade=t=in:st={p0:.2f}:d=0.2:alpha=1,fade=t=out:st={hook_end - 0.4:.2f}:d=0.4:alpha=1[h];"
           f"[6:v]format=rgba,fade=t=out:st={max(p0 - 0.2, 0):.2f}:d=0.2:alpha=1[pu];"
           f"[v1][h]overlay=0:0:eof_action=pass:enable='gte(t,{p0:.2f})'[v1b];"
           f"[v1b][pu]overlay=0:0:eof_action=pass:enable='lt(t,{max(p0, 0.04):.2f})'[v2];"
-          f"[v2][5:v]overlay=x='-w+w*t/{total:.3f}':y=0:eof_action=pass,format=yuv420p[v];"
+          + "".join(f"[{'v2' if k == 0 else f'k{k - 1}'}][{7 + k}:v]overlay=0:{y}:eof_action=pass[k{k}];"
+                    for k, (_, _, y) in enumerate(kws)) +
+          f"[{f'k{len(kws) - 1}' if kws else 'v2'}][5:v]overlay=x='-w+w*t/{total:.3f}':y=0:eof_action=pass,format=yuv420p[v];"
           + voice_chain + music_chain +
           "[vo][m]amix=inputs=2:duration=first:normalize=0[a]")
     _run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent),
           "-f", "concat", "-safe", "0", "-i", str(subs),
-          "-loop", "1", "-framerate", str(FPS), "-t", f"{p0 + HOOK_SECS:.2f}", "-i", str(hook),
+          *hook_in,
           "-i", str(voice), "-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", str(bed),
           "-f", "lavfi", "-i", f"color=c=0xDC143C:s={W}x10:r={FPS}:d={total:.3f}",
           "-loop", "1", "-framerate", str(FPS), "-t", f"{max(p0, 0.1):.2f}", "-i", str(pun),
+          *[x for t0, path, _ in kws for x in ("-itsoffset", f"{t0:.3f}", "-i", str(path))],
           "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
           "-c:v", "libx264", "-preset", PRESET, "-crf", CRF, "-pix_fmt", "yuv420p", "-r", str(FPS),
           "-g", str(FPS * 2), "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "160k",

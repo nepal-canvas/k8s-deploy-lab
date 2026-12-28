@@ -40,6 +40,10 @@ FB_AI_LABEL = os.getenv("FB_AI_LABEL", "1") == "1"
 # The outlet's own photo for the story as the first picture (repo variable ARTICLE_PHOTOS=1). Off by default: news
 # photos are the outlet's copyright, so a takedown or a strike on the Page is possible.
 ARTICLE_PHOTOS = os.getenv("ARTICLE_PHOTOS", "0") == "1"
+# Animated scenes (motion.py): number counters, district map with a dropping pin, quote cards, keyword pops, the
+# headline appearing word by word and a story-progress chip. Repository variable ANIMATIONS=1, or the post-reel
+# "animations" input for a single test run. Off by default until a sample has been approved.
+ANIMATIONS = os.getenv("ANIMATIONS", "0") == "1"
 
 VOICES = ["ne-NP-HemkalaNeural", "ne-NP-SagarNeural"]
 FONT = ASSETS / "fonts" / "NotoSansDevanagari.ttf"
