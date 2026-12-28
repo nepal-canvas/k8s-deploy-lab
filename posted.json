@@ -5479,14 +5479,6 @@
   }
  },
  {
-  "id": "claim-2026-12-28-1600",
-  "title": "",
-  "slot_key": "2026-12-28-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-28T09:20:27+00:00",
-  "run": "52264920268"
- },
- {
   "id": "3857f0a4c9ec",
   "title": "संसदमा प्रचण्डको प्रश्न : नेपाली शान्ति सैनिक मारिँदा ह*त्यारा देशको नाम लिन सरकार किन डरायो ?",
   "slot_key": "2026-12-28-1500",
@@ -5505,6 +5497,32 @@
   ],
   "scheduled_for": "2026-12-28T15:00:00+05:45",
   "published_at": "2026-12-28T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "a2b59d16b456",
+  "title": "क्युबामा अमेरिकाको आक्रमण, हवानाका सैन्य संरचना ध्वस्त पारेको ट्रम्पको दाबी",
+  "slot_key": "2026-12-28-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-28T09:20:27+00:00",
+  "run": "52264920268",
+  "fb_video_id": "1206267078441969",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "5d7812227ae4",
+   "413e16b1e186",
+   "79994396e17c",
+   "982f938940f5",
+   "4a4ad6d71f85"
+  ],
+  "scheduled_for": "2026-12-28T16:00:00+05:45",
+  "published_at": "2026-12-28T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
