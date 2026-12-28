@@ -277,7 +277,9 @@ def _main():
     art = scenes.article_photo(pack.get("link", ""), pack.get("source", "")) if config.ARTICLE_PHOTOS and story else []
     for i, sc in enumerate(plan):
         print(f"[plan] scene {i}: subject={sc.get('subject', '')!r} wiki={sc.get('wiki_title', '')!r} "
-              f"person={sc.get('person_wiki', '')!r} video={sc.get('video_query', '')!r}")
+              f"person={sc.get('person_wiki', '')!r} video={sc.get('video_query', '')!r} "
+              f"map={sc.get('map', '')!r} number={bool(sc.get('number'))} quote={bool(sc.get('quote'))} "
+              f"keyword={sc.get('keyword', '')!r}")
         est = len(sc.get("text", "")) / 14  # ~14 Devanagari chars per second of speech
         info = []
         try:
