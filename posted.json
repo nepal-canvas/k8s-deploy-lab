@@ -5633,14 +5633,6 @@
   }
  },
  {
-  "id": "claim-2026-12-29-1900",
-  "title": "",
-  "slot_key": "2026-12-29-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-29T12:20:28+00:00",
-  "run": "52519278707"
- },
- {
   "id": "57461a8dc5de",
   "title": "विशेष अधिवेशन अन्त्य गर्न सिफारिस, नियमित अधिवेशन २० गते",
   "slot_key": "2026-12-29-1500",
@@ -5732,6 +5724,32 @@
   ],
   "scheduled_for": "2026-12-29T18:00:00+05:45",
   "published_at": "2026-12-29T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6ff35dd8f0be",
+  "title": "इन्टरपोलको रेड नोटिसमा रहेका चार फरार प्रतिवादी यूएईबाट पक्राउ, नेपाल ल्याइयो",
+  "slot_key": "2026-12-29-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-29T12:20:28+00:00",
+  "run": "52519278707",
+  "fb_video_id": "3016637115360954",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "ecbbf79038a8",
+   "7752c4e5a363",
+   "3de45c99e5bd",
+   "dd3b6e819bec",
+   "18a743d0de96"
+  ],
+  "scheduled_for": "2026-12-29T19:00:00+05:45",
+  "published_at": "2026-12-29T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
