@@ -5636,11 +5636,9 @@
   "id": "claim-2026-12-29-2000",
   "title": "",
   "slot_key": "2026-12-29-2000",
-  "state": "RELEASED",
-  "claimed_at": "2026-12-29T13:20:26+00:00",
-  "run": "52529386557",
-  "released_at": "2026-12-29T13:29:33+00:00",
-  "release_reason": "setup failed before the pipeline started"
+  "state": "CLAIMED",
+  "claimed_at": "2026-12-29T13:50:33+00:00",
+  "run": "52534596089"
  },
  {
   "id": "57461a8dc5de",
