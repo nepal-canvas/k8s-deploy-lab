@@ -5633,11 +5633,27 @@
   }
  },
  {
-  "id": "claim-2026-12-29-1500",
-  "title": "",
+  "id": "57461a8dc5de",
+  "title": "विशेष अधिवेशन अन्त्य गर्न सिफारिस, नियमित अधिवेशन २० गते",
   "slot_key": "2026-12-29-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-29T08:20:32+00:00",
-  "run": "52480596874"
+  "run": "52480596874",
+  "fb_video_id": "1919260172764737",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "70afc41a7b6b",
+   "d78e6dc90055",
+   "c4b530d672c9"
+  ],
+  "scheduled_for": "2026-12-29T15:00:00+05:45",
+  "published_at": "2026-12-29T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
