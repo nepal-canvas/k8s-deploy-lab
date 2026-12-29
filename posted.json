@@ -5633,14 +5633,6 @@
   }
  },
  {
-  "id": "claim-2026-12-29-1600",
-  "title": "",
-  "slot_key": "2026-12-29-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-29T09:20:33+00:00",
-  "run": "52489979956"
- },
- {
   "id": "57461a8dc5de",
   "title": "विशेष अधिवेशन अन्त्य गर्न सिफारिस, नियमित अधिवेशन २० गते",
   "slot_key": "2026-12-29-1500",
@@ -5658,6 +5650,31 @@
   ],
   "scheduled_for": "2026-12-29T15:00:00+05:45",
   "published_at": "2026-12-29T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "4dddbd317a1d",
+  "title": "कालापानी, लिपुलेक र लिम्पियाधुरा नेपालका अभिन्न भूभाग हुन्: अर्थमन्त्री डा. वाग्ले",
+  "slot_key": "2026-12-29-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-29T09:20:33+00:00",
+  "run": "52489979956",
+  "fb_video_id": "1439834159221637",
+  "source": "Gorkhapatra",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "209329a1d6dd",
+   "89e6a49f32d2",
+   "bd17d4777002",
+   "8729cdbe30b9"
+  ],
+  "scheduled_for": "2026-12-29T16:00:00+05:45",
+  "published_at": "2026-12-29T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
