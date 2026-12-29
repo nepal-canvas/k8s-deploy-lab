@@ -5633,14 +5633,6 @@
   }
  },
  {
-  "id": "claim-2026-12-29-2000",
-  "title": "",
-  "slot_key": "2026-12-29-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-29T13:50:33+00:00",
-  "run": "52534596089"
- },
- {
   "id": "57461a8dc5de",
   "title": "विशेष अधिवेशन अन्त्य गर्न सिफारिस, नियमित अधिवेशन २० गते",
   "slot_key": "2026-12-29-1500",
@@ -5758,6 +5750,31 @@
   ],
   "scheduled_for": "2026-12-29T19:00:00+05:45",
   "published_at": "2026-12-29T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6477c8177647",
+  "title": "खप्तड–मार्तडी सडक निर्माणमा ढिलासुस्ती : करोडौँ बजेट फिर्ता हुँदा आयोजना अधुरै",
+  "slot_key": "2026-12-29-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-29T13:50:33+00:00",
+  "run": "52534596089",
+  "fb_video_id": "1779956873495352",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "fac649626e78",
+   "5194a05ec18c",
+   "94c2fbe0e0ae",
+   "12acdf6088eb"
+  ],
+  "scheduled_for": "2026-12-29T20:00:00+05:45",
+  "published_at": "2026-12-29T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
