@@ -11,7 +11,7 @@ key/time/kind to $GITHUB_OUTPUT (or 'none').
 """
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 NPT = timezone(timedelta(hours=5, minutes=45))
@@ -29,6 +29,19 @@ KINDS = {15: "politics", 16: "national", 17: "evening", 18: "national", 19: "pol
 # 6 a day, 15:00-20:00 Nepal (09:15-14:15 UTC). Data (Nov 19): Reels posted 07:00-13:00 and after 21:00 mostly died (<30 plays);
 # 15:00-20:00 gave nearly every 200+ and all the 400-800 breakouts.
 SLOTS = [(h, 0, k) for h, k in KINDS.items()]
+# Content mix from 4 Jan 2027 (owner, Dec 30): 4 news Reels plus one "useful" Reel (a decision, rule, price or result
+# that changes daily life) and one "human" Reel (a real person, a clear outcome), to get more shares.
+# Same hours; only the story type of 18:00 and 20:00 changes.
+MIX_FROM = date(2027, 1, 4)
+KINDS_MIX = {15: "politics", 16: "national", 17: "evening", 18: "useful", 19: "politics", 20: "human"}
+
+
+def slots_on(day):
+    """[(hour, minute, kind)] for a Nepal date: the content mix from MIX_FROM, the old kinds before it."""
+    kinds = KINDS_MIX if day >= MIX_FROM else KINDS
+    return [(h, 0, k) for h, k in kinds.items()]
+
+
 BREAKING_ON = False          # Dec 10 (owner): no extra breaking Reels, 6 a day in total (morning ones got 4-19 plays)
 BREAK_HOURS = range(15, 21)  # if switched back on: only 15:00-20:59 Nepal, the hours that get reach
 BREAK_GAP = 180              # minutes between two breaking Reels
@@ -53,7 +66,7 @@ def due_slot(posted, now=None):
     done = {p.get("slot_key") for p in posted if p.get("slot_key") and p.get("state") != "RELEASED"}
     today = now.astimezone(NPT).date()
     for day in (today - timedelta(days=1), today, today + timedelta(days=1)):
-        for h, m, kind in SLOTS:
+        for h, m, kind in slots_on(day):
             t = datetime(day.year, day.month, day.day, h, m, tzinfo=NPT)
             key = t.strftime("%Y-%m-%d-%H%M")
             delta = (t - now).total_seconds() / 60

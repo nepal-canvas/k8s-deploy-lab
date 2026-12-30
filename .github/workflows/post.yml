@@ -10,7 +10,7 @@ on:
         description: "now = make and post one immediately | slot = prepare the next hourly slot or check for breaking news"
         default: "now"
       slot:
-        description: "story type for 'now': morning | politics | breaking | publicinfo | evening"
+        description: "story type for 'now': politics | national | evening | useful | human | sports | international | breaking"
         required: false
       mode:
         description: "publish | draft | dry"
