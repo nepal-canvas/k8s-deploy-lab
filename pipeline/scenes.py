@@ -31,7 +31,7 @@ BAD = re.compile(r"\.(svg|gif|tif|tiff|pdf|djvu|ogv|webm|png)$|map|flag|logo|coa
 LICENSE_OK = re.compile(r"public domain|cc0|cc[ -]by(?!-nc)(?!-nd)", re.I)
 MIN_W = 1000
 PORTRAIT_MIN_W = 400   # Wikipedia portraits are often small; the person matters more than the resolution
-RECENT_REELS = 60      # ~10 days at 6 Reels a day
+RECENT_REELS = 60      # ~7-10 days of Reels (6 a day until Dec 30, 8 since)
 # Too broad to show anything about a story: these articles' photos were the same few in most Reels.
 GENERIC_WIKI = {"kathmandu", "nepal", "kathmandu valley", "flag of nepal", "economy of nepal", "politics of nepal",
                 "government of nepal", "federal democratic republic of nepal"}

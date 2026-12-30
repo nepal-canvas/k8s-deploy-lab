@@ -18,7 +18,10 @@ NPT = timezone(timedelta(hours=5, minutes=45))
 # Posting slots (Nepal hour -> story type). History, newest first:
 # Dec 10 (owner): 6 a day, 15:00-20:00 only. Dec 5-9: 07:00 and 09:00 Reels got 4-19 plays while 15:00-20:00 got
 # ~200-550, and 9 a day gave no more total plays than 6.
-KINDS = {15: "politics", 16: "national", 17: "evening", 18: "national", 19: "politics", 20: "evening"}
+# Dec 30 (owner): 8 a day. The two extra Reels go INSIDE the 15:00-20:00 window that gets reach (17:30, 19:30),
+# not at 14:00 or 21:00, which died before. Keys are (hour, minute) in Nepal time.
+KINDS = {(15, 0): "politics", (16, 0): "national", (17, 0): "evening", (17, 30): "national",
+         (18, 0): "national", (19, 0): "politics", (19, 30): "evening", (20, 0): "evening"}
 # Dec 3 (owner): 7, 9 and 15-20h. Over Nov 2-Dec 2, 12-14h Reels were the weakest (13h: 4 of 8 under 50 plays).
 # Nov 23 (owner): Reels through the whole Nepal day, first one at 07:00 so the Page has the morning news,
 # while keeping 15:00 and 17:00, which gave the biggest Reels so far.
@@ -28,21 +31,22 @@ KINDS = {15: "politics", 16: "national", 17: "evening", 18: "national", 19: "pol
 # dropped too: 5 Reels a day, 15:00-19:00 only.
 # 6 a day, 15:00-20:00 Nepal (09:15-14:15 UTC). Data (Nov 19): Reels posted 07:00-13:00 and after 21:00 mostly died (<30 plays);
 # 15:00-20:00 gave nearly every 200+ and all the 400-800 breakouts.
-SLOTS = [(h, 0, k) for h, k in KINDS.items()]
+SLOTS = [(h, m, k) for (h, m), k in KINDS.items()]
 # Content mix from 4 Jan 2027 (owner, Dec 30): 4 news Reels plus one "useful" Reel (a decision, rule, price or result
 # that changes daily life) and one "human" Reel (a real person, a clear outcome), to get more shares.
-# Same hours; only the story type of 18:00 and 20:00 changes.
+# Same times; only the story type of 18:00 and 20:00 changes.
 MIX_FROM = date(2027, 1, 4)
-KINDS_MIX = {15: "politics", 16: "national", 17: "evening", 18: "useful", 19: "politics", 20: "human"}
+KINDS_MIX = {(15, 0): "politics", (16, 0): "national", (17, 0): "evening", (17, 30): "national",
+             (18, 0): "useful", (19, 0): "politics", (19, 30): "evening", (20, 0): "human"}
 
 
 def slots_on(day):
     """[(hour, minute, kind)] for a Nepal date: the content mix from MIX_FROM, the old kinds before it."""
     kinds = KINDS_MIX if day >= MIX_FROM else KINDS
-    return [(h, 0, k) for h, k in kinds.items()]
+    return [(h, m, k) for (h, m), k in kinds.items()]
 
 
-BREAKING_ON = False          # Dec 10 (owner): no extra breaking Reels, 6 a day in total (morning ones got 4-19 plays)
+BREAKING_ON = False          # Dec 10 (owner): no extra breaking Reels (8 a day in total since Dec 30) (morning ones got 4-19 plays)
 BREAK_HOURS = range(15, 21)  # if switched back on: only 15:00-20:59 Nepal, the hours that get reach
 BREAK_GAP = 180              # minutes between two breaking Reels
 BREAK_PER_DAY = 1            # breaking Reels under-perform here (43-58 plays): at most 1 a day

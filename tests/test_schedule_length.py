@@ -1,12 +1,19 @@
-"""Posting slots (6 a day, 15:00-20:00 Nepal, no breaking Reels) and the ~15-18 s Reel length settings."""
+"""Posting slots (8 a day, 15:00-20:00 Nepal, no breaking Reels) and the ~15-18 s Reel length settings."""
 from datetime import datetime
 
 from pipeline import main, render, schedule, write
 from pipeline.schedule import NPT
 
 
-def test_six_afternoon_evening_slots():
-    assert [h for h, _, _ in schedule.SLOTS] == [15, 16, 17, 18, 19, 20]
+def test_eight_afternoon_evening_slots():
+    assert [(h, m) for h, m, _ in schedule.SLOTS] == [(15, 0), (16, 0), (17, 0), (17, 30), (18, 0), (19, 0), (19, 30), (20, 0)]
+    assert [(h, m) for h, m, _ in schedule.slots_on(schedule.MIX_FROM)] == [(h, m) for h, m, _ in schedule.SLOTS]
+
+
+def test_half_hour_slot_is_due_and_keyed_by_minute():
+    posted = [{"slot_key": f"2026-12-31-{k}", "state": "SCHEDULED"} for k in ("1600", "1700")]
+    key, t, kind = schedule.due_slot(posted, datetime(2026, 12, 31, 16, 35, tzinfo=NPT))
+    assert key == "2026-12-31-1730" and (t.hour, t.minute) == (17, 30) and kind == "national"
 
 
 def test_no_morning_slot_is_ever_due():
@@ -49,11 +56,11 @@ def test_hashtags_handle_bad_input():
 
 
 def test_content_mix_starts_on_4_january():
-    before = schedule.due_slot([], datetime(2027, 1, 3, 17, 45, tzinfo=NPT))
+    before = schedule.due_slot([{"slot_key": "2027-01-03-1730"}], datetime(2027, 1, 3, 17, 45, tzinfo=NPT))
     assert before[0] == "2027-01-03-1800" and before[2] == "national"
-    useful = schedule.due_slot([], datetime(2027, 1, 4, 17, 45, tzinfo=NPT))
+    useful = schedule.due_slot([{"slot_key": "2027-01-04-1730"}], datetime(2027, 1, 4, 17, 45, tzinfo=NPT))
     assert useful[0] == "2027-01-04-1800" and useful[2] == "useful"
-    human = schedule.due_slot([], datetime(2027, 1, 4, 19, 45, tzinfo=NPT))
+    human = schedule.due_slot([{"slot_key": "2027-01-04-1930"}], datetime(2027, 1, 4, 19, 45, tzinfo=NPT))
     assert human[0] == "2027-01-04-2000" and human[2] == "human"
     assert [k for _, _, k in schedule.slots_on(schedule.MIX_FROM)].count("politics") == 2
 
