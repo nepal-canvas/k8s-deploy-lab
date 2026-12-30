@@ -46,3 +46,20 @@ def test_hashtags_handle_bad_input():
     assert write.hashtags(None) == ["#NepalNews", "#NepalCanvas"]
     # no '#', not a string, too short, and a Page tag written with a space are all dropped
     assert write.hashtags(["no hash", 5, "#a", "#Nepal News"]) == ["#NepalNews", "#NepalCanvas"]
+
+
+def test_content_mix_starts_on_4_january():
+    before = schedule.due_slot([], datetime(2027, 1, 3, 17, 45, tzinfo=NPT))
+    assert before[0] == "2027-01-03-1800" and before[2] == "national"
+    useful = schedule.due_slot([], datetime(2027, 1, 4, 17, 45, tzinfo=NPT))
+    assert useful[0] == "2027-01-04-1800" and useful[2] == "useful"
+    human = schedule.due_slot([], datetime(2027, 1, 4, 19, 45, tzinfo=NPT))
+    assert human[0] == "2027-01-04-2000" and human[2] == "human"
+    assert [k for _, _, k in schedule.slots_on(schedule.MIX_FROM)].count("politics") == 2
+
+
+def test_mix_slots_have_scorer_preferences():
+    from pipeline import config
+    for kind in set(schedule.KINDS_MIX.values()) | set(schedule.KINDS.values()):
+        assert kind in config.SLOTS
+    assert "useful" in config.prompt("score") and "human" in config.prompt("score")
