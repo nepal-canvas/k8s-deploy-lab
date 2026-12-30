@@ -61,6 +61,8 @@ SLOTS = {
     "sports":     {"prefer": ["sports"],                 "fallback": "any"},
     "national":   {"prefer": ["national", "economy", "news"], "fallback": "any"},
     "international": {"prefer": ["international"],       "fallback": "any"},
+    "useful":     {"prefer": ["useful", "publicinfo", "economy"], "fallback": "any"},  # a change in daily life (prompts/score.txt)
+    "human":      {"prefer": ["human", "national"],      "fallback": "any"},           # real people, a clear outcome
 }
 
 
