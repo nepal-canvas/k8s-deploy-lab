@@ -5782,14 +5782,6 @@
   }
  },
  {
-  "id": "claim-2026-12-30-1700",
-  "title": "",
-  "slot_key": "2026-12-30-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-30T10:20:26+00:00",
-  "run": "52729651922"
- },
- {
   "id": "ce09b79d0b07",
   "title": "अब अस्थायी बसोबास भएकै वडाबाट घटना दर्ता गर्न सकिने, गृहमन्त्रीले भने- सर्वसाधारणलाई ठूलो राहत",
   "slot_key": "2026-12-30-1500",
@@ -5834,6 +5826,32 @@
   ],
   "scheduled_for": "2026-12-30T16:00:00+05:45",
   "published_at": "2026-12-30T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "283f1bae3194",
+  "title": "भन्सार बदनाम अड्डा हो भन्ने धारणालाई बदल्न चाहन्छौँ :  अर्थमन्त्री",
+  "slot_key": "2026-12-30-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-30T10:20:26+00:00",
+  "run": "52729651922",
+  "fb_video_id": "1970510031024659",
+  "source": "Ratopati",
+  "follow_up": false,
+  "slot": "top",
+  "media": [
+   "3925780d0079",
+   "b34265e2b4de",
+   "f1750fc51302",
+   "2aaf3f2578d1",
+   "5221bfb846f8"
+  ],
+  "scheduled_for": "2026-12-30T17:00:00+05:45",
+  "published_at": "2026-12-30T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
