@@ -5782,14 +5782,6 @@
   }
  },
  {
-  "id": "claim-2026-12-30-2000",
-  "title": "",
-  "slot_key": "2026-12-30-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-30T13:50:25+00:00",
-  "run": "52763533698"
- },
- {
   "id": "ce09b79d0b07",
   "title": "अब अस्थायी बसोबास भएकै वडाबाट घटना दर्ता गर्न सकिने, गृहमन्त्रीले भने- सर्वसाधारणलाई ठूलो राहत",
   "slot_key": "2026-12-30-1500",
@@ -5911,6 +5903,32 @@
   ],
   "scheduled_for": "2026-12-30T19:00:00+05:45",
   "published_at": "2026-12-30T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "18d43233d14d",
+  "title": "५५ करोडभन्दा बढीको क्रिप्टोकरेन्सी कारोबार गरेको आरोपमा दुई जना पक्राउ",
+  "slot_key": "2026-12-30-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-30T13:50:25+00:00",
+  "run": "52763533698",
+  "fb_video_id": "1704280701070292",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "trending",
+  "media": [
+   "4803b245d10e",
+   "a05be1658da5",
+   "7591a19a6920",
+   "4978bcfc5b3a",
+   "c4e38bf63123"
+  ],
+  "scheduled_for": "2026-12-30T20:00:00+05:45",
+  "published_at": "2026-12-30T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
