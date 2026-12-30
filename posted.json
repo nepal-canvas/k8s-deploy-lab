@@ -5782,14 +5782,6 @@
   }
  },
  {
-  "id": "claim-2026-12-30-1800",
-  "title": "",
-  "slot_key": "2026-12-30-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-30T11:20:25+00:00",
-  "run": "52739250530"
- },
- {
   "id": "ce09b79d0b07",
   "title": "अब अस्थायी बसोबास भएकै वडाबाट घटना दर्ता गर्न सकिने, गृहमन्त्रीले भने- सर्वसाधारणलाई ठूलो राहत",
   "slot_key": "2026-12-30-1500",
@@ -5860,6 +5852,31 @@
   ],
   "scheduled_for": "2026-12-30T17:00:00+05:45",
   "published_at": "2026-12-30T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "450685f3c737",
+  "title": "बाढीपीडितले २१ अर्ब उठेको सुने, तर राहत पाएनन् : सभापति पौडेल",
+  "slot_key": "2026-12-30-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-30T11:20:25+00:00",
+  "run": "52739250530",
+  "fb_video_id": "1514615694108934",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "382c8cb2b7c7",
+   "a01cf48f0d4b",
+   "13cebd77cc11",
+   "2320ec308b96"
+  ],
+  "scheduled_for": "2026-12-30T18:00:00+05:45",
+  "published_at": "2026-12-30T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
