@@ -5962,14 +5962,6 @@
   }
  },
  {
-  "id": "claim-2026-12-31-1500",
-  "title": "",
-  "slot_key": "2026-12-31-1500",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-31T08:50:26+00:00",
-  "run": "52934456253"
- },
- {
   "id": "9228ede5d056",
   "title": "२७ चिनियाँ नागरिक ६ वर्ष नेपाल आउन नपाउने, अध्यागमनले गर्‍यो निष्काशन",
   "slot_key": "2026-12-31-1100",
@@ -5987,6 +5979,30 @@
   ],
   "scheduled_for": "2026-12-31T11:00:00+05:45",
   "published_at": "2026-12-31T11:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "84bd38e758a5",
+  "title": "सरकारलाई समितिको निर्देशन : सुनकोसी–मरिण डाइभर्सन आयोजनाको ठेक्का प्रक्रिया एक महिनाभित्र सुरु गर्नू",
+  "slot_key": "2026-12-31-1500",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-31T08:50:26+00:00",
+  "run": "52934456253",
+  "fb_video_id": "1948032722855617",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "47576428dc2b",
+   "4799fe826df1",
+   "f0434d0b5511"
+  ],
+  "scheduled_for": "2026-12-31T15:00:00+05:45",
+  "published_at": "2026-12-31T15:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
