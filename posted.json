@@ -5962,14 +5962,6 @@
   }
  },
  {
-  "id": "claim-2026-12-31-1700",
-  "title": "",
-  "slot_key": "2026-12-31-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-31T10:20:27+00:00",
-  "run": "52947002093"
- },
- {
   "id": "9228ede5d056",
   "title": "२७ चिनियाँ नागरिक ६ वर्ष नेपाल आउन नपाउने, अध्यागमनले गर्‍यो निष्काशन",
   "slot_key": "2026-12-31-1100",
@@ -6036,6 +6028,31 @@
   ],
   "scheduled_for": "2026-12-31T16:00:00+05:45",
   "published_at": "2026-12-31T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "3213e6a105a7",
+  "title": "विपद् व्यवस्थापनमा सरकारका १७ निर्णय : ५ अर्बका उपकरण खरिददेखि २ हजार ५०० अस्थायी आवास निर्माणसम्म",
+  "slot_key": "2026-12-31-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-31T10:20:27+00:00",
+  "run": "52947002093",
+  "fb_video_id": "1882114452977356",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "top",
+  "media": [
+   "47d48e71e92a",
+   "f9cff7a17ce7",
+   "0b2367f16042",
+   "20417c4241c9"
+  ],
+  "scheduled_for": "2026-12-31T17:00:00+05:45",
+  "published_at": "2026-12-31T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
