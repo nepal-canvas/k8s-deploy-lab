@@ -5936,11 +5936,29 @@
   }
  },
  {
-  "id": "claim-2026-12-31-0800",
-  "title": "",
+  "id": "7aebb8ccd040",
+  "title": "रुस–युक्रेनबीच दोस्रो चरणको ४८ घण्टे युद्धविराम लागू",
   "slot_key": "2026-12-31-0800",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2026-12-31T01:20:25+00:00",
-  "run": "52877769224"
+  "run": "52877769224",
+  "fb_video_id": "3836560309835464",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "top",
+  "media": [
+   "69287b4f89d8",
+   "aace2a4c791f",
+   "e41b7c1b1656",
+   "65385097638c",
+   "8874900f0c0c"
+  ],
+  "scheduled_for": "2026-12-31T08:00:00+05:45",
+  "published_at": "2026-12-31T08:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
