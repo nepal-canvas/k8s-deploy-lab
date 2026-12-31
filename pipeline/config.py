@@ -61,8 +61,8 @@ SLOTS = {
     "sports":     {"prefer": ["sports"],                 "fallback": "any"},
     "national":   {"prefer": ["national", "economy", "news"], "fallback": "any"},
     "international": {"prefer": ["international"],       "fallback": "any"},
-    "top":        {"prefer": ["news", "politics", "national"], "fallback": "any"},     # the biggest story of the moment
-    "trending":   {"prefer": ["trending", "news", "politics"], "fallback": "any"},     # what Nepal is talking about now
+    "useful":     {"prefer": ["useful", "publicinfo", "economy"], "fallback": "any"},  # a change in daily life (prompts/score.txt)
+    "human":      {"prefer": ["human", "national"],      "fallback": "any"},           # real people, a clear outcome
 }
 
 
