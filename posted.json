@@ -5936,14 +5936,6 @@
   }
  },
  {
-  "id": "claim-2026-12-31-1100",
-  "title": "",
-  "slot_key": "2026-12-31-1100",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-31T04:20:25+00:00",
-  "run": "52900478480"
- },
- {
   "id": "7aebb8ccd040",
   "title": "रुस–युक्रेनबीच दोस्रो चरणको ४८ घण्टे युद्धविराम लागू",
   "slot_key": "2026-12-31-0800",
@@ -5963,6 +5955,30 @@
   ],
   "scheduled_for": "2026-12-31T08:00:00+05:45",
   "published_at": "2026-12-31T08:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "9228ede5d056",
+  "title": "२७ चिनियाँ नागरिक ६ वर्ष नेपाल आउन नपाउने, अध्यागमनले गर्‍यो निष्काशन",
+  "slot_key": "2026-12-31-1100",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-31T04:20:25+00:00",
+  "run": "52900478480",
+  "fb_video_id": "1163387779876570",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "c953319f56be",
+   "53a2a477b51c",
+   "63fa3857ee1f"
+  ],
+  "scheduled_for": "2026-12-31T11:00:00+05:45",
+  "published_at": "2026-12-31T11:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
