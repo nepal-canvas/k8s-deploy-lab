@@ -5986,14 +5986,6 @@
   }
  },
  {
-  "id": "claim-2026-12-31-1800",
-  "title": "",
-  "slot_key": "2026-12-31-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-31T11:20:25+00:00",
-  "run": "52955317835"
- },
- {
   "id": "84bd38e758a5",
   "title": "सरकारलाई समितिको निर्देशन : सुनकोसी–मरिण डाइभर्सन आयोजनाको ठेक्का प्रक्रिया एक महिनाभित्र सुरु गर्नू",
   "slot_key": "2026-12-31-1500",
@@ -6061,6 +6053,33 @@
   ],
   "scheduled_for": "2026-12-31T17:00:00+05:45",
   "published_at": "2026-12-31T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "6e0b8b3a46d6",
+  "title": "फास्ट ट्र्याक निर्माणमा ढिलाइको मुख्य जिम्मेवार राजनीतिक नेतृत्व हो : मन्त्री लम्साल",
+  "slot_key": "2026-12-31-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-31T11:20:25+00:00",
+  "run": "52955317835",
+  "fb_video_id": "1750083159819218",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "50919caf126d",
+   "a732676a345e",
+   "b41c6622549e",
+   "19e5db96891b",
+   "3f36b8e98cb5",
+   "7629312cdb2a"
+  ],
+  "scheduled_for": "2026-12-31T18:00:00+05:45",
+  "published_at": "2026-12-31T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
