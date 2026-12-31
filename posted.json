@@ -5986,14 +5986,6 @@
   }
  },
  {
-  "id": "claim-2026-12-31-1900",
-  "title": "",
-  "slot_key": "2026-12-31-1900",
-  "state": "CLAIMED",
-  "claimed_at": "2026-12-31T12:20:27+00:00",
-  "run": "52963517857"
- },
- {
   "id": "84bd38e758a5",
   "title": "सरकारलाई समितिको निर्देशन : सुनकोसी–मरिण डाइभर्सन आयोजनाको ठेक्का प्रक्रिया एक महिनाभित्र सुरु गर्नू",
   "slot_key": "2026-12-31-1500",
@@ -6088,6 +6080,33 @@
   ],
   "scheduled_for": "2026-12-31T18:00:00+05:45",
   "published_at": "2026-12-31T18:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "33383c73eb10",
+  "title": "दोस्रो भ्रष्टाचार मुद्दाको बयानका लागि विशेष अदालत हाजिर भए पूर्वप्रधानमन्त्री नेपाल",
+  "slot_key": "2026-12-31-1900",
+  "state": "SCHEDULED",
+  "claimed_at": "2026-12-31T12:20:27+00:00",
+  "run": "52963517857",
+  "fb_video_id": "1181899074442646",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "02fb997912ce",
+   "4f4610a94843",
+   "60bf10c04763",
+   "188252785cc8",
+   "15e69dcc66d8",
+   "aa1ed42de7fb"
+  ],
+  "scheduled_for": "2026-12-31T19:00:00+05:45",
+  "published_at": "2026-12-31T19:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
