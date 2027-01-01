@@ -6139,14 +6139,6 @@
   }
  },
  {
-  "id": "claim-2027-01-01-1600",
-  "title": "",
-  "slot_key": "2027-01-01-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-01T09:20:30+00:00",
-  "run": "53118526553"
- },
- {
   "id": "352422200a6a",
   "title": "स्वास्थ्य विज्ञान प्रतिष्ठानको सभाको अध्यक्षता प्रधानमन्त्रीले होइन, स्वास्थ्यमन्त्रीले गर्नुपर्छ : तोषिमा कार्की",
   "slot_key": "2027-01-01-1500",
@@ -6166,6 +6158,31 @@
   ],
   "scheduled_for": "2027-01-01T15:00:00+05:45",
   "published_at": "2027-01-01T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "aa488c7be0c9",
+  "title": "जेनजी आन्दोलनमा फरार कैदी पक्राउ",
+  "slot_key": "2027-01-01-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-01T09:20:30+00:00",
+  "run": "53118526553",
+  "fb_video_id": "3757946214381792",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "63574b08d99f",
+   "2dfbe46e4619",
+   "b8f6ce443628",
+   "4cf1957bb924"
+  ],
+  "scheduled_for": "2027-01-01T16:00:00+05:45",
+  "published_at": "2027-01-01T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
