@@ -6139,14 +6139,6 @@
   }
  },
  {
-  "id": "claim-2027-01-01-1800",
-  "title": "",
-  "slot_key": "2027-01-01-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-01T11:20:30+00:00",
-  "run": "53131172458"
- },
- {
   "id": "352422200a6a",
   "title": "स्वास्थ्य विज्ञान प्रतिष्ठानको सभाको अध्यक्षता प्रधानमन्त्रीले होइन, स्वास्थ्यमन्त्रीले गर्नुपर्छ : तोषिमा कार्की",
   "slot_key": "2027-01-01-1500",
@@ -6241,6 +6233,33 @@
   ],
   "scheduled_for": "2027-01-01T17:30:00+05:45",
   "published_at": "2027-01-01T17:30:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "2faba802865f",
+  "title": "विपद् व्यवस्थापनका लागि प्रधानमन्त्रीकै नेतृत्वमा शक्तिशाली प्राधिकरण बनाउनुपर्छः सांसद खरेल",
+  "slot_key": "2027-01-01-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-01T11:20:30+00:00",
+  "run": "53131172458",
+  "fb_video_id": "2640323786435865",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "709c3dccc7f4",
+   "960bb7045b0b",
+   "7da0cf1efc7d",
+   "b9fcb2652702",
+   "dee389979dad",
+   "27aebac21a81"
+  ],
+  "scheduled_for": "2027-01-01T18:00:00+05:45",
+  "published_at": "2027-01-01T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
