@@ -6139,14 +6139,6 @@
   }
  },
  {
-  "id": "claim-2027-01-01-1930",
-  "title": "",
-  "slot_key": "2027-01-01-1930",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-01T12:50:25+00:00",
-  "run": "53140888181"
- },
- {
   "id": "352422200a6a",
   "title": "स्वास्थ्य विज्ञान प्रतिष्ठानको सभाको अध्यक्षता प्रधानमन्त्रीले होइन, स्वास्थ्यमन्त्रीले गर्नुपर्छ : तोषिमा कार्की",
   "slot_key": "2027-01-01-1500",
@@ -6293,6 +6285,33 @@
   ],
   "scheduled_for": "2027-01-01T19:00:00+05:45",
   "published_at": "2027-01-01T19:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "3e0ccf3ba876",
+  "title": "बाढीको भग्नावशेष हटाउँदा त्रिशूली बजारमा एक जनाको श’व फेला",
+  "slot_key": "2027-01-01-1930",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-01T12:50:25+00:00",
+  "run": "53140888181",
+  "fb_video_id": "1729116365223610",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "1e8b1ba07a37",
+   "0263b25acddc",
+   "1de2447f10ec",
+   "abbe88f1809e",
+   "2c1717c818b8",
+   "97dae4eaed50"
+  ],
+  "scheduled_for": "2027-01-01T19:30:00+05:45",
+  "published_at": "2027-01-01T19:30:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
