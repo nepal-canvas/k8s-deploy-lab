@@ -6139,14 +6139,6 @@
   }
  },
  {
-  "id": "claim-2027-01-01-2000",
-  "title": "",
-  "slot_key": "2027-01-01-2000",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-01T13:20:30+00:00",
-  "run": "53144208816"
- },
- {
   "id": "352422200a6a",
   "title": "स्वास्थ्य विज्ञान प्रतिष्ठानको सभाको अध्यक्षता प्रधानमन्त्रीले होइन, स्वास्थ्यमन्त्रीले गर्नुपर्छ : तोषिमा कार्की",
   "slot_key": "2027-01-01-1500",
@@ -6320,6 +6312,32 @@
   ],
   "scheduled_for": "2027-01-01T19:30:00+05:45",
   "published_at": "2027-01-01T19:30:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "ddc36c30c058",
+  "title": "विद्यालयबाट बेपत्ता भएका ७ वर्षीय बालकको २२ दिनपछि शव फेला",
+  "slot_key": "2027-01-01-2000",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-01T13:20:30+00:00",
+  "run": "53144208816",
+  "fb_video_id": "1195777813049098",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "829b8285cd58",
+   "f60b350c414c",
+   "f856a3f34e28",
+   "230e09bb89a5",
+   "ce8e17a80116"
+  ],
+  "scheduled_for": "2027-01-01T20:00:00+05:45",
+  "published_at": "2027-01-01T20:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
