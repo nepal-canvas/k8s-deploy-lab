@@ -6139,11 +6139,29 @@
   }
  },
  {
-  "id": "claim-2027-01-01-1500",
-  "title": "",
+  "id": "352422200a6a",
+  "title": "स्वास्थ्य विज्ञान प्रतिष्ठानको सभाको अध्यक्षता प्रधानमन्त्रीले होइन, स्वास्थ्यमन्त्रीले गर्नुपर्छ : तोषिमा कार्की",
   "slot_key": "2027-01-01-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2027-01-01T08:20:29+00:00",
-  "run": "53112310903"
+  "run": "53112310903",
+  "fb_video_id": "1898576534477621",
+  "source": "Image Khabar",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "998c93af8587",
+   "963ed2c3fdc3",
+   "76975b65efdf",
+   "aad1bc822484",
+   "86dd29d32437"
+  ],
+  "scheduled_for": "2027-01-01T15:00:00+05:45",
+  "published_at": "2027-01-01T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
