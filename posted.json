@@ -6382,7 +6382,7 @@
   "id": "claim-2027-01-02-2000",
   "title": "",
   "slot_key": "2027-01-02-2000",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2027-01-02T14:50:27+00:00",
   "run": "53313144410"
  },
