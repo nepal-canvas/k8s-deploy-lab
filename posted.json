@@ -6345,14 +6345,6 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1730",
-  "title": "",
-  "slot_key": "2027-01-02-1730",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-02T11:20:27+00:00",
-  "run": "53290117308"
- },
- {
   "id": "32e34ef714dd",
   "title": "मध्यपूर्वमा रहेका नेपालीको सुरक्षाका लागि कांग्रेसका पाँचबुँदे माग",
   "slot_key": "2027-01-02-1500",
@@ -6423,6 +6415,31 @@
   ],
   "scheduled_for": "2027-01-02T17:00:00+05:45",
   "published_at": "2027-01-02T17:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "a3419b9f3b34",
+  "title": "अरु देशमा पनि फैलिँदै युद्ध, इरानी आक्रमणमा परी कुवेतमा ३ जनाको मृत्यु",
+  "slot_key": "2027-01-02-1730",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-02T11:20:27+00:00",
+  "run": "53290117308",
+  "fb_video_id": "2373932673459004",
+  "source": "Lokaantar",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "c9919005ef7b",
+   "93770b3a2920",
+   "477e0cbe462d",
+   "37279fb2bc1a"
+  ],
+  "scheduled_for": "2027-01-02T17:30:00+05:45",
+  "published_at": "2027-01-02T17:30:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
