@@ -1,0 +1,120 @@
+{
+ "label": "first cut",
+ "length_s": 484.3,
+ "shots": 30,
+ "avg_shot_s": 16.1,
+ "median_shot_s": 13.6,
+ "max_shot_s": 65.5,
+ "longest_shot_at": "0:13",
+ "shots_over_7s": 23,
+ "shot_starts": [
+  0.0,
+  10.33,
+  13.87,
+  79.4,
+  82.27,
+  104.33,
+  134.47,
+  149.13,
+  162.93,
+  178.6,
+  197.47,
+  206.67,
+  218.4,
+  227.6,
+  245.0,
+  251.33,
+  281.87,
+  322.2,
+  333.87,
+  350.87,
+  355.73,
+  356.73,
+  357.73,
+  366.0,
+  373.4,
+  403.27,
+  431.27,
+  449.07,
+  462.4,
+  478.4
+ ],
+ "motion_score": 3.26,
+ "motion_by_minute": [
+  0.89,
+  4.55,
+  2.06,
+  3.32,
+  2.83,
+  3.52,
+  3.5,
+  6.21,
+  0.0
+ ],
+ "brightness_mean": 37.7,
+ "near_black_share": 0.196,
+ "frozen": [
+  {
+   "at": "0:56",
+   "seconds": 2.0
+  },
+  {
+   "at": "1:53",
+   "seconds": 6.0
+  },
+  {
+   "at": "1:59",
+   "seconds": 2.5
+  },
+  {
+   "at": "3:35",
+   "seconds": 2.5
+  },
+  {
+   "at": "5:02",
+   "seconds": 3.5
+  },
+  {
+   "at": "5:06",
+   "seconds": 2.0
+  },
+  {
+   "at": "5:14",
+   "seconds": 2.5
+  },
+  {
+   "at": "6:17",
+   "seconds": 3.5
+  },
+  {
+   "at": "6:21",
+   "seconds": 2.5
+  },
+  {
+   "at": "6:24",
+   "seconds": 4.0
+  },
+  {
+   "at": "6:29",
+   "seconds": 2.0
+  },
+  {
+   "at": "7:58",
+   "seconds": 5.5
+  }
+ ],
+ "loudness_lufs": -16.4,
+ "loudness_range": 3.8,
+ "true_peak_db": -4.5,
+ "pauses_over_0_7s": 1,
+ "longest_pause_s": 1.41,
+ "wpm": 112,
+ "targets_missed": [
+  "average shot 16.1 s (target 3-5)",
+  "longest shot 65.5 s at 0:13 (target 7)",
+  "motion score 3.26 (target 6 or more)",
+  "speaking speed 112 words a minute (target 125-135)",
+  "20% of the time is near black",
+  "12 frozen stretch(es) of 2 s or more"
+ ]
+}

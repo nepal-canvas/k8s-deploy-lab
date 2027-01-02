@@ -1,0 +1,66 @@
+{
+ "model": "gemini-3.5-flash",
+ "summary": "The explainer video suffers from severe stock footage mismatches throughout, including ducks in a puddle, Mount Fuji representing Mount Everest, a cat playing with a toy during corporate acquisition commentary, and the flag of India displayed during a discussion on Nepal's telecom regulator. The audio narration and editing rhythm are otherwise clear, but the visual selection heavily degrades the credibility of the video.",
+ "scores": {
+  "picture_match": 1,
+  "voice_naturalness": 4,
+  "pace": 4,
+  "visual_quality": 3
+ },
+ "issues": [
+  {
+   "start": "01:22",
+   "end": "01:43",
+   "type": "picture_mismatch",
+   "said": "A new competitor Spice Nepal introduced Mero Mobile service",
+   "shown": "Ducks splashing and paddling in a muddy puddle",
+   "problem": "Footage of ducks in a mud puddle is completely unrelated to the entry of a new mobile network operator.",
+   "severity": 3
+  },
+  {
+   "start": "02:14",
+   "end": "02:28",
+   "type": "picture_mismatch",
+   "said": "Ncell expanded 3G coverage to the Mount Everest region",
+   "shown": "Mount Fuji in Japan reflected in Lake Kawaguchiko",
+   "problem": "Mount Fuji is shown on screen while the narration specifically discusses Mount Everest and the Everest region of Nepal.",
+   "severity": 3
+  },
+  {
+   "start": "02:59",
+   "end": "03:16",
+   "type": "picture_mismatch",
+   "said": "Competitors like United Telecom, Hello Mobile, and Smart Cell lost their telecom licenses",
+   "shown": "Aerial footage of a combine harvester harvesting wheat in a field",
+   "problem": "Agricultural field harvesting visuals have no thematic connection to corporate telecom license revocations.",
+   "severity": 2
+  },
+  {
+   "start": "04:42",
+   "end": "04:51",
+   "type": "picture_mismatch",
+   "said": "Axiata took the tax dispute to an international tribunal",
+   "shown": "A woman organizing paper folders inside an elementary school classroom",
+   "problem": "An elementary classroom setting is inappropriate context for international legal arbitration.",
+   "severity": 2
+  },
+  {
+   "start": "05:17",
+   "end": "05:21",
+   "type": "picture_mismatch",
+   "said": "An 80 percent stake was sold for 50 million dollars to Satish Lal Acharya",
+   "shown": "A domestic cat playing with a plastic toy on the floor",
+   "problem": "B-roll of a cat playing with a toy is shown during commentary on a major international telecom buy-out.",
+   "severity": 3
+  },
+  {
+   "start": "06:43",
+   "end": "06:56",
+   "type": "picture_mismatch",
+   "said": "Nepal's regulator has not yet recognized Ncell's new owner",
+   "shown": "The national flag of India waving on a flagpole",
+   "problem": "The national flag of India is shown when discussing Nepalese government regulations and Nepalese telecom operations.",
+   "severity": 3
+  }
+ ]
+}
