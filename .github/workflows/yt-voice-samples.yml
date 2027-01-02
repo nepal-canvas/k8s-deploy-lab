@@ -1,0 +1,31 @@
+name: yt-voice-samples
+# Long-form YouTube channel: make male narrator samples from explained/voice_sample.txt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: |
+          for i in 1 2; do timeout 180 sudo apt-get install -y -qq ffmpeg >/dev/null && break; sudo apt-get update -qq; done
+      - run: pip install -q requests edge-tts
+      - name: Make samples
+        env:
+          GEMINI_API_KEY_YT: ${{ secrets.GEMINI_API_KEY_YT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/yt_voice_samples.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: voice-samples
+          path: |
+            out/voices/*.mp3
+          retention-days: 14
