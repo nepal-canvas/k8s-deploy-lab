@@ -6345,14 +6345,6 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1700",
-  "title": "",
-  "slot_key": "2027-01-02-1700",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-02T10:50:25+00:00",
-  "run": "53286964441"
- },
- {
   "id": "32e34ef714dd",
   "title": "मध्यपूर्वमा रहेका नेपालीको सुरक्षाका लागि कांग्रेसका पाँचबुँदे माग",
   "slot_key": "2027-01-02-1500",
@@ -6397,6 +6389,32 @@
   ],
   "scheduled_for": "2027-01-02T16:00:00+05:45",
   "published_at": "2027-01-02T16:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "8c80e48c6ba7",
+  "title": "अमेरिका–इजरायलको आक्रमणबाट इरानमा २२ जनाको मृत्यु, ९५ भन्दा बढी घाइते",
+  "slot_key": "2027-01-02-1700",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-02T10:50:25+00:00",
+  "run": "53286964441",
+  "fb_video_id": "30326441610376199",
+  "source": "Onlinekhabar",
+  "follow_up": false,
+  "slot": "evening",
+  "media": [
+   "5185418f349b",
+   "85336a144dfb",
+   "d2636c08f155",
+   "aba3c9c51f22",
+   "c4620d72351e"
+  ],
+  "scheduled_for": "2027-01-02T17:00:00+05:45",
+  "published_at": "2027-01-02T17:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
