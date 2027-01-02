@@ -6345,12 +6345,30 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1900",
-  "title": "",
+  "id": "6a710e041dcd",
+  "title": "साउदी अरेबियाको रियादमा क्षेप्यास्त्र आक्रमणबाट १२ जनाको मृत्यु, १३ जना घाइते",
   "slot_key": "2027-01-02-1900",
-  "state": "CLAIMED",
+  "state": "PUBLISHED",
   "claimed_at": "2027-01-02T13:50:31+00:00",
-  "run": "53306303783"
+  "run": "53306303783",
+  "fb_video_id": "1881430663182045",
+  "source": "Ratopati",
+  "follow_up": true,
+  "slot": "politics",
+  "media": [
+   "fe69b20dbbdb",
+   "8e58f55314c0",
+   "b2b71011b5e3",
+   "305265d4264b",
+   "d73c8b6d7794"
+  ],
+  "scheduled_for": null,
+  "published_at": "2027-01-02T13:53:53.687868+00:00",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  },
  {
   "id": "32e34ef714dd",
