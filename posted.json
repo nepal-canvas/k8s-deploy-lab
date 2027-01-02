@@ -6343,5 +6343,13 @@
    "publishing": "complete",
    "ai_label": true
   }
+ },
+ {
+  "id": "claim-2027-01-02-1500",
+  "title": "",
+  "slot_key": "2027-01-02-1500",
+  "state": "CLAIMED",
+  "claimed_at": "2027-01-02T08:20:30+00:00",
+  "run": "53271471607"
  }
 ]
