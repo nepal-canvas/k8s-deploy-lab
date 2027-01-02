@@ -26,5 +26,6 @@ jobs:
         if: always()
         with:
           name: voice-samples
-          path: out/voices/*.mp3
+          path: |
+            out/voices/*.mp3
           retention-days: 14
