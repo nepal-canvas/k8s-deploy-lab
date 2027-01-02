@@ -18,19 +18,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from pipeline.motion import NUM, _counting, ease_back, ease_out
 
-from .plan import Cue, Paragraph
+from .plan import Cue
 
 W, H, FPS = 1920, 1080, 30
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = Path(os.getenv("LONGFORM_FONTS", ROOT / "assets" / "fonts"))
-NAVY, NAVY2 = (8, 12, 30), (20, 28, 58)
+NAVY, NAVY2 = (18, 28, 62), (34, 50, 104)      # brighter than the first cut
 GOLD, RED, WHITE, GREY = (255, 199, 44), (228, 30, 38), (255, 255, 255), (170, 178, 196)
 PURPLE, BLUE = (125, 40, 190), (20, 95, 210)
 LAND, EDGE = (38, 48, 78), (70, 84, 120)
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 COUNTABLE = re.compile(r"[0-9][0-9.,]*(?=[ %]|$)")
 CHAPTERS = 8
-CARD = 2.4            # seconds of chapter card at the start of a chapter
+CARD = 1.6            # seconds of chapter card at the start of a chapter
 POP = 0.35            # seconds a word takes to pop in
 
 
@@ -257,16 +257,6 @@ def draw_cue(canvas: Image.Image, cue: Cue, t: float, dur: float, top: bool):
                      0.75 + 0.25 * pop, fade)
 
 
-def cue_windows(p: Paragraph, dur: float, lead: float) -> list[tuple[Cue, float, float]]:
-    """Spread a paragraph's on-screen words across it; each stays up to 4.5 s."""
-    cues = p.overlays
-    if not cues:
-        return []
-    span = max(dur - lead, 0.8)
-    step = span / len(cues)
-    return [(c, lead + i * step, min(step - 0.15, 4.5)) for i, c in enumerate(cues)]
-
-
 # ---------- full-screen graphics (opaque) ----------
 
 @lru_cache(maxsize=1)
@@ -314,6 +304,8 @@ def world_base(highlight: tuple[str, ...]) -> tuple[Image.Image, list[tuple[floa
     centres = []
     for f in world_features():
         name = f["properties"]["name"]
+        if name == "Nepal":            # drawn below from the official 2020 map instead
+            continue
         hot = name in names
         pts_all = []
         for ring in _rings(f["geometry"]):
@@ -324,6 +316,10 @@ def world_base(highlight: tuple[str, ...]) -> tuple[Image.Image, list[tuple[floa
         if hot and pts_all:
             xs, ys = zip(*pts_all)
             centres.append(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
+    feats = json.loads((ROOT / "assets" / "maps" / "npl_districts_2020.geojson").read_text())["features"]
+    for f in feats:                    # Nepal with Limpiyadhura, Lipulekh and Kalapani (2020 map)
+        for ring in _rings(f["geometry"]):
+            d.polygon([_world_xy(x, y) for x, y in ring], fill=RED + (255,))
     for n in names:
         if n in PINS:
             centres.append(_world_xy(*PINS[n]))
@@ -355,7 +351,7 @@ def world_frame(countries: list[str], t: float) -> Image.Image:
 
 @lru_cache(maxsize=1)
 def nepal_base() -> Image.Image:
-    feats = json.loads((ROOT / "assets" / "maps" / "npl_adm2.geojson").read_text())["features"]
+    feats = json.loads((ROOT / "assets" / "maps" / "npl_districts_2020.geojson").read_text())["features"]
     rings = [r for f in feats for r in _rings(f["geometry"])]
     xs = [x for r in rings for x, _ in r]
     ys = [y for r in rings for _, y in r]
