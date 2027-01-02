@@ -1,16 +1,13 @@
 name: yt-render
 # Long-form YouTube channel: build the video from a script and an already recorded narration.
-# Uses no Gemini quota; footage comes from Pixabay, music from the Reels' licensed list.
+# Uses no Gemini quota; pictures are animations (real Pixabay clips only when their tags match), music
+# from the Reels' licensed list.
 on:
   workflow_dispatch:
     inputs:
       script:
         description: "Script file"
         default: "explained/ncell_ntc_script.md"
-        required: true
-      plan:
-        description: "Footage plan"
-        default: "explained/ncell_ntc_plan.json"
         required: true
       narration_run:
         description: "Run ID of the yt-narrate run that recorded the voice"
@@ -21,7 +18,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
@@ -48,8 +45,7 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           SCRIPT: ${{ inputs.script }}
-          PLAN: ${{ inputs.plan }}
-        run: python -m longform.build "$SCRIPT" out/narration/narration_voice.mp3 out/longform/video.mp4 --plan "$PLAN"
+        run: python -m longform.build "$SCRIPT" out/narration/narration_voice.mp3 out/longform/video.mp4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
         with:
