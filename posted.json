@@ -6345,11 +6345,28 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1500",
-  "title": "",
+  "id": "32e34ef714dd",
+  "title": "मध्यपूर्वमा रहेका नेपालीको सुरक्षाका लागि कांग्रेसका पाँचबुँदे माग",
   "slot_key": "2027-01-02-1500",
-  "state": "CLAIMED",
+  "state": "SCHEDULED",
   "claimed_at": "2027-01-02T08:20:30+00:00",
-  "run": "53271471607"
+  "run": "53271471607",
+  "fb_video_id": "1325002576488862",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "politics",
+  "media": [
+   "dc1b06f6420f",
+   "e5db30b027ad",
+   "132b960863d0",
+   "b6635a813874"
+  ],
+  "scheduled_for": "2027-01-02T15:00:00+05:45",
+  "published_at": "2027-01-02T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
  }
 ]
