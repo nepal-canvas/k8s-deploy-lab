@@ -32,7 +32,7 @@ POLISH = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:
           "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200,aecho=0.8:0.6:18:0.08")
 
 
-def gemini(text: str, voice: str, key: str, wav: Path) -> str:
+def gemini(text: str, voice: str, key: str, wav: Path, timeout: int = 180) -> str:
     """Voice `text` with one Gemini voice into a WAV; returns the model used, or '' on failure."""
     body = {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": STYLE}}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
@@ -40,10 +40,10 @@ def gemini(text: str, voice: str, key: str, wav: Path) -> str:
     for model in MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
-            r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=180)
+            r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=timeout)
             if r.status_code == 400 and "speech_metadata" in r.text:   # older models: no style field
                 body["contents"][0]["parts"][0].pop("speech_metadata", None)
-                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=180)
+                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=timeout)
         except requests.RequestException as e:
             print(f"[voices] {voice} {model}: request failed ({type(e).__name__})")
             continue
@@ -80,13 +80,13 @@ def duration(path: Path) -> float:
     return float(out.strip())
 
 
-def export(wav: Path, stem: str, bed: Path | None):
+def export(wav: Path, stem: str, bed: Path | None, out: Path = OUT):
     """Write <stem>_voice.mp3 (polished voice) and, with a bed, <stem>_mix.mp3 (voice over ducked music)."""
-    polished = OUT / f"{stem}.wav"
+    polished = out / f"{stem}.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af",
                     f"{POLISH},loudnorm=I=-16:TP=-1.5", "-ar", "48000", str(polished)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(polished), "-b:a", "160k",
-                    str(OUT / f"{stem}_voice.mp3")], check=True)
+                    str(out / f"{stem}_voice.mp3")], check=True)
     if bed:
         total = duration(polished) + 1.2 + 2.5      # 1.2 s of music before the first word, 2.5 s after the last
         gain = MUSIC_LUFS - _lufs(bed)              # music sits about 18 dB under the voice, then dips as it speaks
@@ -98,7 +98,7 @@ def export(wav: Path, stem: str, bed: Path | None):
                  "[v][m]amix=inputs=2:duration=first:normalize=0[a]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(polished), "-stream_loop", "-1",
                         "-t", f"{total:.2f}", "-i", str(bed), "-filter_complex", graph, "-map", "[a]",
-                        "-b:a", "160k", str(OUT / f"{stem}_mix.mp3")], check=True)
+                        "-b:a", "160k", str(out / f"{stem}_mix.mp3")], check=True)
     polished.unlink()
 
 
