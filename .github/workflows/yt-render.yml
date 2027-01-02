@@ -1,0 +1,59 @@
+name: yt-render
+# Long-form YouTube channel: build the video from a script and an already recorded narration.
+# Uses no Gemini quota; footage comes from Pixabay, music from the Reels' licensed list.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script file"
+        default: "explained/ncell_ntc_script.md"
+        required: true
+      plan:
+        description: "Footage plan"
+        default: "explained/ncell_ntc_plan.json"
+        required: true
+      narration_run:
+        description: "Run ID of the yt-narrate run that recorded the voice"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: |
+          for i in 1 2; do timeout 180 sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null && break; sudo apt-get update -qq; done
+      - run: pip install -q -r requirements.txt
+      - name: Fetch fonts (OFL)
+        run: |
+          mkdir -p assets/fonts
+          base="https://github.com/google/fonts/raw/main/ofl"
+          curl -fsSL -o assets/fonts/Anton-Regular.ttf "$base/anton/Anton-Regular.ttf"
+          curl -fsSL -o assets/fonts/Mukta-ExtraBold.ttf "$base/mukta/Mukta-ExtraBold.ttf"
+          curl -fsSL -o assets/fonts/Mukta-Bold.ttf "$base/mukta/Mukta-Bold.ttf"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: narration
+          run-id: ${{ inputs.narration_run }}
+          github-token: ${{ github.token }}
+          path: out/narration
+      - name: Build video
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          SCRIPT: ${{ inputs.script }}
+          PLAN: ${{ inputs.plan }}
+        run: python -m longform.build "$SCRIPT" out/narration/narration_voice.mp3 out/longform/video.mp4 --plan "$PLAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: video
+          path: |
+            out/longform/video.mp4
+          retention-days: 30
