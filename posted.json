@@ -6348,9 +6348,11 @@
   "id": "claim-2027-01-02-1900",
   "title": "",
   "slot_key": "2027-01-02-1900",
-  "state": "CLAIMED",
+  "state": "RELEASED",
   "claimed_at": "2027-01-02T13:20:34+00:00",
-  "run": "53303027275"
+  "run": "53303027275",
+  "released_at": "2027-01-02T13:29:45+00:00",
+  "release_reason": "setup failed before the pipeline started"
  },
  {
   "id": "32e34ef714dd",
