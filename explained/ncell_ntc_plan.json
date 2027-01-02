@@ -1,0 +1,13 @@
+{
+  "footage": {
+    "1": ["smartphone hand", "mobile phone call", "sim card"],
+    "2": ["kathmandu", "old telephone", "nepal city"],
+    "3": ["kathmandu street", "cell tower", "mount everest"],
+    "4": ["smartphone internet", "mobile network", "people phone"],
+    "5": ["court gavel", "money counting", "tax documents", "protest crowd"],
+    "6": ["london city", "business handshake", "documents signing", "investigation"],
+    "7": ["fiber optic", "data network", "internet"],
+    "8": ["kathmandu night", "nepal flag", "city lights"],
+    "any": ["technology", "city aerial"]
+  }
+}

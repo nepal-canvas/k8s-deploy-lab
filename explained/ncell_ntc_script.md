@@ -2,20 +2,21 @@
 
 Target: about 7 minutes. [Words in brackets] = big on-screen text / visual cue, not spoken.
 Exact figures appear on screen; the narration rounds them the way people say them.
+On-screen prices are in Nepali rupees (dollar figure small underneath).
 
 ---
 
 ## 1. Hook (0:00)
 
-[TWO GIANTS] [NTC vs NCELL logos]
+[NTC vs NCELL logos] [RS 145 अर्ब] (small: $1.36B)
 
 साथीहरू, एकछिन सोच्नुहोस् त… एउटा कम्पनीको ठूलो हिस्सा किन्न कसैले एक अर्ब छत्तीस करोड डलर तिर्‍यो।
 
-[$1.36 BILLION]
+[7 YEARS LATER] [RS 6.5 अर्ब?] (small: $50M)
 
 अनि सात वर्षपछि? त्यही हिस्सा बिक्यो… जम्मा पाँच करोड डलरमा।
 
-[$50 MILLION]
+[NCELL]
 
 हो, तपाईंले ठीकै सुन्नुभयो — पाँच करोड। त्यो कम्पनी हो, एनसेल। सायद तपाईंको मोबाइलमा पनि एनसेलकै सिम होला। तर यो सानो सिमपछाडि एउटा ठूलो कहानी लुकेको छ — अर्बौंको कर, अदालतको लडाइँ, विदेशी लगानी, र नेपाल टेलिकमसँगको लामो प्रतिस्पर्धा। त्यसैले आज, एनसेल र नेपाल टेलिकमको पूरा कहानी — सुरुदेखि अहिलेसम्म — एकदमै सजिलो भाषामा बुझौँ।
 
@@ -23,17 +24,15 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ## 2. When there was only one (~0:40)
 
-[1999] [NEPAL MAP — gold outline]
+[1999] [NEPAL MAP — gold outline] [6,536 USERS]
 
 कुरा सुरु हुन्छ सन् १९९९ बाट। त्यो साल मे महिनामा नेपाल टेलिकमले पहिलो पटक जीएसएम मोबाइल सेवा सुरु गर्‍यो। अनि एक वर्षपछि, सन् २००० को जुनसम्म, पूरै देशमा मोबाइल चलाउने कति जना थिए होलान्? जम्मा साढे ६ हजार जति।
 
-[6,536]
-
-[MONOPOLY]
+[MONOPOLY] [91.49% GOVERNMENT]
 
 त्यो बेला न प्रतिस्पर्धा थियो, न छनोट। सन् २००४ मा यो सरकारी संस्थान कम्पनी बन्यो — नेपाल दूरसञ्चार कम्पनी लिमिटेड। र आज पनि यसको झन्डै साढे ९१ प्रतिशत हिस्सा सरकारकै हो।
 
-[91.49% GOVERNMENT]
+[ONE PLAYER]
 
 मतलब, एउटै खेलाडी। मन परे पनि, नपरे पनि — ग्राहकसँग अर्को विकल्पै थिएन।
 
@@ -41,7 +40,7 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ## 3. The challenger arrives (~1:30)
 
-[SEPTEMBER 17, 2005] [MERO MOBILE]
+[SEPTEMBER 17, 2005] [MERO MOBILE] [6% USERS]
 
 अनि आयो एउटा नयाँ खेलाडी। सन् २००४ मा स्पाइस नेपाल नामको कम्पनी खुल्यो, र सन् २००५ को सेप्टेम्बरमा काठमाडौँबाट 'मेरो मोबाइल' नाममा सेवा सुरु गर्‍यो। कम्पनीकै भनाइमा, त्यो बेला नेपालमा जम्मा ६ प्रतिशत जति मानिसले मात्र मोबाइल चलाउँथे।
 
@@ -79,7 +78,7 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ## 5. The billion-dollar deal and the tax fight (~3:15)
 
-[MALAYSIA] [world map: Malaysia lights up] [$1.36 BILLION]
+[MALAYSIA] [world map: Malaysia lights up] [RS 145 अर्ब] (small: $1.36B)
 
 सन् २०१६ मा एनसेल मलेसियाको आजियाटा ग्रुपको हातमा पुग्यो। आजियाटाले एनसेलको ८० प्रतिशत हिस्साका लागि झन्डै एक अर्ब छत्तीस करोड डलर तिर्‍यो।
 
@@ -87,11 +86,11 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 अब प्रश्न उठ्यो — यत्रो ठूलो कारोबारमा कर कसले तिर्ने? बेच्ने टेलियासोनेराले त पुँजीगत लाभ कर तिरेन।
 
-[RS 23.6 ARBA]
+[RS 23.6 अर्ब] [name: Dwarika Nath Dhungel — पूर्वसचिव, मुद्दा हाल्ने नागरिक अगुवा]
 
 सरकार र नागरिक समाजको दबाबपछि एनसेलले २०१६ र २०१७ मा गरी २३ अर्ब ६० करोड रुपैयाँ बुझायो। तर कुरा त्यहीँ सकिएन। सन् २०१८ मा पूर्वसचिव द्वारिकानाथ ढुंगेलसहितका नागरिक अगुवा सर्वोच्च अदालत पुगे।
 
-[RS 61 ARBA]
+[RS 61 अर्ब]
 
 सन् २०१९ को फेब्रुअरीमा सर्वोच्चले आदेश दियो — करिब ६१ अर्ब रुपैयाँ कर तिर्नू।
 
@@ -99,7 +98,7 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ठूला करदाता कार्यालयले ब्याज र जरिवाना जोडेर साढे ६२ अर्बभन्दा बढी हिसाब निकाल्यो। यता सामाजिक सञ्जालमा 'नो ट्याक्स, नो एनसेल' ट्रेन्ड चल्यो, धेरैले सिम फाल्ने अभियान नै चलाए।
 
-[RS 21.1 ARBA]
+[RS 21.1 अर्ब]
 
 अन्त्यमा त्यही वर्षको नोभेम्बरमा आएको पूर्ण फैसलामा सर्वोच्चले बाँकी कर २१ अर्ब १० करोड रुपैयाँ तोक्यो। एनसेलको भनाइमा, यो कारोबारमा उसले कुल ४७ अर्ब रुपैयाँ कर तिरिसकेको छ।
 
@@ -111,19 +110,19 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ## 6. The $50 million exit (~4:35)
 
-[DECEMBER 1, 2023] [UK] [world map: UK lights up]
+[DECEMBER 1, 2023] [world map: UK lights up] [UK] [name: Satish Lal Acharya — स्पेक्ट्रलाइट युकेका मालिक]
 
 अनि आयो सन् २०२३ को डिसेम्बर। आजियाटाले नेपाल छाड्ने घोषणा गर्‍यो। बेलायतमा दर्ता भएको स्पेक्ट्रलाइट युके भन्ने कम्पनीले रेनोल्ड्स होल्डिङ्सको पूरै सेयर किन्यो — हो, त्यही रेनोल्ड्स। स्पेक्ट्रलाइटका मालिक हुन्, गैरआवासीय नेपाली सतीशलाल आचार्य।
 
-[$50 MILLION]
+[RS 6.5 अर्ब] (small: $50M)
 
 अनि मूल्य? ८० प्रतिशत हिस्सा… जम्मा पाँच करोड डलर। करिब साढे ६ अर्ब रुपैयाँ।
 
-[+$10 MILLION]
+[+ RS 1.3 अर्ब] (small: $10M)
 
 सम्झौतामा एउटा चाखलाग्दो सर्त पनि थियो — २०२९ सम्म स्मार्ट टेलिकमको लाइसेन्स नवीकरण भयो र एनसेलले त्यो लियो भने, किन्नेले थप एक करोड डलर तिर्नुपर्ने।
 
-[1 OF 14 → 14 OF 14]
+[name: Tanka Mani Sharma Dangal — छानबिन समितिका संयोजक] [1 OF 14 → 14 OF 14]
 
 सरकारले पूर्वमहालेखा परीक्षक टंकमणि शर्मा दंगालको नेतृत्वमा छानबिन समिति बनायो। समितिका अनुसार, सुरुदेखि अहिलेसम्म एनसेलको सेयर र स्वामित्व १४ पटक किनबेच भइसकेको छ।
 
@@ -137,11 +136,11 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 ## 7. NTC's turn (~5:50)
 
-[53.51% vs 46.49%] [bar chart]
+[bar chart: NTC 53.51% vs NCELL 46.49%]
 
 यो सबै हुँदै गर्दा, बजारको तस्बिर फेरि पल्टियो। प्राधिकरणको पछिल्लो तथ्याङ्कअनुसार मोबाइल ग्राहकमा अहिले नेपाल टेलिकम अगाडि छ — करिब १ करोड ६२ लाख, अर्थात् साढे ५३ प्रतिशत जति। एनसेलका करिब १ करोड ४१ लाख।
 
-[55.31%] [INTERNET]
+[MOBILE INTERNET] [55.31%]
 
 मोबाइल इन्टरनेटमा पनि नेपाल टेलिकमै अगाडि छ — ५५ प्रतिशतभन्दा बढी। अनि घरघरमा पुग्ने फाइबर इन्टरनेट? त्यो त एनसेलले दिँदै दिँदैन।
 
@@ -157,7 +156,7 @@ Exact figures appear on screen; the narration rounds them the way people say the
 
 अनि सबैभन्दा ठूलो प्रश्न — कानुनअनुसार, सन् २०२९ को अगस्ट ३१ मा एनसेलको स्वामित्व नेपाल सरकारमा आउँछ। तर सरकारले यसलाई कसरी चलाउने भन्ने कार्यविधि नै अझै बनाएको छैन।
 
-[100,000 JOBS]
+[1,00,000 JOBS]
 
 एनसेल भन्छ, उसको कामसँग प्रत्यक्ष र अप्रत्यक्ष गरी करिब एक लाख मानिसको रोजगारी जोडिएको छ। र उसले ५० प्रतिशतभन्दा बढी नेपाली स्वामित्व हुने गरी कानुनी बाटो खोलिदिन सरकारसँग माग गरेको छ।
 
@@ -179,6 +178,7 @@ Exact figures appear on screen; the narration rounds them the way people say the
 - The Himalayan Times (Jan 2017) — NTA cross-monitoring: Ncell 11M vs NT 7M active users.
 - Kathmandu Post (Mar 2017) — NT 4G pilot Jan 2017; Wikipedia — Ncell 4G 1 Jun 2017.
 - Nepali Telecom — Axiata paid $1.36 billion for 80%.
+- The Himalayan Times (Dec 2015) — $1.365 billion = Rs 145.40 billion at Rs 106.52 per dollar.
 - Setopati — TeliaSonera did not pay CGT; LTO Rs 62.63 billion, Rs 39.06 billion more.
 - The Himalayan Times (6 Feb 2019) — Supreme Court: Rs 61 billion excl. late fees.
 - Nepali Telecom — #NoTaxNoNcell, boycott campaign.
