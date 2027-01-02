@@ -6345,14 +6345,6 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1600",
-  "title": "",
-  "slot_key": "2027-01-02-1600",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-02T09:21:29+00:00",
-  "run": "53277631536"
- },
- {
   "id": "32e34ef714dd",
   "title": "मध्यपूर्वमा रहेका नेपालीको सुरक्षाका लागि कांग्रेसका पाँचबुँदे माग",
   "slot_key": "2027-01-02-1500",
@@ -6371,6 +6363,32 @@
   ],
   "scheduled_for": "2027-01-02T15:00:00+05:45",
   "published_at": "2027-01-02T15:00:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "8a00a55bce48",
+  "title": "दुबईमा मिसाइलको अवशेष भवनमा खस्दा एक भारतीयको मृ`त्यु, नेपालीसहित १२ घाइते",
+  "slot_key": "2027-01-02-1600",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-02T09:21:29+00:00",
+  "run": "53277631536",
+  "fb_video_id": "2236051730600895",
+  "source": "Nagarik",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "07edfd5b2c06",
+   "cdf29d021113",
+   "298df1f33ff5",
+   "6dcc265e5dc4",
+   "fd7b4503d93c"
+  ],
+  "scheduled_for": "2027-01-02T16:00:00+05:45",
+  "published_at": "2027-01-02T16:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
