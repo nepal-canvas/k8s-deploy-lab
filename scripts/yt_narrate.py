@@ -8,23 +8,25 @@ Uses only GEMINI_API_KEY_YT (the channel's own project), never the Reels' key; t
 """
 import argparse
 import os
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import yt_voice_samples as vs   # noqa: E402  (same request, style, polish and mix as the chosen sample)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import yt_voice_samples as vs   # noqa: E402  (same request, polish and mix as the chosen sample)
+from longform import plan       # noqa: E402  (same reading of the script as the video maker)
 
-NARRATOR = "Gacrux"
+NARRATOR = "Alnilam"
+STYLE = ("A confident Nepali man with a deep, warm, resonant voice telling a true story on YouTube, straight to "
+         "the viewer. Brisk and lively: about 130 words a minute, one sentence flowing into the next with only "
+         "short breaths. Pause briefly only before big numbers and questions. Everyday spoken Nepali, not a news "
+         "bulletin; clear emphasis on names and numbers. Sound like a real person, never robotic.")
 OUT = Path("out/narration")
-NEPALI = re.compile(r"[\u0900-\u097F]")
 
 
 def spoken_text(script: str) -> str:
-    """The lines the narrator reads, one paragraph per line, in order."""
-    body = script.split("## Sources")[0]
-    lines = [ln.strip() for ln in body.splitlines()]
-    return "\n\n".join(ln for ln in lines if ln and not ln.startswith(("#", "[")) and NEPALI.search(ln))
+    """What the narrator reads: every shot line of the script, without picture notes or on-screen words."""
+    return plan.spoken(plan.parse(script))
 
 
 def main():
@@ -38,7 +40,7 @@ def main():
     print(f"[narrate] {len(text.split())} words, {len(text)} characters")
     OUT.mkdir(parents=True, exist_ok=True)
     wav = OUT / "raw.wav"
-    model = vs.gemini(text, NARRATOR, key, wav, timeout=600)
+    model = vs.gemini(text, NARRATOR, key, wav, timeout=600, style=STYLE)
     if not model:
         sys.exit("[narrate] no audio (quota or request error, see above)")
     bed = OUT / "bed.mp3"

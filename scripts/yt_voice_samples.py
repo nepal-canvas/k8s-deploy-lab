@@ -32,9 +32,9 @@ POLISH = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.5:
           "acompressor=threshold=-20dB:ratio=2.5:attack=10:release=200,aecho=0.8:0.6:18:0.08")
 
 
-def gemini(text: str, voice: str, key: str, wav: Path, timeout: int = 180) -> str:
+def gemini(text: str, voice: str, key: str, wav: Path, timeout: int = 180, style: str = STYLE) -> str:
     """Voice `text` with one Gemini voice into a WAV; returns the model used, or '' on failure."""
-    body = {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": STYLE}}]}],
+    body = {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": style}}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     for model in MODELS:
