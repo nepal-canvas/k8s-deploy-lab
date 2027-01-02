@@ -6345,14 +6345,6 @@
   }
  },
  {
-  "id": "claim-2027-01-02-1800",
-  "title": "",
-  "slot_key": "2027-01-02-1800",
-  "state": "CLAIMED",
-  "claimed_at": "2027-01-02T11:50:24+00:00",
-  "run": "53293280724"
- },
- {
   "id": "32e34ef714dd",
   "title": "मध्यपूर्वमा रहेका नेपालीको सुरक्षाका लागि कांग्रेसका पाँचबुँदे माग",
   "slot_key": "2027-01-02-1500",
@@ -6448,6 +6440,30 @@
   ],
   "scheduled_for": "2027-01-02T17:30:00+05:45",
   "published_at": "2027-01-02T17:30:00+05:45",
+  "fb_status": {
+   "video_status": "ready",
+   "publishing": "complete",
+   "ai_label": true
+  }
+ },
+ {
+  "id": "cc49d4fb99c7",
+  "title": "पश्चिम एसियामा रहेका नेपालीलाई उच्च सतर्कता अपनाउन परराष्ट्र मन्त्रालयको आग्रह",
+  "slot_key": "2027-01-02-1800",
+  "state": "SCHEDULED",
+  "claimed_at": "2027-01-02T11:50:24+00:00",
+  "run": "53293280724",
+  "fb_video_id": "1751772882982350",
+  "source": "Nepal News",
+  "follow_up": false,
+  "slot": "national",
+  "media": [
+   "0a55f2e61cfd",
+   "abf4a384986c",
+   "bff22ab0f8ea"
+  ],
+  "scheduled_for": "2027-01-02T18:00:00+05:45",
+  "published_at": "2027-01-02T18:00:00+05:45",
   "fb_status": {
    "video_status": "ready",
    "publishing": "complete",
