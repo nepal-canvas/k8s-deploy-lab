@@ -16,11 +16,10 @@ jobs:
       - name: Install ffmpeg
         run: |
           for i in 1 2; do timeout 180 sudo apt-get install -y -qq ffmpeg >/dev/null && break; sudo apt-get update -qq; done
-      - run: pip install -q requests edge-tts
+      - run: pip install -q -r requirements.txt
       - name: Make samples
         env:
           GEMINI_API_KEY_YT: ${{ secrets.GEMINI_API_KEY_YT }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/yt_voice_samples.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
