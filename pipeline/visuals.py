@@ -101,13 +101,13 @@ def download(url: str, path: Path):
     return path
 
 
-def pixabay(keyword: str, n: int = 2, kind: str = "videos"):
+def pixabay(keyword: str, n: int = 2, kind: str = "videos", orientation: str = "vertical", size: str = "medium"):
     key = config.PIXABAY_API_KEY
     if not key:
         return []
     url = "https://pixabay.com/api/videos/" if kind == "videos" else "https://pixabay.com/api/"
     params = {"key": key, "q": keyword, "per_page": 30, "safesearch": "true", "order": "popular"}   # Dec 20: 30 (was 10)
-    params["orientation"] = "vertical"
+    params["orientation"] = orientation   # Reels: vertical; long-form YouTube: horizontal
     r = requests.get(url, params=params, timeout=20)
     if r.status_code != 200:
         print(f"[pixabay] {r.status_code} for {keyword}")
@@ -117,7 +117,7 @@ def pixabay(keyword: str, n: int = 2, kind: str = "videos"):
     out = []
     for h in hits[:n]:
         if kind == "videos":
-            v = h["videos"].get("medium") or h["videos"].get("small") or h["videos"].get("large")
+            v = h["videos"].get(size) or h["videos"].get("medium") or h["videos"].get("small") or h["videos"].get("large")
             if v and v.get("url"):
                 out.append(("video", v["url"], h.get("duration", 10)))
         else:
